@@ -1,0 +1,157 @@
+[
+  {
+    "slug": "why-we-measure-light-before-we-draw-walls",
+    "title": "Why we measure light before we draw walls",
+    "category": "Architecture",
+    "readTime": "[—] min read",
+    "deck": "The sun studies for Antara, month by month, and the three plan changes they forced.",
+    "author": "[Author]",
+    "authorRole": "[role]",
+    "date": "[Date]",
+    "imageId": "IMG-11",
+    "lead": true,
+    "standfirst": "Sample copy. Before a single partition at Antara was fixed, a card model and heliodon plot tested how morning and late-afternoon light would travel through every room.",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "[Sample copy] Most apartment floor plans begin with an area chart and end with window sizes chosen for the facade elevation. On our drawing table the sequence runs in reverse: we measure the path of the sun across the plot at 09:00, 13:00 and 16:30 in March, June and December, and only then draw the slab edge and wall thickness."
+      },
+      {
+        "type": "paragraph",
+        "text": "[Sample copy] At Antara, the first western elevation placed flush glazing too close to the floor slab. Afternoon testing showed direct glare reaching five metres inside the living room between February and May. Pulling the glass back behind a three-metre verandah cut that penetration sharply without adding reflective film."
+      },
+      {
+        "type": "pullQuote",
+        "text": "The cheapest cooling system in an Indian residence is still a concrete slab overhang placed in the right millimetre."
+      },
+      {
+        "type": "paragraph",
+        "text": "[Sample copy] The second change happened around the central frangipani courtyard. Shifting the stairwell off the eastern flank opened a continuous channel for low morning light, turning the inner walkway from an enclosed passage into a bright morning threshold."
+      },
+      {
+        "type": "sunPath",
+        "caption": "Diagram · Indicative sun-path arcs across Antara's west verandah (sample architectural study; June solstice, March equinox and December solstice)."
+      },
+      {
+        "type": "paragraph",
+        "text": "[Sample copy] Finally, operable teak vertical-slat screens were added on the western bays so residents could tune late-afternoon shade manually as seasons shift, rather than sealing themselves behind heavy blackout curtains."
+      },
+      {
+        "type": "wideFigure",
+        "imageId": "IMG-07",
+        "caption": "Diamond-shaped afternoon light cast through a perforated terracotta jali screen onto honed pale stone."
+      }
+    ]
+  },
+  {
+    "slug": "on-kota-stone-a-floor-that-improves-with-wear",
+    "title": "On Kota stone: a floor that improves with wear",
+    "category": "Materials",
+    "readTime": "[—] min read",
+    "deck": "Why we specify honed blue-grey limestone for living rooms instead of high-gloss engineered slabs.",
+    "author": "[Author]",
+    "authorRole": "[role]",
+    "date": "[Date]",
+    "imageId": "IMG-12",
+    "lead": false,
+    "standfirst": "Sample copy. Natural Indian limestone responds quietly to bare feet, shifting daylight and decades of ordinary domestic life.",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "[Sample copy] High-gloss vitrified tiles look sharpest on handover morning and steadily worse every year after. Honed Kota stone moves in the opposite direction: tight slab joints and a matte mineral surface gather a subtle sheen precisely where people walk."
+      },
+      {
+        "type": "pullQuote",
+        "text": "A floor should feel cool under bare feet in May and forgiving to the eye in year thirty."
+      },
+      {
+        "type": "paragraph",
+        "text": "[Sample copy] Because it is quarried and cut as a single solid stone, small scuffs can be re-honed cleanly without replacing whole rooms. At Antara, we match blue-grey slabs by grain direction before laying them on site."
+      }
+    ]
+  },
+  {
+    "slug": "how-to-read-a-rera-registration-before-you-visit",
+    "title": "How to read a RERA registration before you visit",
+    "category": "Buying",
+    "readTime": "[—] min read",
+    "deck": "A practical checklist of the four filings worth verifying on every state portal.",
+    "author": "[Author]",
+    "authorRole": "[role]",
+    "date": "[Date]",
+    "imageId": "IMG-05",
+    "lead": false,
+    "standfirst": "Sample copy. Every AVENOR development publishes its registration number in the same row as the drawings. Here is what to verify before booking a site visit.",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "[Sample copy] Before comparing carpet areas or brochure renders, open the statutory registration record directly on the state RERA portal. Check four items first: sanctioned plans, land title disclosures, declared completion date and the dedicated project escrow statement."
+      },
+      {
+        "type": "pullQuote",
+        "text": "Transparency before a deposit is cheaper than certainty after one."
+      },
+      {
+        "type": "paragraph",
+        "text": "[Sample copy] Where a development is still in planning, we mark its status plainly and hold no public claims about handover dates until filings are verified and numbered."
+      }
+    ]
+  },
+  {
+    "slug": "what-a-jali-does-to-afternoon-light",
+    "title": "What a jali does to afternoon light",
+    "category": "Architecture",
+    "readTime": "[—] min read",
+    "deck": "Turning harsh western glare into cool airflow and calm rhythmic shadow.",
+    "author": "[Author]",
+    "authorRole": "[role]",
+    "date": "[Date]",
+    "imageId": "IMG-07",
+    "lead": false,
+    "standfirst": "Sample copy. A perforated masonry screen bends light, speeds gentle breeze and offers visual privacy without closing a wall.",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "[Sample copy] Long before mechanical cooling, Indian residences tempered low afternoon sun through perforated terracotta and carved stone screens. As light passes through the shadowed grid, harsh brightness breaks into small geometric intervals."
+      }
+    ]
+  },
+  {
+    "slug": "a-morning-walk-around-antaras-street",
+    "title": "A morning walk around Antara's street",
+    "category": "Places",
+    "readTime": "[—] min read",
+    "deck": "Rain-tree canopies, low plaster compound walls and what sits within ten minutes on foot.",
+    "author": "[Author]",
+    "authorRole": "[role]",
+    "date": "[Date]",
+    "imageId": "IMG-09",
+    "lead": false,
+    "standfirst": "Sample copy. Choosing a plot begins on foot at seven in the morning, long before a surveyor sets up a tripod.",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "[Sample copy] On quiet Bengaluru streets shaded by mature rain trees, temperature drops measurably under the green tunnel. Preserving those edge canopies matters as much to daily comfort as any interior specification."
+      }
+    ]
+  },
+  {
+    "slug": "why-our-stone-is-solid-not-veneer",
+    "title": "Why our stone is solid, not veneer",
+    "category": "Materials",
+    "readTime": "[—] min read",
+    "deck": "The structural and weathering difference between cut stone blocks and glued cladding.",
+    "author": "[Author]",
+    "authorRole": "[role]",
+    "date": "[Date]",
+    "imageId": "IMG-08",
+    "lead": false,
+    "standfirst": "Sample copy. Thin veneers hide hollow joints behind cosmetic corners; solid stone ages honestly through sun and monsoon.",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "[Sample copy] Adhesives weaken under repeated thermal cycles and monsoon damp. Where stone faces the weather on our buildings, we cut and detail it to stand with mechanical integrity and crisp shadow corners."
+      }
+    ]
+  }
+]

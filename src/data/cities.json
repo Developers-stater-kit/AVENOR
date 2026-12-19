@@ -1,0 +1,72 @@
+[
+  {
+    "slug": "ahmedabad",
+    "name": "Ahmedabad",
+    "lat": 23.02,
+    "lng": 72.57,
+    "coordLabel": "23.02° N 72.57° E",
+    "development": "Prakar",
+    "developmentSlug": "prakar",
+    "imageId": "IMG-05",
+    "caption": "Ahmedabad · brick arcade opening towards the garden",
+    "note": "[Neighbourhood note: two sentences on the street, its trees and what is within a walk, written after walking it.]",
+    "travel": "Airport [—] min · Metro [—] min walk · [School] [—] km",
+    "anchor": "start"
+  },
+  {
+    "slug": "mumbai",
+    "name": "Mumbai",
+    "lat": 19.08,
+    "lng": 72.88,
+    "coordLabel": "19.08° N 72.88° E",
+    "development": "Sthir",
+    "developmentSlug": "sthir",
+    "imageId": "IMG-04",
+    "caption": "Mumbai · slender tower set back behind street trees",
+    "note": "[Neighbourhood note: two sentences on the street, its trees and what is within a walk, written after walking it.]",
+    "travel": "Airport [—] min · Metro [—] min walk · [School] [—] km",
+    "anchor": "end"
+  },
+  {
+    "slug": "alibaug",
+    "name": "Alibaug",
+    "lat": 18.64,
+    "lng": 72.87,
+    "coordLabel": "18.64° N 72.87° E",
+    "development": "Talav",
+    "developmentSlug": "talav",
+    "imageId": "IMG-03",
+    "caption": "Alibaug · laterite pavilion and reflecting pool",
+    "note": "[Neighbourhood note: two sentences on the street, its trees and what is within a walk, written after walking it.]",
+    "travel": "Jetty [—] min · Market [—] min drive · [Hospital] [—] km",
+    "anchor": "end"
+  },
+  {
+    "slug": "pune",
+    "name": "Pune",
+    "lat": 18.52,
+    "lng": 73.86,
+    "coordLabel": "18.52° N 73.86° E",
+    "development": "Chhaya",
+    "developmentSlug": "chhaya",
+    "imageId": "IMG-06",
+    "caption": "Pune · cantilevered stone stair in morning light",
+    "note": "[Neighbourhood note: two sentences on the street, its trees and what is within a walk, written after walking it.]",
+    "travel": "Airport [—] min · Metro [—] min walk · [School] [—] km",
+    "anchor": "start"
+  },
+  {
+    "slug": "bengaluru",
+    "name": "Bengaluru",
+    "lat": 12.97,
+    "lng": 77.59,
+    "coordLabel": "12.97° N 77.59° E",
+    "development": "Antara",
+    "developmentSlug": "antara",
+    "imageId": "IMG-09",
+    "caption": "Bengaluru · the street outside Antara, as it will be photographed",
+    "note": "[Neighbourhood note: two sentences on the street, its trees and what is within a walk, written after walking it.]",
+    "travel": "Airport [—] min · Metro [—] min walk · [School] [—] km",
+    "anchor": "start"
+  }
+]

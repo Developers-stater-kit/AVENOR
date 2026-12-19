@@ -1,0 +1,166 @@
+/*
+ * AVENOR — Global Design Tokens
+ * Single source of truth for color, spacing, grid, typography, and motion.
+ * Changing a color token here propagates across every CSS Module in the site.
+ */
+
+:root {
+  /* Core palette */
+  --color-porcelain: #f2f0e9;
+  --color-limewash: #e8e4da;
+  --color-travertine: #d5d0c4;
+  --color-lichen: #5f6b63;
+  --color-olive: #333b35;
+  --color-olive-active: #262c27;
+  --color-carbon: #171a18;
+  --color-bronze: #917b61;
+  --color-bronze-text: #6b5a45;
+  --color-laterite: #8a3f2e;
+  --color-laterite-on-dark: #e3a898;
+  --color-laterite-line-dark: #d08b78;
+  --color-ash: #a9ada6;
+  --color-ash-menu: #8f948d;
+  --color-unread: #b4aea2;
+  --color-dark-card: #232622;
+  --color-dark-hover: #c4beb2;
+  --color-dark-disabled-text: #7d827b;
+
+  /* Rules & borders */
+  --line-dark: #3b403c;
+  --line-dark-2: #2e332f;
+  --line-dark-hover: #5c635d;
+  --line-olive: #6a716b;
+  --line-olive-muted: #4a504b;
+  --line-limewash: #cfc9bc;
+  --line-over-hero: rgba(23, 26, 24, 0.22);
+
+  /* Overlays */
+  --scrim: rgba(23, 26, 24, 0.55);
+  --tag-bg: rgba(23, 26, 24, 0.82);
+
+  /* Semantic surface aliases (re-themeable in one place) */
+  --surface-page: var(--color-porcelain);
+  --surface-raised: var(--color-limewash);
+  --surface-dark: var(--color-carbon);
+  --surface-accent: var(--color-olive);
+  --ink-primary: var(--color-carbon);
+  --ink-secondary: var(--color-lichen);
+  --ink-on-dark: var(--color-porcelain);
+  --ink-on-dark-muted: var(--color-ash);
+  --border-subtle: var(--color-travertine);
+  --border-strong: var(--color-carbon);
+  --accent: var(--color-bronze);
+  --accent-text: var(--color-bronze-text);
+  --danger: var(--color-laterite);
+  --danger-on-dark: var(--color-laterite-on-dark);
+
+  /* Typography families */
+  --font-serif: var(--font-newsreader), 'Iowan Old Style', Georgia, serif;
+  --font-sans: var(--font-hanken-grotesk), 'Helvetica Neue', Arial, sans-serif;
+
+  /* Space scale (px) */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-14: 14px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-28: 28px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-56: 56px;
+  --space-64: 64px;
+  --space-72: 72px;
+  --space-80: 80px;
+  --space-88: 88px;
+  --space-96: 96px;
+  --space-120: 120px;
+  --space-140: 140px;
+  --space-160: 160px;
+  --space-192: 192px;
+
+  /* Section vertical rhythm */
+  --section-pad-y: var(--space-192);
+  --section-pad-y-tight: var(--space-160);
+
+  /* Grid defaults (lg: 1280–1679) */
+  --grid-max: 1440px;
+  --grid-margin: 80px;
+  --grid-gutter: 24px;
+  --grid-cols: 12;
+
+  /* Header & chrome heights */
+  --header-h: 88px;
+  --visit-bar-h: 60px;
+
+  /* Shape (strictly architectural: zero radius, zero shadow) */
+  --radius-none: 0px;
+  --radius-full: 50%;
+  --border-thin: 1px;
+  --border-thick: 2px;
+  --focus-offset: 4px;
+  --focus-offset-tight: 3px;
+  --focus-offset-card: 6px;
+
+  /* Z-index layers */
+  --z-header: 10;
+  --z-visit-bar: 10;
+  --z-menu: 20;
+  --z-sheet: 30;
+  --z-lightbox: 40;
+  --z-toast: 50;
+  --z-opening: 60;
+
+  /* Motion easings */
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-draft: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Motion durations */
+  --dur-press: 80ms;
+  --dur-hover: 160ms;
+  --dur-ui: 240ms;
+  --dur-fade: 320ms;
+  --dur-menu-close: 420ms;
+  --dur-swap: 480ms;
+  --dur-gallery: 560ms;
+  --dur-zoom: 600ms;
+  --dur-menu-open: 640ms;
+  --dur-reveal: 700ms;
+  --dur-line: 900ms;
+  --dur-hero: 1100ms;
+  --dur-wordmark: 1200ms;
+}
+
+@media (min-width: 1680px) {
+  :root {
+    --grid-max: 1680px;
+    --grid-margin: 120px;
+    --grid-gutter: 32px;
+    --header-h: 96px;
+  }
+}
+
+@media (max-width: 1279px) {
+  :root {
+    --grid-max: 100%;
+    --grid-margin: 40px;
+    --grid-gutter: 20px;
+    --grid-cols: 8;
+    --header-h: 72px;
+    --section-pad-y: var(--space-120);
+    --section-pad-y-tight: var(--space-96);
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --grid-margin: 20px;
+    --grid-gutter: 12px;
+    --grid-cols: 4;
+    --header-h: 64px;
+    --section-pad-y: var(--space-72);
+    --section-pad-y-tight: var(--space-72);
+  }
+}

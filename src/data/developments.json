@@ -1,0 +1,451 @@
+[
+  {
+    "id": "01",
+    "slug": "antara",
+    "name": "Antara",
+    "city": "Bengaluru",
+    "citySlug": "bengaluru",
+    "neighbourhood": "[neighbourhood]",
+    "type": "4 and 5 bedroom residences",
+    "beds": ["4-bed", "5-bed"],
+    "status": "under-construction",
+    "statusLabel": "Under construction",
+    "completionDate": "2027-11",
+    "handover": "—",
+    "launchOrder": 1,
+    "rera": "[RERA Reg. No.]",
+    "homes": "[number] residences · 4 and 5 bedrooms",
+    "carpetArea": "[—] to [—] sq ft",
+    "sizesLine": "[—] to [—] sq ft · price on request",
+    "architect": "[Practice, credited with permission]",
+    "completion": "Under construction · RERA completion [month, year]",
+    "completionShort": "[month, year]",
+    "standfirst": "The space between. Every home is built around a planted courtyard that its rooms open onto.",
+    "body": "Antara is conceived as a quiet four-storey residential block set back behind a honed granite perimeter wall and mature rain trees. Deep board-formed concrete verandahs wrap each residence, tempering the western afternoon sun while operable teak slat screens give residents control over light, airflow and privacy.",
+    "heroImageId": "IMG-01",
+    "cardImageId": "IMG-01-M",
+    "indexObjectPosition": "58% 50%",
+    "detailObjectPosition": "50% 45%",
+    "gallery": [
+      "IMG-01",
+      "IMG-02",
+      "IMG-10",
+      "IMG-07",
+      "IMG-08",
+      "IMG-09",
+      "IMG-12",
+      "IMG-13",
+      "IMG-14",
+      "IMG-15",
+      "IMG-16",
+      "IMG-17"
+    ],
+    "facts": [
+      { "label": "Location", "value": "Bengaluru, [neighbourhood]" },
+      { "label": "Homes", "value": "[number] residences · 4 and 5 bedrooms" },
+      { "label": "Carpet area", "value": "[—] to [—] sq ft" },
+      { "label": "Status", "value": "Under construction" },
+      { "label": "Completion", "value": "[month, year] (RERA date)" },
+      { "label": "Architect", "value": "[Practice, credited with permission]" },
+      { "label": "RERA", "value": "Reg. No. [—]" }
+    ],
+    "features": [
+      { "numeral": "i.", "title": "Courtyard plan", "text": "Rooms open inward onto a planted frangipani court instead of a double-loaded corridor, bringing cross-ventilation to every bay." },
+      { "numeral": "ii.", "title": "Deep verandahs", "text": "Three-metre shaded concrete verandahs extend the living room outward while cutting direct solar heat gain." },
+      { "numeral": "iii.", "title": "Exposed structure", "text": "Board-formed concrete slabs and honed granite walls are left honest to their formwork without cosmetic cladding." },
+      { "numeral": "iv.", "title": "Water", "text": "Rooftop rainwater harvesting, greywater landscape filtration and permeable courtyard paving return water to the plot." }
+    ],
+    "plans": [
+      {
+        "id": "type-a",
+        "label": "Type A · 4 bedrooms",
+        "caption": "Typical floor plate · Type A residence · north oriented",
+        "heading": "Rooms open to the courtyard, not to a corridor.",
+        "downloadLabel": "Plan Type A · PDF",
+        "rooms": [
+          { "room": "Living & dining", "area": "[—] sq ft" },
+          { "room": "West verandah", "area": "[—] sq ft" },
+          { "room": "Planted courtyard", "area": "[—] sq ft" },
+          { "room": "Kitchen & utility", "area": "[—] sq ft" },
+          { "room": "Primary bedroom", "area": "[—] sq ft" },
+          { "room": "Bedrooms 2–4", "area": "[—] sq ft" },
+          { "room": "Total carpet area", "area": "[—] sq ft" }
+        ]
+      },
+      {
+        "id": "type-b",
+        "label": "Type B · 5 bedrooms",
+        "caption": "Expanded corner plate · Type B residence · east-west light",
+        "heading": "Five quiet rooms wrapped around light and timber.",
+        "downloadLabel": "Plan Type B · PDF",
+        "rooms": [
+          { "room": "Living & dining", "area": "[—] sq ft" },
+          { "room": "Wrap verandah", "area": "[—] sq ft" },
+          { "room": "Planted courtyard", "area": "[—] sq ft" },
+          { "room": "Study & library", "area": "[—] sq ft" },
+          { "room": "Kitchen & pantry", "area": "[—] sq ft" },
+          { "room": "Bedrooms 1–5", "area": "[—] sq ft" },
+          { "room": "Total carpet area", "area": "[—] sq ft" }
+        ]
+      },
+      {
+        "id": "section",
+        "label": "Section",
+        "caption": "Cross-section AA · slab depths and overhang shading",
+        "heading": "Overhangs sized directly to Bengaluru's sun angles.",
+        "downloadLabel": "Section AA · PDF",
+        "rooms": [
+          { "room": "Floor-to-floor height", "area": "[—] mm" },
+          { "room": "Clear soffit height", "area": "[—] mm" },
+          { "room": "Verandah depth", "area": "3,000 mm" },
+          { "room": "Plinth height", "area": "[—] mm" }
+        ]
+      },
+      {
+        "id": "site",
+        "label": "Site plan",
+        "caption": "Plot boundary, rain-tree retention and setback diagram",
+        "heading": "Set back quietly behind existing street trees.",
+        "downloadLabel": "Site plan · PDF",
+        "rooms": [
+          { "room": "Plot area", "area": "[—] sq m" },
+          { "room": "Ground coverage", "area": "[—]%" },
+          { "room": "Retained canopy", "area": "[—] trees" },
+          { "room": "Open landscape", "area": "[—]%" }
+        ]
+      }
+    ],
+    "specs": [
+      { "element": "Structure", "spec": "Board-formed concrete frame, exposed", "placeholder": false },
+      { "element": "Facade", "spec": "Local granite, honed; teak screens to the west", "placeholder": false },
+      { "element": "Floors", "spec": "Kota stone in living areas; teak in bedrooms", "placeholder": false },
+      { "element": "Windows", "spec": "Double-glazed, thermally broken frames; fixed external shading", "placeholder": false },
+      { "element": "Kitchen", "spec": "[To be confirmed by the project team]", "placeholder": true },
+      { "element": "Bathrooms", "spec": "[To be confirmed by the project team]", "placeholder": true },
+      { "element": "Services", "spec": "Rainwater harvesting · solar water heating · [power backup]", "placeholder": true },
+      { "element": "Certification", "spec": "[Only if achieved and documented]", "placeholder": true }
+    ],
+    "locationHeading": "[Neighbourhood], Bengaluru",
+    "locationNote": "[Neighbourhood note: two sentences on the street, its trees and what is within a walk, written after walking it.]",
+    "travelTimes": [
+      { "place": "Kempegowda International Airport", "value": "[—] min" },
+      { "place": "Nearest metro station", "value": "[—] min walk" },
+      { "place": "[School]", "value": "[—] km" },
+      { "place": "[Hospital]", "value": "[—] km" }
+    ],
+    "documents": [
+      { "title": "RERA registration certificate", "meta": "PDF · [—] MB" },
+      { "title": "Brochure", "meta": "PDF · [—] MB" },
+      { "title": "Plans and sections", "meta": "PDF · [—] MB" },
+      { "title": "Specification", "meta": "PDF · [—] MB" }
+    ],
+    "closingHeading": "See Antara on site, with its architect's drawings."
+  },
+  {
+    "id": "02",
+    "slug": "talav",
+    "name": "Talav",
+    "city": "Alibaug",
+    "citySlug": "alibaug",
+    "neighbourhood": "[neighbourhood]",
+    "type": "Coastal courtyard villa",
+    "beds": ["4-bed", "villa"],
+    "status": "completed",
+    "statusLabel": "Completed",
+    "completionDate": "2024-06",
+    "handover": "[verified date]",
+    "launchOrder": 5,
+    "rera": "[RERA Reg. No.]",
+    "homes": "[number] villas · 4 bedrooms",
+    "carpetArea": "[—] to [—] sq ft",
+    "sizesLine": "[—] to [—] sq ft · price on request",
+    "architect": "[Practice, credited with permission]",
+    "completion": "Completed · handover [verified date]",
+    "completionShort": "[verified date]",
+    "standfirst": "A single-storey Konkan pavilion cut from local laterite and anchored to a still reflecting pool.",
+    "body": "Built for slow coastal afternoons, Talav stretches a thin concrete roof slab over solid red laterite masonry. Deep eaves protect every glazed threshold from monsoon rain, while the central court cools moving air before it enters the living room.",
+    "heroImageId": "IMG-03",
+    "cardImageId": "IMG-03",
+    "indexObjectPosition": "50% 50%",
+    "detailObjectPosition": "50% 50%",
+    "gallery": ["IMG-03", "IMG-07", "IMG-08", "IMG-12", "IMG-10", "IMG-02"],
+    "facts": [
+      { "label": "Location", "value": "Alibaug, [neighbourhood]" },
+      { "label": "Homes", "value": "[number] villas · 4 bedrooms" },
+      { "label": "Carpet area", "value": "[—] to [—] sq ft" },
+      { "label": "Status", "value": "Completed" },
+      { "label": "Handover", "value": "[verified date]" },
+      { "label": "Architect", "value": "[Practice, credited with permission]" },
+      { "label": "RERA", "value": "Reg. No. [—]" }
+    ],
+    "features": [
+      { "numeral": "i.", "title": "Local laterite", "text": "Load-bearing Konkan laterite blocks cut near the site and left breathable to age with monsoon seasons." },
+      { "numeral": "ii.", "title": "Monsoon eaves", "text": "Long flat concrete overhangs keep sliding glazing open during light coastal showers." },
+      { "numeral": "iii.", "title": "Reflecting water", "text": "A shallow stone-edged pool tempers microclimate heat and mirrors the shifting sky." },
+      { "numeral": "iv.", "title": "Single level", "text": "Every room meets the garden threshold directly, without internal stairs." }
+    ],
+    "plans": [
+      {
+        "id": "type-a",
+        "label": "Villa plan · 4 bedrooms",
+        "caption": "Typical single-storey villa layout · Konkan coastal plot",
+        "heading": "One thin roof over four quiet pavilions.",
+        "downloadLabel": "Villa plan · PDF",
+        "rooms": [
+          { "room": "Living pavilion", "area": "[—] sq ft" },
+          { "room": "Reflecting pool deck", "area": "[—] sq ft" },
+          { "room": "Bedrooms 1–4", "area": "[—] sq ft" },
+          { "room": "Total carpet area", "area": "[—] sq ft" }
+        ]
+      }
+    ],
+    "specs": [
+      { "element": "Structure", "spec": "Load-bearing laterite with flat concrete roof slab", "placeholder": false },
+      { "element": "Floors", "spec": "Honed Kota stone throughout", "placeholder": false },
+      { "element": "Windows", "spec": "Slim dark-bronze thermally broken sliding frames", "placeholder": false },
+      { "element": "Kitchen", "spec": "[To be confirmed by the project team]", "placeholder": true }
+    ],
+    "locationHeading": "[Neighbourhood], Alibaug",
+    "locationNote": "[Neighbourhood note: two sentences on the lane, coconut groves and distance to the jetty.]",
+    "travelTimes": [
+      { "place": "Mandwa Jetty", "value": "[—] min" },
+      { "place": "Alibaug Market", "value": "[—] min drive" },
+      { "place": "[Hospital]", "value": "[—] km" }
+    ],
+    "documents": [
+      { "title": "RERA registration certificate", "meta": "PDF · [—] MB" },
+      { "title": "Brochure", "meta": "PDF · [—] MB" },
+      { "title": "Villa plans", "meta": "PDF · [—] MB" }
+    ],
+    "closingHeading": "Walk through Talav by appointment."
+  },
+  {
+    "id": "03",
+    "slug": "sthir",
+    "name": "Sthir",
+    "city": "Mumbai",
+    "citySlug": "mumbai",
+    "neighbourhood": "[neighbourhood]",
+    "type": "3 and 4 bedroom apartments",
+    "beds": ["3-bed", "4-bed"],
+    "status": "launching",
+    "statusLabel": "Launching [year]",
+    "completionDate": "2029-03",
+    "handover": "—",
+    "launchOrder": 2,
+    "rera": "[RERA Reg. No.]",
+    "homes": "[number] apartments · 3 and 4 bedrooms",
+    "carpetArea": "[—] to [—] sq ft",
+    "sizesLine": "[—] to [—] sq ft · price on request",
+    "architect": "[Practice, credited with permission]",
+    "completion": "Launching [year] · RERA completion [month, year]",
+    "completionShort": "[year]",
+    "standfirst": "A slender fourteen-storey tower rising above mature street canopies with alternating planted balconies.",
+    "body": "In a dense Mumbai lane, Sthir trades glass curtain walls for crisp recessed balconies and thin concrete slab edges. Deep shadow lines keep interiors calm and glare-free while generous planters stitch greenery up the vertical elevation.",
+    "heroImageId": "IMG-04",
+    "cardImageId": "IMG-04",
+    "indexObjectPosition": "50% 30%",
+    "detailObjectPosition": "50% 30%",
+    "gallery": ["IMG-04", "IMG-07", "IMG-08", "IMG-12", "IMG-10"],
+    "facts": [
+      { "label": "Location", "value": "Mumbai, [neighbourhood]" },
+      { "label": "Homes", "value": "[number] apartments · 3 and 4 bedrooms" },
+      { "label": "Carpet area", "value": "[—] to [—] sq ft" },
+      { "label": "Status", "value": "Launching [year]" },
+      { "label": "Completion", "value": "[month, year] (RERA date)" },
+      { "label": "Architect", "value": "[Practice, credited with permission]" },
+      { "label": "RERA", "value": "Reg. No. [—]" }
+    ],
+    "features": [
+      { "numeral": "i.", "title": "Alternating terraces", "text": "Double-height corner planters shift left and right across floors so trees receive full sky exposure." },
+      { "numeral": "ii.", "title": "Quiet glazing", "text": "Full-height openings sit deep behind concrete slab edges to reduce heat and street noise." },
+      { "numeral": "iii.", "title": "Two homes per floor", "text": "Cross-ventilated floor plates give every residence three open sides." },
+      { "numeral": "iv.", "title": "Calm arrival", "text": "A recessed stone lobby insulated behind mature street trees." }
+    ],
+    "plans": [
+      {
+        "id": "type-a",
+        "label": "Typical floor · 3 bedrooms",
+        "caption": "Typical tower floor plate · alternating balcony orientation",
+        "heading": "Vertical living without sealed glass boxes.",
+        "downloadLabel": "Tower floor plan · PDF",
+        "rooms": [
+          { "room": "Living & dining", "area": "[—] sq ft" },
+          { "room": "Planted terrace", "area": "[—] sq ft" },
+          { "room": "Bedrooms 1–3", "area": "[—] sq ft" },
+          { "room": "Total carpet area", "area": "[—] sq ft" }
+        ]
+      }
+    ],
+    "specs": [
+      { "element": "Structure", "spec": "Reinforced concrete core with thin slab projections", "placeholder": false },
+      { "element": "Floors", "spec": "Honed limestone in living spaces; timber in bedrooms", "placeholder": false },
+      { "element": "Kitchen", "spec": "[To be confirmed by the project team]", "placeholder": true }
+    ],
+    "locationHeading": "[Neighbourhood], Mumbai",
+    "locationNote": "[Neighbourhood note: two sentences on the lane, canopy cover and walkability.]",
+    "travelTimes": [
+      { "place": "Chhatrapati Shivaji Maharaj Airport", "value": "[—] min" },
+      { "place": "Nearest metro station", "value": "[—] min walk" },
+      { "place": "[School]", "value": "[—] km" }
+    ],
+    "documents": [
+      { "title": "RERA registration certificate", "meta": "PDF · [—] MB" },
+      { "title": "Preview dossier", "meta": "PDF · [—] MB" }
+    ],
+    "closingHeading": "Register to view Sthir's architectural drawings."
+  },
+  {
+    "id": "04",
+    "slug": "prakar",
+    "name": "Prakar",
+    "city": "Ahmedabad",
+    "citySlug": "ahmedabad",
+    "neighbourhood": "[neighbourhood]",
+    "type": "Garden brick residences",
+    "beds": ["4-bed", "5-bed"],
+    "status": "in-planning",
+    "statusLabel": "In planning",
+    "completionDate": "2030-01",
+    "handover": "—",
+    "launchOrder": 3,
+    "rera": "[RERA Reg. No.]",
+    "homes": "[number] residences · 4 and 5 bedrooms",
+    "carpetArea": "[—] to [—] sq ft",
+    "sizesLine": "[—] to [—] sq ft · price on request",
+    "architect": "[Practice, credited with permission]",
+    "completion": "In planning · drawings published",
+    "completionShort": "—",
+    "standfirst": "Deep exposed brick arcades framing sunlit gardens in Ahmedabad's modernist tradition.",
+    "body": "Currently in planning, Prakar draws on thick masonry piers and heavy lintel bands to cool interiors passively through Ahmedabad's dry heat. The site drawings and light studies are published ahead of statutory launch.",
+    "heroImageId": "IMG-05-W",
+    "cardImageId": "IMG-05",
+    "indexObjectPosition": "50% 45%",
+    "detailObjectPosition": "50% 45%",
+    "gallery": ["IMG-05-W", "IMG-05", "IMG-07", "IMG-08", "IMG-11"],
+    "facts": [
+      { "label": "Location", "value": "Ahmedabad, [neighbourhood]" },
+      { "label": "Homes", "value": "[number] residences · 4 and 5 bedrooms" },
+      { "label": "Carpet area", "value": "[—] to [—] sq ft" },
+      { "label": "Status", "value": "In planning" },
+      { "label": "Completion", "value": "[To be filed with RERA]" },
+      { "label": "Architect", "value": "[Practice, credited with permission]" },
+      { "label": "RERA", "value": "Reg. No. [—]" }
+    ],
+    "features": [
+      { "numeral": "i.", "title": "Brick masonry", "text": "Thick exposed brick piers provide thermal mass and unmistakable material permanence." },
+      { "numeral": "ii.", "title": "Shaded arcade", "text": "Deep colonnades mediate between glaring garden sun and cool interior rooms." },
+      { "numeral": "iii.", "title": "Passive cooling", "text": "High soffits and side openings draw hot air out across shaded stone floors." },
+      { "numeral": "iv.", "title": "Open drawings", "text": "Concept plans and site models are shared openly before any sales launch." }
+    ],
+    "plans": [
+      {
+        "id": "type-a",
+        "label": "Concept plan · 4 bedrooms",
+        "caption": "Planning stage diagram · subject to final approval",
+        "heading": "Thick piers, deep shade, calm garden views.",
+        "downloadLabel": "Concept plan · PDF",
+        "rooms": [
+          { "room": "Arcade verandah", "area": "[—] sq ft" },
+          { "room": "Living & dining", "area": "[—] sq ft" },
+          { "room": "Bedrooms 1–4", "area": "[—] sq ft" },
+          { "room": "Total carpet area", "area": "[—] sq ft" }
+        ]
+      }
+    ],
+    "specs": [
+      { "element": "Structure", "spec": "Exposed brick piers and concrete lintels", "placeholder": false },
+      { "element": "Floors", "spec": "Warm local limestone", "placeholder": false },
+      { "element": "Certification", "spec": "[To be confirmed after planning approval]", "placeholder": true }
+    ],
+    "locationHeading": "[Neighbourhood], Ahmedabad",
+    "locationNote": "[Neighbourhood note: two sentences on the plot, surrounding trees and local streets.]",
+    "travelTimes": [
+      { "place": "Ahmedabad Airport", "value": "[—] min" },
+      { "place": "Nearest metro station", "value": "[—] min walk" },
+      { "place": "[School]", "value": "[—] km" }
+    ],
+    "documents": [
+      { "title": "Planning concept dossier", "meta": "PDF · [—] MB" },
+      { "title": "RERA status note", "meta": "PDF · [—] MB" }
+    ],
+    "closingHeading": "Review Prakar's concept drawings with the design team."
+  },
+  {
+    "id": "05",
+    "slug": "chhaya",
+    "name": "Chhaya",
+    "city": "Pune",
+    "citySlug": "pune",
+    "neighbourhood": "[neighbourhood]",
+    "type": "Low-rise stone apartments",
+    "beds": ["3-bed", "4-bed"],
+    "status": "ready",
+    "statusLabel": "Ready to move in",
+    "completionDate": "2025-10",
+    "handover": "[verified date]",
+    "launchOrder": 4,
+    "rera": "[RERA Reg. No.]",
+    "homes": "[number] residences · 3 and 4 bedrooms",
+    "carpetArea": "[—] to [—] sq ft",
+    "sizesLine": "[—] to [—] sq ft · price on request",
+    "architect": "[Practice, credited with permission]",
+    "completion": "Ready to move in · handover [verified date]",
+    "completionShort": "[verified date]",
+    "standfirst": "Quiet low-rise residences defined by cantilevered stone stairs, lime plaster and sharp morning light.",
+    "body": "Completed in Pune's leafy residential quarter, Chhaya uses honest lime-plastered walls, pale honed stone treads and thin blackened steel handrails. Nothing decorative competes with the shifting geometry of daylight.",
+    "heroImageId": "IMG-06",
+    "cardImageId": "IMG-06",
+    "indexObjectPosition": "45% 50%",
+    "detailObjectPosition": "45% 50%",
+    "gallery": ["IMG-06", "IMG-08", "IMG-12", "IMG-07", "IMG-10"],
+    "facts": [
+      { "label": "Location", "value": "Pune, [neighbourhood]" },
+      { "label": "Homes", "value": "[number] residences · 3 and 4 bedrooms" },
+      { "label": "Carpet area", "value": "[—] to [—] sq ft" },
+      { "label": "Status", "value": "Ready to move in" },
+      { "label": "Handover", "value": "[verified date]" },
+      { "label": "Architect", "value": "[Practice, credited with permission]" },
+      { "label": "RERA", "value": "Reg. No. [—]" }
+    ],
+    "features": [
+      { "numeral": "i.", "title": "Cantilevered stair", "text": "Thick honed limestone treads project cleanly from the lime-plastered spine wall." },
+      { "numeral": "ii.", "title": "High clerestories", "text": "Diagonal morning light reaches deep into circulation cores without artificial fixtures." },
+      { "numeral": "iii.", "title": "Lime plaster", "text": "Breathable mineral walls soften sound and reflect warm diffused daylight." },
+      { "numeral": "iv.", "title": "Ready documentation", "text": "As-built drawings and full completion records are available at handover." }
+    ],
+    "plans": [
+      {
+        "id": "type-a",
+        "label": "Residence · 3 bedrooms",
+        "caption": "Typical low-rise residence layout · Pune",
+        "heading": "Minimal circulation, generous light-filled rooms.",
+        "downloadLabel": "Residence plan · PDF",
+        "rooms": [
+          { "room": "Living & dining", "area": "[—] sq ft" },
+          { "room": "Balcony", "area": "[—] sq ft" },
+          { "room": "Bedrooms 1–3", "area": "[—] sq ft" },
+          { "room": "Total carpet area", "area": "[—] sq ft" }
+        ]
+      }
+    ],
+    "specs": [
+      { "element": "Structure", "spec": "Concrete frame with cantilevered stone stair", "placeholder": false },
+      { "element": "Walls", "spec": "Traditional hand-trowelled lime plaster", "placeholder": false },
+      { "element": "Handrails", "spec": "Thin blackened steel with vertical balusters", "placeholder": false }
+    ],
+    "locationHeading": "[Neighbourhood], Pune",
+    "locationNote": "[Neighbourhood note: two sentences on the street, trees and nearby walks.]",
+    "travelTimes": [
+      { "place": "Pune Airport", "value": "[—] min" },
+      { "place": "Nearest metro station", "value": "[—] min walk" },
+      { "place": "[School]", "value": "[—] km" }
+    ],
+    "documents": [
+      { "title": "Completion certificate", "meta": "PDF · [—] MB" },
+      { "title": "RERA registration certificate", "meta": "PDF · [—] MB" },
+      { "title": "As-built plans", "meta": "PDF · [—] MB" }
+    ],
+    "closingHeading": "Visit a completed home at Chhaya."
+  }
+]

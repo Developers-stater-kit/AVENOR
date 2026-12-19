@@ -1,0 +1,30 @@
+.bar {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: var(--z-visit-bar);
+    height: calc(var(--visit-bar-h) + env(safe-area-inset-bottom, 0px));
+    padding: 0 20px env(safe-area-inset-bottom, 0px);
+    background-color: var(--color-carbon);
+    color: var(--color-porcelain);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 15px;
+    line-height: 20px;
+    transition: transform var(--dur-ui) var(--ease-settle);
+  }
+
+  .hidden {
+    transform: translateY(100%);
+    pointer-events: none;
+  }
+}

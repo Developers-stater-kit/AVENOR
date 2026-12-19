@@ -1,0 +1,249 @@
+.page {
+  background-color: var(--color-porcelain);
+  color: var(--color-carbon);
+  padding-top: calc(var(--header-h) + 120px);
+}
+
+.titleRow {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--grid-gutter);
+  align-items: end;
+  padding-bottom: 72px;
+}
+
+.title {
+  grid-column: 1 / span 9;
+}
+
+.note {
+  grid-column: 10 / span 3;
+  color: var(--color-lichen);
+}
+
+.heroImg {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 21 / 9;
+  overflow: hidden;
+  background-color: var(--color-limewash);
+}
+
+.storyBand {
+  padding: var(--space-160) 0;
+}
+
+.storyGrid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--grid-gutter);
+  row-gap: 32px;
+}
+
+.pull {
+  grid-column: 1 / span 7;
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 44px;
+  line-height: 54px;
+  letter-spacing: -0.01em;
+}
+
+.storyCopy {
+  grid-column: 9 / span 4;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  color: var(--color-lichen);
+}
+
+.principlesBand {
+  background-color: var(--color-carbon);
+  color: var(--color-porcelain);
+  padding: var(--space-160) 0;
+}
+
+.principlesGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.principleCard {
+  border-top: 1px solid var(--color-porcelain);
+  padding-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pNum {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 40px;
+  line-height: 1;
+  color: var(--color-bronze);
+}
+
+.pTitle {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 30px;
+  line-height: 34px;
+}
+
+.pLine {
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--color-travertine);
+}
+
+.processBand {
+  padding: var(--space-160) 0;
+}
+
+.processGrid {
+  margin-top: var(--space-56);
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.processCard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.processNum {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-bronze-text);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.processImg {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background-color: var(--color-limewash);
+}
+
+.processTitle {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 28px;
+  line-height: 32px;
+}
+
+.processLine {
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--color-lichen);
+}
+
+.peopleBand {
+  padding: 0 0 var(--space-160);
+}
+
+.peopleGrid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--grid-gutter);
+  row-gap: 32px;
+  align-items: start;
+}
+
+.peopleHeading {
+  grid-column: 1 / span 4;
+}
+
+.portraits {
+  grid-column: 5 / span 8;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.closingBand {
+  background-color: var(--color-olive);
+  color: var(--color-porcelain);
+  padding: 96px 0;
+}
+
+.closingRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.closingHeading {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 56px;
+  line-height: 60px;
+}
+
+@media (max-width: 1279px) {
+  .titleRow,
+  .storyGrid,
+  .peopleGrid {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+  .principlesGrid,
+  .portraits {
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .processGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .page {
+    padding-top: calc(var(--header-h) + 48px);
+  }
+  .titleRow {
+    padding-bottom: 32px;
+  }
+  .heroImg {
+    aspect-ratio: 4 / 5;
+  }
+  .storyBand,
+  .principlesBand,
+  .processBand {
+    padding: var(--space-72) 0;
+  }
+  .peopleBand {
+    padding-bottom: var(--space-72);
+  }
+  .pull {
+    font-size: 28px;
+    line-height: 36px;
+  }
+  .principlesGrid {
+    grid-template-columns: 1fr;
+  }
+  .processGrid {
+    display: flex;
+    overflow-x: auto;
+    gap: 16px;
+    padding-bottom: 8px;
+  }
+  .processCard {
+    flex: 0 0 220px;
+  }
+  .closingBand {
+    padding: 56px 0;
+  }
+  .closingHeading {
+    font-size: 36px;
+    line-height: 40px;
+  }
+}

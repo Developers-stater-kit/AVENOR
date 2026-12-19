@@ -1,0 +1,92 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  padding: 14px;
+  border: 1px solid;
+}
+
+.dark .frame {
+  background-color: var(--color-dark-card);
+  border-color: var(--line-dark);
+}
+
+.light .frame {
+  background-color: var(--color-limewash);
+  border-color: var(--color-travertine);
+}
+
+.monogram {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+}
+
+.dark .monogram {
+  color: var(--line-dark);
+}
+
+.light .monogram {
+  color: var(--color-travertine);
+}
+
+.label {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 10px;
+  line-height: 14px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.dark .label {
+  color: var(--color-ash);
+}
+
+.light .label {
+  color: var(--color-lichen);
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.name {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 20px;
+}
+
+.dark .name {
+  color: var(--color-porcelain);
+}
+
+.light .name {
+  color: var(--color-carbon);
+}
+
+.role {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.dark .role {
+  color: var(--color-ash);
+}
+
+.light .role {
+  color: var(--color-lichen);
+}

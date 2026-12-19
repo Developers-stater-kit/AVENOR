@@ -1,0 +1,377 @@
+.section {
+  background-color: var(--color-porcelain);
+  color: var(--color-carbon);
+  padding: 96px 0 0;
+}
+
+.introGrid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--grid-gutter);
+  row-gap: 48px;
+  align-items: start;
+}
+
+.introLeft {
+  grid-column: 1 / span 7;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.standfirst {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 36px;
+  line-height: 44px;
+}
+
+.body {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 29px;
+  color: var(--color-lichen);
+  max-width: 640px;
+}
+
+.introRight {
+  grid-column: 9 / span 4;
+  padding-top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.facts {
+  border-top: 1px solid var(--color-carbon);
+}
+
+.factRow {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-travertine);
+  font-size: 15px;
+  line-height: 22px;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.factLabel {
+  color: var(--color-lichen);
+}
+
+.band {
+  margin-top: 120px;
+}
+
+.featuresGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.featureCard {
+  border-top: 1px solid var(--color-carbon);
+  padding-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.featureTitle {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 28px;
+  line-height: 32px;
+}
+
+.featureText {
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--color-lichen);
+}
+
+/* Editorial image grid */
+.imageGrid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--grid-gutter);
+  gap: 24px;
+}
+
+.igLeft {
+  grid-column: 1 / span 5;
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background-color: var(--color-limewash);
+}
+
+.igRight {
+  grid-column: 6 / span 7;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.igWide {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background-color: var(--color-limewash);
+}
+
+.igSubRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.igSquare {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background-color: var(--color-limewash);
+}
+
+/* Plans */
+.planGrid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--grid-gutter);
+  row-gap: 32px;
+  align-items: start;
+}
+
+.planLeft {
+  grid-column: 1 / span 7;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.planTabs {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.planTab {
+  min-height: 44px;
+  padding: 8px 0;
+  font-size: 15px;
+  color: var(--color-lichen);
+  border-bottom: 2px solid transparent;
+}
+
+.planTabActive {
+  color: var(--color-carbon);
+  border-bottom-color: var(--color-carbon);
+}
+
+.planRight {
+  grid-column: 9 / span 4;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.planHeading {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 44px;
+  line-height: 50px;
+}
+
+.dataTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.dataTable th {
+  text-align: left;
+  padding: 0 0 12px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-lichen);
+  border-bottom: 1px solid var(--color-carbon);
+}
+
+.dataTable td {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-travertine);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.alignRight {
+  text-align: right;
+}
+
+.placeholderText {
+  color: var(--color-lichen);
+}
+
+/* Specification */
+.specGrid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--grid-gutter);
+  align-items: start;
+}
+
+.specTableWrap {
+  grid-column: 1 / span 8;
+}
+
+.specImgCol {
+  grid-column: 10 / span 3;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.specImg {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+}
+
+/* Location */
+.locGrid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--grid-gutter);
+  align-items: start;
+}
+
+.locImg {
+  grid-column: 1 / span 5;
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+
+.locRight {
+  grid-column: 7 / span 6;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Documents */
+.docsList {
+  max-width: 737px;
+  border-top: 1px solid var(--color-carbon);
+}
+
+.docRow {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--color-travertine);
+  font-size: 15px;
+}
+
+.docLeft {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Closing band */
+.closingBand {
+  margin-top: 120px;
+  background-color: var(--color-olive);
+  color: var(--color-porcelain);
+  padding: 96px 0;
+}
+
+.closingGrid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--grid-gutter);
+  align-items: center;
+  row-gap: 32px;
+}
+
+.closingHeading {
+  grid-column: 1 / span 7;
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 72px;
+  line-height: 72px;
+  letter-spacing: -0.025em;
+}
+
+.closingActions {
+  grid-column: 9 / span 4;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+@media (max-width: 1279px) {
+  .introGrid,
+  .imageGrid,
+  .planGrid,
+  .specGrid,
+  .locGrid,
+  .closingGrid {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+  .introRight {
+    padding-top: 0;
+    width: 100%;
+  }
+  .featuresGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .igLeft,
+  .locImg {
+    width: 100%;
+  }
+  .closingHeading {
+    font-size: 48px;
+    line-height: 52px;
+  }
+}
+
+@media (max-width: 767px) {
+  .section {
+    padding-top: 40px;
+  }
+  .standfirst {
+    font-size: 22px;
+    line-height: 29px;
+  }
+  .featuresGrid {
+    grid-template-columns: 1fr;
+  }
+  .band {
+    margin-top: 64px;
+  }
+  .specImgCol {
+    display: none;
+  }
+  .planHeading {
+    font-size: 32px;
+    line-height: 36px;
+  }
+  .closingBand {
+    margin-top: 64px;
+    padding: 56px 0;
+  }
+  .closingHeading {
+    font-size: 36px;
+    line-height: 40px;
+  }
+}

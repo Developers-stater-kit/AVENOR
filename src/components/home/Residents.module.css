@@ -1,0 +1,142 @@
+.section {
+  background-color: var(--color-porcelain);
+  color: var(--color-carbon);
+  padding: var(--space-192) 0;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--grid-gutter);
+  align-items: start;
+}
+
+.mediaCol {
+  grid-column: 1 / span 6;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.imageWrap {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background-color: var(--color-limewash);
+}
+
+.conceptPos {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  z-index: 2;
+}
+
+.caption {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--color-lichen);
+}
+
+.quoteCol {
+  grid-column: 8 / span 5;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.mark {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 120px;
+  line-height: 0.7;
+  color: var(--color-bronze);
+}
+
+.quote {
+  color: var(--color-lichen);
+}
+
+.attribution {
+  border-top: 1px solid var(--color-carbon);
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.author {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.context {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--color-lichen);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.arrowBtn {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-carbon);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-carbon);
+  transition:
+    background-color var(--dur-hover) var(--ease-settle),
+    color var(--dur-hover) var(--ease-settle);
+}
+
+.arrowBtn:hover {
+  background-color: var(--color-carbon);
+  color: var(--color-porcelain);
+}
+
+.counter {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.note {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--color-lichen);
+}
+
+@media (max-width: 1279px) {
+  .section {
+    padding: var(--space-120) 0;
+  }
+  .layout {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+  .mediaCol {
+    width: 100%;
+  }
+}
+
+@media (max-width: 767px) {
+  .section {
+    padding: var(--space-72) 0;
+  }
+  .mark {
+    font-size: 72px;
+  }
+  .quoteCol {
+    gap: 20px;
+  }
+}

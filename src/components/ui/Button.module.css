@@ -1,0 +1,216 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 48px;
+  padding: 0 20px 0 22px;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 20px;
+  letter-spacing: 0.005em;
+  border: 1px solid transparent;
+  transition:
+    background-color var(--dur-hover) var(--ease-settle),
+    border-color var(--dur-hover) var(--ease-settle),
+    color var(--dur-hover) var(--ease-settle),
+    transform var(--dur-press) var(--ease-settle);
+  white-space: nowrap;
+}
+
+.button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.arrow {
+  flex-shrink: 0;
+  transition: transform var(--dur-hover) var(--ease-settle);
+}
+
+.button:hover:not(:disabled) .arrow,
+.textBtn:hover .arrow {
+  transform: translateX(4px);
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+/* Primary light */
+.primaryLight {
+  background-color: var(--color-carbon);
+  color: var(--color-porcelain);
+}
+
+.primaryLight:hover:not(:disabled) {
+  background-color: var(--color-olive);
+}
+
+.primaryLight:active:not(:disabled) {
+  background-color: var(--color-olive-active);
+}
+
+.primaryLight:disabled {
+  background-color: var(--color-travertine);
+  color: var(--color-lichen);
+  cursor: not-allowed;
+}
+
+/* Primary dark */
+.primaryDark {
+  background-color: var(--color-porcelain);
+  color: var(--color-carbon);
+}
+
+.primaryDark:hover:not(:disabled) {
+  background-color: var(--color-travertine);
+}
+
+.primaryDark:active:not(:disabled) {
+  background-color: var(--color-dark-hover);
+}
+
+.primaryDark:disabled {
+  background-color: var(--line-dark);
+  color: var(--color-dark-disabled-text);
+  cursor: not-allowed;
+}
+
+/* Secondary light */
+.secondaryLight {
+  background-color: transparent;
+  color: var(--color-carbon);
+  border-color: var(--color-carbon);
+}
+
+.secondaryLight:hover:not(:disabled) {
+  background-color: var(--color-carbon);
+  color: var(--color-porcelain);
+}
+
+/* Secondary dark */
+.secondaryDark {
+  background-color: transparent;
+  color: var(--color-porcelain);
+  border-color: var(--color-porcelain);
+}
+
+.secondaryDark:hover:not(:disabled) {
+  background-color: var(--color-porcelain);
+  color: var(--color-carbon);
+}
+
+/* Text button / action link */
+.textBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 20px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  transition:
+    text-decoration-thickness var(--dur-hover) var(--ease-settle),
+    color var(--dur-hover) var(--ease-settle);
+}
+
+.textBtn:hover {
+  text-decoration-thickness: 2px;
+}
+
+.textLight {
+  color: var(--color-carbon);
+}
+
+.textDark {
+  color: var(--color-porcelain);
+}
+
+/* Status overrides */
+.stateSuccessLight {
+  background-color: var(--color-olive);
+  color: var(--color-porcelain);
+}
+
+.stateSuccessDark {
+  background-color: var(--color-porcelain);
+  color: var(--color-carbon);
+}
+
+.stateErrorLight {
+  background-color: var(--color-laterite);
+  color: var(--color-porcelain);
+}
+
+.stateErrorDark {
+  background-color: var(--color-laterite-on-dark);
+  color: var(--color-carbon);
+}
+
+/* Loading dashes */
+.dashes {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.dash {
+  width: 6px;
+  height: 1px;
+  background-color: currentColor;
+  animation: dash-fade 1s ease-in-out infinite;
+}
+
+.dash:nth-child(2) {
+  animation-delay: 0.18s;
+}
+
+.dash:nth-child(3) {
+  animation-delay: 0.36s;
+}
+
+@keyframes dash-fade {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+/* Inline text link */
+.inlineLink {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-thickness var(--dur-hover) var(--ease-settle);
+}
+
+.inlineLink:hover {
+  text-decoration-thickness: 2px;
+}
+
+.inlineLink:focus-visible {
+  outline-offset: var(--focus-offset-tight);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow,
+  .button {
+    transition: background-color var(--dur-hover) linear, color var(--dur-hover) linear;
+  }
+  .button:hover:not(:disabled) .arrow,
+  .textBtn:hover .arrow {
+    transform: none;
+  }
+  .dash {
+    animation: none;
+    opacity: 0.7;
+  }
+}

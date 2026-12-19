@@ -1,0 +1,192 @@
+{
+  "IMG-01": {
+    "id": "IMG-01",
+    "src": "/images/img-01-antara-facade.jpg",
+    "width": 1920,
+    "height": 823,
+    "alt": "Antara's west facade in morning light: concrete floor slabs, deep verandahs and teak screens behind a granite wall",
+    "objectPosition": "50% 38%",
+    "showConceptTag": false,
+    "caption": "Antara, Bengaluru · west facade in morning light"
+  },
+  "IMG-01-M": {
+    "id": "IMG-01-M",
+    "src": "/images/img-01m-antara-facade-mobile.jpg",
+    "width": 1200,
+    "height": 1500,
+    "alt": "Antara's west facade in morning light: concrete floor slabs, deep verandahs and teak screens behind a granite wall",
+    "objectPosition": "58% 50%",
+    "showConceptTag": false,
+    "caption": "Antara, Bengaluru · three facade bays"
+  },
+  "IMG-02": {
+    "id": "IMG-02",
+    "src": "/images/img-02-antara-courtyard.jpg",
+    "width": 1080,
+    "height": 1350,
+    "alt": "A planted courtyard with a frangipani tree, seen from a shaded stone verandah",
+    "objectPosition": "50% 55%",
+    "showConceptTag": false,
+    "caption": "Courtyard from the verandah, looking west"
+  },
+  "IMG-03": {
+    "id": "IMG-03",
+    "src": "/images/img-03-talav-villa.jpg",
+    "width": 1440,
+    "height": 960,
+    "alt": "A low laterite villa reflected in a still pool among coconut palms",
+    "objectPosition": "50% 50%",
+    "showConceptTag": false,
+    "caption": "Talav, Alibaug · reflecting pool and laterite pavilion"
+  },
+  "IMG-04": {
+    "id": "IMG-04",
+    "src": "/images/img-04-sthir-tower.jpg",
+    "width": 1000,
+    "height": 1250,
+    "alt": "A slender residential tower with planted balconies above street trees",
+    "objectPosition": "50% 30%",
+    "showConceptTag": false,
+    "caption": "Sthir, Mumbai · residential tower above street canopy"
+  },
+  "IMG-05": {
+    "id": "IMG-05",
+    "src": "/images/img-05-prakar-arcade.jpg",
+    "width": 1000,
+    "height": 1250,
+    "alt": "A brick arcade with sunlight falling across the floor towards a garden",
+    "objectPosition": "50% 45%",
+    "showConceptTag": false,
+    "caption": "Prakar, Ahmedabad · brick arcade opening to the garden"
+  },
+  "IMG-05-W": {
+    "id": "IMG-05-W",
+    "src": "/images/img-05w-prakar-arcade-wide.jpg",
+    "width": 1920,
+    "height": 823,
+    "alt": "A brick arcade with sunlight falling across the floor towards a garden",
+    "objectPosition": "50% 45%",
+    "showConceptTag": false,
+    "caption": "Prakar colonnade seen from the lawn"
+  },
+  "IMG-06": {
+    "id": "IMG-06",
+    "src": "/images/img-06-chhaya-stair.jpg",
+    "width": 1440,
+    "height": 1440,
+    "alt": "A cantilevered stone stair lit by a shaft of morning light",
+    "objectPosition": "45% 50%",
+    "showConceptTag": false,
+    "caption": "Chhaya, Pune · cantilevered stone stair"
+  },
+  "IMG-07": {
+    "id": "IMG-07",
+    "src": "/images/img-07-jali-light.jpg",
+    "width": 1440,
+    "height": 960,
+    "alt": "Diamond-shaped patches of sun cast through a jali screen onto a stone floor",
+    "objectPosition": "50% 50%",
+    "showConceptTag": false,
+    "caption": "Afternoon light study through perforated terracotta jali"
+  },
+  "IMG-08": {
+    "id": "IMG-08",
+    "src": "/images/img-08-travertine.jpg",
+    "width": 1080,
+    "height": 1080,
+    "alt": "Honed travertine stone surface",
+    "objectPosition": "50% 50%",
+    "showConceptTag": false,
+    "caption": "Honed, unfilled travertine sample"
+  },
+  "IMG-09": {
+    "id": "IMG-09",
+    "src": "/images/img-09-bengaluru-street.jpg",
+    "width": 1000,
+    "height": 1250,
+    "alt": "A Bengaluru street under arching rain trees in early light",
+    "objectPosition": "50% 60%",
+    "showConceptTag": false,
+    "caption": "Bengaluru · the street outside Antara, as it will be photographed"
+  },
+  "IMG-10": {
+    "id": "IMG-10",
+    "src": "/images/img-10-antara-living.jpg",
+    "width": 1440,
+    "height": 960,
+    "alt": "A sparse living room opening onto a shaded verandah and trees",
+    "objectPosition": "55% 50%",
+    "showConceptTag": false,
+    "caption": "Living room, west verandah beyond"
+  },
+  "IMG-11": {
+    "id": "IMG-11",
+    "src": "/images/img-11-card-model.jpg",
+    "width": 1440,
+    "height": 960,
+    "alt": "A white card model of a courtyard building in strong side light",
+    "objectPosition": "50% 60%",
+    "showConceptTag": false,
+    "caption": "Architectural card model under raking light"
+  },
+  "IMG-12": {
+    "id": "IMG-12",
+    "src": "/images/img-12-kota-stone.jpg",
+    "width": 900,
+    "height": 1350,
+    "alt": "Honed blue-grey Kota stone floor with slab joints",
+    "objectPosition": "50% 50%",
+    "showConceptTag": false,
+    "caption": "Kota stone, honed · living floors"
+  },
+  "IMG-13": {
+    "id": "IMG-13",
+    "src": "/images/img-13-antara-verandah.jpg",
+    "width": 1440,
+    "height": 960,
+    "alt": "Deep west-facing concrete verandah with teak slat screen and rain trees beyond",
+    "objectPosition": "50% 50%",
+    "showConceptTag": false,
+    "caption": "Three-metre west verandah with operable teak screen"
+  },
+  "IMG-14": {
+    "id": "IMG-14",
+    "src": "/images/img-14-antara-entrance.jpg",
+    "width": 1200,
+    "height": 1500,
+    "alt": "Recessed entrance in honed granite base wall with heavy teak pivot door",
+    "objectPosition": "50% 50%",
+    "showConceptTag": false,
+    "caption": "Ground entrance and teak pivot door"
+  },
+  "IMG-15": {
+    "id": "IMG-15",
+    "src": "/images/img-15-antara-bedroom.jpg",
+    "width": 1440,
+    "height": 960,
+    "alt": "Calm bedroom with lime-plaster walls, teak floor and courtyard window",
+    "objectPosition": "50% 50%",
+    "showConceptTag": false,
+    "caption": "East-facing bedroom opening to the courtyard"
+  },
+  "IMG-16": {
+    "id": "IMG-16",
+    "src": "/images/img-16-antara-roof-garden.jpg",
+    "width": 1440,
+    "height": 960,
+    "alt": "Roof terrace garden with concrete parapet, stone paving and timber pergola",
+    "objectPosition": "50% 50%",
+    "showConceptTag": false,
+    "caption": "Roof terrace above the rain-tree canopy"
+  },
+  "IMG-17": {
+    "id": "IMG-17",
+    "src": "/images/img-17-antara-formwork.jpg",
+    "width": 1440,
+    "height": 960,
+    "alt": "Freshly cast board-formed concrete slabs and timber formwork during construction",
+    "objectPosition": "50% 50%",
+    "showConceptTag": false,
+    "caption": "Board-formed concrete casting on site"
+  }
+}

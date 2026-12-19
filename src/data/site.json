@@ -1,0 +1,365 @@
+{
+  "brand": {
+    "name": "AVENOR",
+    "tagline": "Measured, then built.",
+    "legalEntity": "[AVENOR legal entity]",
+    "cin": "[—]",
+    "year": "2026",
+    "phone": "[+91 phone number]",
+    "phoneShort": "[+91 phone]",
+    "email": "[enquiries@avenor.domain]",
+    "officeLine1": "[Office address line 1]",
+    "officeLine2": "[Line 2], Mumbai [PIN]",
+    "officeShort": "[Office address], Mumbai",
+    "hours": "Monday to Saturday, 10:00–18:00 IST",
+    "conceptTag": "",
+    "fictionalNote": "Fictional project, for layout only",
+    "reraFooterNote": "RERA registration numbers are listed on each development page."
+  },
+  "navigation": [
+    {
+      "num": "01",
+      "label": "Developments",
+      "href": "/developments",
+      "previewImageId": "IMG-01-M",
+      "previewCaption": "Antara, Bengaluru · west facade"
+    },
+    {
+      "num": "02",
+      "label": "Philosophy",
+      "href": "/#philosophy",
+      "previewImageId": "IMG-07",
+      "previewCaption": "Light study through perforated jali"
+    },
+    {
+      "num": "03",
+      "label": "Locations",
+      "href": "/#locations",
+      "previewImageId": "IMG-09",
+      "previewCaption": "Bengaluru · rain-tree avenue"
+    },
+    {
+      "num": "04",
+      "label": "Journal",
+      "href": "/journal",
+      "previewImageId": "IMG-11",
+      "previewCaption": "Courtyard card model in side light"
+    },
+    {
+      "num": "05",
+      "label": "About",
+      "href": "/about",
+      "previewImageId": "IMG-02",
+      "previewCaption": "Antara · courtyard verandah"
+    }
+  ],
+  "social": [
+    {
+      "label": "Instagram",
+      "href": "#"
+    },
+    {
+      "label": "LinkedIn",
+      "href": "#"
+    },
+    {
+      "label": "YouTube",
+      "href": "#"
+    }
+  ],
+  "hero": {
+    "headlineLine1": "Measured,",
+    "headlineLine2": "then built.",
+    "lead": "AVENOR develops residences in India's cities with one discipline: design the building first, and let it speak for itself.",
+    "leadMobile": "AVENOR develops residences in India's cities with one discipline: design the building first.",
+    "primaryCta": "View developments",
+    "secondaryCta": "Arrange a private visit",
+    "conceptTag": "",
+    "counter": "01 / 12",
+    "indexLabel": "01 — Flagship",
+    "indexMeta": "Antara, Bengaluru · 4 and 5 bedroom residences",
+    "indexMobile": "01 — Antara, Bengaluru",
+    "indexStatus": "under-construction",
+    "indexCta": "Explore Antara"
+  },
+  "manifesto": {
+    "num": "02",
+    "label": "Manifesto",
+    "lines": [
+      {
+        "text": "We draw before we sell.",
+        "colStart": 1
+      },
+      {
+        "text": "We name every material.",
+        "colStart": 2
+      },
+      {
+        "text": "We publish the plans in full.",
+        "colStart": 3
+      },
+      {
+        "text": "And we build slowly enough",
+        "colStart": 4
+      },
+      {
+        "text": "to get it right.",
+        "colStart": 4
+      }
+    ],
+    "note": "Four sentences, not a slogan. Each is a promise the rest of the site keeps with a drawing, a specification or a photograph."
+  },
+  "developmentsSection": {
+    "num": "03",
+    "label": "Selected developments",
+    "heading": "Five buildings, each shown in full",
+    "allLink": "All developments",
+    "tabs": [
+      {
+        "key": "all",
+        "label": "All · 5"
+      },
+      {
+        "key": "in-planning",
+        "label": "In planning"
+      },
+      {
+        "key": "under-construction",
+        "label": "Under construction"
+      },
+      {
+        "key": "completed",
+        "label": "Completed"
+      }
+    ]
+  },
+  "signature": {
+    "num": "04",
+    "label": "Signature development",
+    "name": "Antara",
+    "quote": "The space between: every home is built around a planted courtyard that its rooms open onto, not a corridor.",
+    "insetCaption": "Living room, west verandah beyond.",
+    "primaryCta": "Explore Antara",
+    "secondaryCta": "Plans · PDF"
+  },
+  "philosophy": {
+    "num": "05",
+    "label": "Philosophy",
+    "readApproach": "Read our approach",
+    "principles": [
+      {
+        "numeral": "i.",
+        "heading": "Stone that is cut, not clad",
+        "body": "Where we use stone it is structural or solid, never a veneer glued to block work. It costs more on day one and looks better in year thirty.",
+        "imageId": "IMG-08"
+      },
+      {
+        "numeral": "ii.",
+        "heading": "Light is measured before walls are drawn",
+        "body": "Every plan is tested against the sun path of its own site, month by month, before the layout is fixed.",
+        "imageId": "IMG-07"
+      },
+      {
+        "numeral": "iii.",
+        "heading": "Nothing is added that the structure does not need",
+        "body": "",
+        "imageId": "IMG-06"
+      }
+    ]
+  },
+  "locations": {
+    "num": "06",
+    "label": "Locations",
+    "heading": "Five cities, chosen street by street",
+    "plotNote": "Plotted by latitude and longitude only. No outline of India is drawn."
+  },
+  "credibility": {
+    "num": "07",
+    "label": "Registration & people",
+    "heading": "What we can show, and nothing we cannot",
+    "intro": "Registration, delivery and the people accountable. No awards or rankings appear until they are verified and documented.",
+    "leadershipCaption": "The people accountable for each project, photographed on site.",
+    "allRegistrationsLink": "All five registrations",
+    "leadership": [
+      {
+        "id": "T-01",
+        "name": "[Name]",
+        "role": "Managing Director"
+      },
+      {
+        "id": "T-02",
+        "name": "[Name]",
+        "role": "Head of Design"
+      },
+      {
+        "id": "T-03",
+        "name": "[Name]",
+        "role": "Head of Construction"
+      },
+      {
+        "id": "T-04",
+        "name": "[Name]",
+        "role": "Client Relations"
+      }
+    ]
+  },
+  "residents": {
+    "num": "08",
+    "label": "Residents",
+    "imageId": "IMG-03",
+    "caption": "Talav, Alibaug · completed · Fictional project, for layout only",
+    "note": "Approved placeholder: the quotation stays bracketed until a resident has agreed to be quoted.",
+    "quotes": [
+      {
+        "text": "[A resident's own words, quoted verbatim and published with written consent.]",
+        "author": "[Name]",
+        "context": "Talav · resident since [year]"
+      },
+      {
+        "text": "[A second resident's own words, quoted verbatim and published with written consent.]",
+        "author": "[Name]",
+        "context": "Talav · resident since [year]"
+      }
+    ]
+  },
+  "journalSection": {
+    "num": "09",
+    "label": "Journal",
+    "allLink": "All journal entries"
+  },
+  "enquiry": {
+    "num": "10",
+    "label": "Private visit",
+    "heading": "Visit a building before you decide.",
+    "body": "Visits are by appointment and take about an hour, with someone who knows the drawings. No sales script, and no follow-up you did not ask for.",
+    "brochureLink": "Download a brochure",
+    "slotsLabel": "Preferred visit · India Standard Time",
+    "slots": [
+      "10:00",
+      "11:30",
+      "14:00",
+      "16:30"
+    ],
+    "notePlaceholder": "Anything we should prepare?",
+    "consentLabel": "AVENOR may contact me about this enquiry only.",
+    "submitLabel": "Request a visit",
+    "replyNote": "We reply within one working day."
+  },
+  "about": {
+    "heading": "We design the building first.",
+    "note": "AVENOR is a residential developer working in five Indian cities.",
+    "storyNum": "01",
+    "storyLabel": "Story",
+    "pullSentence": "Most homes are sold before anyone has looked closely at them. AVENOR works the other way round.",
+    "paragraphs": [
+      "Every AVENOR development begins with months of measured drawing, site observation and material testing before a single floor plate is priced or marketed. We publish the plans, the stone and timber schedule, and the RERA registration in the same place.",
+      "This discipline keeps our portfolio deliberately small: five buildings across five cities, each built with teams who remain accountable from excavation through handover."
+    ],
+    "principlesNum": "02",
+    "principlesLabel": "Principles",
+    "principles": [
+      {
+        "numeral": "01",
+        "title": "Architecture over advertising",
+        "line": "Drawings and specifications come before any campaign."
+      },
+      {
+        "numeral": "02",
+        "title": "Quality over quantity",
+        "line": "One careful building at a time in each city we enter."
+      },
+      {
+        "numeral": "03",
+        "title": "Permanence over trends",
+        "line": "Materials chosen for how they weather in year thirty."
+      },
+      {
+        "numeral": "04",
+        "title": "Confidence without extravagance",
+        "line": "Restraint in proportion, light and finish."
+      }
+    ],
+    "processNum": "03",
+    "processLabel": "Process",
+    "processHeading": "How a building is made",
+    "process": [
+      {
+        "num": "01",
+        "title": "Drawing",
+        "line": "Measured plans, sections and courtyard proportions.",
+        "imageId": "IMG-11"
+      },
+      {
+        "num": "02",
+        "title": "Light study",
+        "line": "Month-by-month sun paths tested before walls are fixed.",
+        "imageId": "IMG-07"
+      },
+      {
+        "num": "03",
+        "title": "Material",
+        "line": "Solid stone, board-formed concrete and teak sampled on site.",
+        "imageId": "IMG-08"
+      },
+      {
+        "num": "04",
+        "title": "Construction",
+        "line": "Exposed structure poured slowly and inspected in full.",
+        "imageId": "IMG-05"
+      },
+      {
+        "num": "05",
+        "title": "Handover",
+        "line": "Complete documentation, drawings and maintenance records.",
+        "imageId": "IMG-03"
+      }
+    ],
+    "peopleNum": "04",
+    "peopleLabel": "People",
+    "peopleHeading": "The people accountable for each building",
+    "closingHeading": "Visit a building before you decide."
+  },
+  "contact": {
+    "heading": "Visit, call or write.",
+    "officeLabel": "Office",
+    "phoneLabel": "Telephone",
+    "emailLabel": "Email",
+    "calendarLabel": "Select a visit date",
+    "timeLabel": "Select a time (IST)"
+  },
+  "legal": {
+    "privacy": {
+      "label": "Legal · Placeholder",
+      "title": "Privacy notice",
+      "standfirst": "[Approved privacy notice text to be supplied by AVENOR's legal counsel before launch.]",
+      "paragraphs": [
+        "[Sample copy] This website does not store form submissions in the browser or share enquiry details with third parties. When the enquiry backend is connected, contact details supplied through the visit form will be used solely to respond to the specific enquiry requested.",
+        "[Data retention period, grievance officer name, registered address and contact email to be supplied by AVENOR.]"
+      ]
+    },
+    "terms": {
+      "label": "Legal · Placeholder",
+      "title": "Terms of use",
+      "standfirst": "[Approved terms of use text to be supplied by AVENOR's legal counsel before launch.]",
+      "paragraphs": [
+        "[Sample copy] All developments displayed on this template site are fictional showcase projects created for layout and architectural presentation purposes.",
+        "[Governing law, intellectual property terms and jurisdiction details to be supplied by AVENOR.]"
+      ]
+    },
+    "disclaimer": {
+      "label": "Legal · Placeholder",
+      "title": "Disclaimer",
+      "standfirst": "[Approved RERA and statutory disclaimer text to be supplied by AVENOR before launch.]",
+      "paragraphs": [
+        "[Sample copy] Nothing on this website constitutes an offer, allotment or contract. All carpet areas, plans, specifications and completion schedules remain subject to the respective state RERA filings once real project data is published.",
+        "[State RERA authority URLs and statutory registration notices to be added per development.]"
+      ]
+    }
+  },
+  "notFound": {
+    "label": "Error 404",
+    "title": "This page could not be found.",
+    "standfirst": "The drawing or entry you are looking for may have moved or does not exist.",
+    "cta": "Return to home"
+  }
+}

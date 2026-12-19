@@ -1,0 +1,123 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: var(--color-carbon);
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--color-carbon);
+  outline-offset: var(--focus-offset-card);
+}
+
+.imageWrap {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--color-limewash);
+}
+
+.r32 {
+  aspect-ratio: 3 / 2;
+}
+
+.r45 {
+  aspect-ratio: 4 / 5;
+}
+
+.r11 {
+  aspect-ratio: 1 / 1;
+}
+
+.imgInner {
+  position: absolute;
+  inset: 0;
+  transition: transform var(--dur-zoom) var(--ease-settle);
+}
+
+.card:hover .imgInner {
+  transform: scale(1.03);
+}
+
+.conceptPos {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  z-index: 2;
+}
+
+.headRow {
+  border-top: 1px solid var(--color-travertine);
+  padding-top: 12px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  transition: border-color var(--dur-hover) var(--ease-settle);
+}
+
+.card:hover .headRow {
+  border-top-color: var(--color-carbon);
+}
+
+.name {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+
+.nameLarge {
+  font-size: 48px;
+}
+
+.nameStd {
+  font-size: 36px;
+}
+
+.card:hover .name {
+  text-decoration: underline;
+  text-underline-offset: 8px;
+  text-decoration-thickness: 1px;
+}
+
+.num {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--color-bronze-text);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.sizes {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--color-lichen);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+@media (max-width: 767px) {
+  .imageWrap {
+    aspect-ratio: 3 / 2 !important;
+  }
+  .nameLarge {
+    font-size: 40px;
+  }
+  .nameStd {
+    font-size: 30px;
+  }
+  .card:hover .imgInner {
+    transform: none;
+  }
+}

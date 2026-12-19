@@ -1,0 +1,157 @@
+.section {
+  background-color: var(--color-limewash);
+  color: var(--color-carbon);
+  overflow: hidden;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 817px) minmax(0, 1fr);
+  column-gap: 24px;
+  max-width: var(--grid-max);
+  margin: 0 auto;
+}
+
+.mediaCol {
+  position: relative;
+  height: 1000px;
+  overflow: hidden;
+  background-color: var(--color-travertine);
+}
+
+.parallaxInner {
+  position: absolute;
+  inset: -4% 0;
+}
+
+.conceptPos {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  z-index: 2;
+}
+
+.textCol {
+  padding: 96px 80px 96px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.name {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 120px;
+  line-height: 108px;
+  letter-spacing: -0.03em;
+}
+
+.quote {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 28px;
+  line-height: 36px;
+}
+
+.insetRow {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.insetImg {
+  position: relative;
+  width: 200px;
+  aspect-ratio: 3 / 2;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.insetCaption {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--color-lichen);
+}
+
+.facts {
+  border-top: 1px solid var(--color-carbon);
+}
+
+.factRow {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 16px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line-limewash);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.factLabel {
+  color: var(--color-lichen);
+}
+
+.factMobileHide {
+  display: grid;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.note {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--color-lichen);
+}
+
+@media (min-width: 1680px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 1279px) {
+  .grid {
+    display: flex;
+    flex-direction: column;
+  }
+  .mediaCol {
+    height: auto;
+    aspect-ratio: 4 / 5;
+    width: 100%;
+  }
+  .textCol {
+    padding: 56px var(--grid-margin) 72px;
+  }
+}
+
+@media (max-width: 767px) {
+  .textCol {
+    padding: 40px 20px 64px;
+    gap: 22px;
+  }
+  .name {
+    font-size: 72px;
+    line-height: 64px;
+  }
+  .quote {
+    font-size: 22px;
+    line-height: 29px;
+  }
+  .insetRow {
+    display: none;
+  }
+  .factMobileHide {
+    display: none;
+  }
+  .primaryAction {
+    width: 100%;
+  }
+}
