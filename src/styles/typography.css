@@ -1,344 +1,170 @@
 /*
- * AVENOR — Typography Scale (exact V2 Section D values)
- * Display headings are always Newsreader weight 300. No bold headings. No italics.
+ * AVENOR V3 — Typography
+ * Display: Fraunces (variable: opsz, wght, SOFT, WONK) — sharp, high optical size, light weight.
+ * Text:    Inter Tight — precise contemporary grotesk.
+ * Data:    Geist Mono — specifications, coordinates, registrations.
  */
 
-.t-display {
-  font-family: var(--font-serif);
+.t-display,
+.t-hero,
+.t-page,
+.t-detail,
+.t-h2,
+.t-statement,
+.t-h3,
+.t-h4,
+.t-quote {
+  font-family: var(--font-display);
   font-weight: 300;
   font-optical-sizing: auto;
-  font-size: 128px;
-  line-height: 120px;
-  letter-spacing: -0.025em;
-  text-wrap: balance;
+  font-variation-settings:
+    'SOFT' 0,
+    'WONK' 0;
+  font-feature-settings: 'kern', 'liga', 'ss01';
 }
 
-@media (min-width: 1680px) {
-  .t-display {
-    font-size: 160px;
-    line-height: 150px;
-  }
+/* Hero display — the brand's loudest voice */
+.t-hero {
+  font-size: var(--fs-hero);
+  line-height: 0.86;
+  letter-spacing: -0.045em;
 }
 
-@media (max-width: 1279px) {
-  .t-display {
-    font-size: 88px;
-    line-height: 84px;
-  }
+/* Page titles */
+.t-page {
+  font-size: var(--fs-page);
+  line-height: 0.88;
+  letter-spacing: -0.04em;
 }
 
-@media (max-width: 767px) {
-  .t-display {
-    font-size: 56px;
-    line-height: 56px;
-  }
+/* Development names on detail heroes */
+.t-detail {
+  font-size: var(--fs-detail);
+  line-height: 0.82;
+  letter-spacing: -0.05em;
 }
 
-.t-h1-page {
-  font-family: var(--font-serif);
-  font-weight: 300;
-  font-optical-sizing: auto;
-  font-size: 120px;
-  line-height: 112px;
-  letter-spacing: -0.03em;
-  text-wrap: balance;
-}
-
-@media (max-width: 1279px) {
-  .t-h1-page {
-    font-size: 88px;
-    line-height: 84px;
-  }
-}
-
-@media (max-width: 767px) {
-  .t-h1-page {
-    font-size: 52px;
-    line-height: 52px;
-  }
-}
-
-.t-h1-detail {
-  font-family: var(--font-serif);
-  font-weight: 300;
-  font-optical-sizing: auto;
-  font-size: 160px;
-  line-height: 140px;
-  letter-spacing: -0.035em;
-}
-
-@media (max-width: 1279px) {
-  .t-h1-detail {
-    font-size: 120px;
-    line-height: 108px;
-  }
-}
-
-@media (max-width: 767px) {
-  .t-h1-detail {
-    font-size: 80px;
-    line-height: 72px;
-  }
-}
-
+/* Section headlines */
 .t-h2 {
-  font-family: var(--font-serif);
-  font-weight: 300;
-  font-optical-sizing: auto;
-  font-size: 88px;
-  line-height: 88px;
+  font-size: var(--fs-h2);
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+/* Large editorial statements */
+.t-statement {
+  font-size: var(--fs-statement);
+  line-height: 1.04;
   letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
-@media (max-width: 1279px) {
-  .t-h2 {
-    font-size: 64px;
-    line-height: 66px;
-  }
-}
-
-@media (max-width: 767px) {
-  .t-h2 {
-    font-size: 40px;
-    line-height: 44px;
-  }
-}
-
-.t-h2-statement {
-  font-family: var(--font-serif);
-  font-weight: 300;
-  font-optical-sizing: auto;
-  font-size: 96px;
-  line-height: 92px;
-  letter-spacing: -0.03em;
-  text-wrap: balance;
-}
-
-@media (max-width: 1279px) {
-  .t-h2-statement {
-    font-size: 72px;
-    line-height: 70px;
-  }
-}
-
-@media (max-width: 767px) {
-  .t-h2-statement {
-    font-size: 48px;
-    line-height: 48px;
-  }
-}
-
+/* Project titles */
 .t-h3 {
-  font-family: var(--font-serif);
-  font-weight: 300;
-  font-optical-sizing: auto;
-  font-size: 56px;
-  line-height: 62px;
-  letter-spacing: -0.02em;
+  font-size: var(--fs-h3);
+  line-height: 1;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
-@media (max-width: 1279px) {
-  .t-h3 {
-    font-size: 40px;
-    line-height: 46px;
-  }
-}
-
-@media (max-width: 767px) {
-  .t-h3 {
-    font-size: 34px;
-    line-height: 38px;
-  }
-}
-
-.t-manifesto {
-  font-family: var(--font-serif);
-  font-weight: 300;
-  font-optical-sizing: auto;
-  font-size: 80px;
-  line-height: 88px;
-  letter-spacing: -0.02em;
-}
-
-@media (max-width: 1279px) {
-  .t-manifesto {
-    font-size: 56px;
-    line-height: 62px;
-  }
-}
-
-@media (max-width: 767px) {
-  .t-manifesto {
-    font-size: 38px;
-    line-height: 44px;
-  }
+.t-h4 {
+  font-size: var(--fs-h4);
+  font-weight: 350;
+  line-height: 1.15;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
 }
 
 .t-quote {
-  font-family: var(--font-serif);
-  font-weight: 300;
-  font-optical-sizing: auto;
-  font-size: 40px;
-  line-height: 50px;
-  letter-spacing: -0.01em;
+  font-size: clamp(26px, 2.6vw, 46px);
+  line-height: 1.14;
+  letter-spacing: -0.018em;
+  font-style: italic;
 }
 
-@media (max-width: 767px) {
-  .t-quote {
-    font-size: 28px;
-    line-height: 36px;
-  }
+/* Italic accent inside display lines */
+.t-italic {
+  font-style: italic;
+  font-variation-settings:
+    'SOFT' 30,
+    'WONK' 1;
 }
 
-.t-pull-quote {
-  font-family: var(--font-serif);
-  font-weight: 300;
-  font-optical-sizing: auto;
-  font-size: 48px;
-  line-height: 56px;
-  letter-spacing: -0.01em;
-}
-
-@media (max-width: 767px) {
-  .t-pull-quote {
-    font-size: 30px;
-    line-height: 36px;
-  }
-}
-
-.t-standfirst {
-  font-family: var(--font-serif);
-  font-weight: 300;
-  font-optical-sizing: auto;
-  font-size: 28px;
-  line-height: 36px;
-}
-
-@media (max-width: 767px) {
-  .t-standfirst {
-    font-size: 22px;
-    line-height: 29px;
-  }
-}
-
-.t-article {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-optical-sizing: auto;
-  font-size: 21px;
-  line-height: 34px;
-  text-wrap: pretty;
-}
-
-@media (max-width: 1279px) {
-  .t-article {
-    font-size: 20px;
-    line-height: 32px;
-  }
-}
-
-@media (max-width: 767px) {
-  .t-article {
-    font-size: 19px;
-    line-height: 31px;
-  }
-}
-
+/* Lead copy */
 .t-lead {
   font-family: var(--font-sans);
-  font-weight: 400;
-  font-size: 20px;
-  line-height: 32px;
+  font-size: var(--fs-lead);
+  font-weight: 380;
+  line-height: 1.5;
+  letter-spacing: -0.006em;
   text-wrap: pretty;
 }
 
-@media (max-width: 1279px) {
-  .t-lead {
-    font-size: 18px;
-    line-height: 28px;
-  }
-}
-
-@media (max-width: 767px) {
-  .t-lead {
-    font-size: 16px;
-    line-height: 26px;
-  }
-}
-
+/* Body copy */
 .t-body {
   font-family: var(--font-sans);
+  font-size: var(--fs-body);
   font-weight: 400;
-  font-size: 17px;
-  line-height: 27px;
+  line-height: 1.62;
   text-wrap: pretty;
 }
 
-@media (max-width: 767px) {
-  .t-body {
-    font-size: 16px;
-    line-height: 26px;
-  }
+.t-small {
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+  line-height: 1.5;
 }
 
-.t-ui {
+/* Navigation & buttons */
+.t-nav {
   font-family: var(--font-sans);
+  font-size: 13.5px;
   font-weight: 500;
-  font-size: 15px;
-  line-height: 20px;
-  letter-spacing: 0.005em;
+  line-height: 1;
+  letter-spacing: 0.01em;
 }
 
-.t-info {
+/* Labels, eyebrows, metadata */
+.t-meta {
   font-family: var(--font-sans);
-  font-weight: 400;
-  font-size: 14px;
-  line-height: 20px;
-  font-variant-numeric: tabular-nums lining-nums;
+  font-size: var(--fs-meta);
+  font-weight: 550;
+  line-height: 1.3;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
 
-.t-caption {
-  font-family: var(--font-sans);
-  font-weight: 400;
-  font-size: 13px;
-  line-height: 20px;
-}
-
-.t-label {
-  font-family: var(--font-sans);
-  font-weight: 600;
+/* Specifications, coordinates, registration numbers */
+.t-mono {
+  font-family: var(--font-mono);
   font-size: 12px;
-  line-height: 16px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
 }
 
-.t-tag {
-  font-family: var(--font-sans);
-  font-weight: 600;
-  font-size: 11px;
-  line-height: 14px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-@media (max-width: 767px) {
-  .t-tag {
-    font-size: 10px;
-    line-height: 14px;
-  }
+/* Editorial numbering */
+.t-num {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-style: italic;
+  font-variant-numeric: lining-nums;
+  font-variation-settings:
+    'SOFT' 50,
+    'WONK' 1;
+  color: var(--accent);
 }
 
 .t-tabular {
   font-variant-numeric: tabular-nums lining-nums;
 }
 
-.t-numeral {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: 24px;
-  line-height: 1;
-  color: var(--color-bronze-text);
+.muted {
+  color: var(--fg-muted);
+}
+
+.accent {
+  color: var(--accent);
 }

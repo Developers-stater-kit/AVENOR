@@ -1,26 +1,35 @@
-import type { Metadata } from 'next';
-import { Newsreader, Hanken_Grotesk } from 'next/font/google';
+import type { Metadata, Viewport } from 'next';
+import { Fraunces, Inter_Tight, Geist_Mono } from 'next/font/google';
 import '@/styles/tokens.css';
 import '@/styles/globals.css';
 import '@/styles/typography.css';
 import { MotionProvider } from '@/components/motion/MotionProvider';
-import { ScrollProgressBar } from '@/components/motion/ScrollProgressBar';
-import { OpeningSequence } from '@/components/motion/OpeningSequence';
+import { StageProvider } from '@/components/motion/Stage';
+import { TransitionProvider } from '@/components/motion/Transition';
+import { Preloader } from '@/components/motion/Preloader';
+import { Cursor } from '@/components/motion/Cursor';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
-import { VisitBar } from '@/components/layout/VisitBar';
+import { MobileBar } from '@/components/layout/MobileBar';
 
-const newsreader = Newsreader({
-  subsets: ['latin', 'latin-ext'],
-  weight: ['300', '400', '500'],
-  variable: '--font-newsreader',
+// OFL-licensed families (Google Fonts), self-hosted by next/font.
+const fraunces = Fraunces({
+  subsets: ['latin'],
+  style: ['normal', 'italic'],
+  axes: ['opsz', 'SOFT', 'WONK'],
+  variable: '--font-fraunces',
   display: 'swap',
 });
 
-const hankenGrotesk = Hanken_Grotesk({
-  subsets: ['latin', 'latin-ext'],
-  weight: ['400', '500', '600'],
-  variable: '--font-hanken-grotesk',
+const interTight = Inter_Tight({
+  subsets: ['latin'],
+  variable: '--font-inter-tight',
+  display: 'swap',
+});
+
+const geistMono = Geist_Mono({
+  subsets: ['latin'],
+  variable: '--font-geist-mono',
   display: 'swap',
 });
 
@@ -28,7 +37,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://avenor.example'),
   title: 'AVENOR — Measured, then built.',
   description:
-    "AVENOR develops residences in India's cities with one discipline: design the building first, and let it speak for itself.",
+    'AVENOR develops a small number of architectural residences in five Indian cities. Plans, specifications and RERA filings published in full.',
   openGraph: {
     title: 'AVENOR — Measured, then built.',
     description:
@@ -38,28 +47,42 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  themeColor: '#141412',
+};
+
+/*
+ * Runs before first paint: decides whether the opening sequence plays, so the
+ * page underneath never flashes. First visit in a session → 'play'.
+ * Returning visit, reduced motion or no storage → 'skip'.
+ */
+const introScript = `(function(){var d=document.documentElement;try{var r=window.matchMedia('(prefers-reduced-motion: reduce)').matches;var s=window.sessionStorage.getItem('avenor-intro');d.setAttribute('data-intro',(r||s)?'skip':'play');}catch(e){d.setAttribute('data-intro','skip');}})();`;
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
-      lang="en"
-      className={`${newsreader.variable} ${hankenGrotesk.variable}`}
+      lang="en-IN"
+      className={`${fraunces.variable} ${interTight.variable} ${geistMono.variable}`}
       suppressHydrationWarning
     >
-      <body className="has-visit-bar" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: introScript }} />
+      </head>
+      <body suppressHydrationWarning>
         <MotionProvider>
-          <a href="#main-content" className="skip-link">
-            Skip to content
-          </a>
-          <ScrollProgressBar />
-          <OpeningSequence />
-          <Header />
-          <main id="main-content">{children}</main>
-          <Footer />
-          <VisitBar />
+          <StageProvider>
+            <TransitionProvider>
+              <a href="#main-content" className="skip-link">
+                Skip to content
+              </a>
+              <Preloader />
+              <Cursor />
+              <Header />
+              <main id="main-content">{children}</main>
+              <Footer />
+              <MobileBar />
+            </TransitionProvider>
+          </StageProvider>
         </MotionProvider>
       </body>
     </html>

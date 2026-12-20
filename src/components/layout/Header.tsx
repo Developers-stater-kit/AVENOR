@@ -1,131 +1,141 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
-import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { SITE_CONTENT } from '@/utils/data-content';
-import { Wordmark, WordmarkPlain } from '@/components/ui/Logo';
-import { Icon } from '@/components/ui/Icon';
+import { TLink } from '@/components/motion/Transition';
+import { Wordmark } from '@/components/ui/Logo';
 import styles from './Header.module.css';
 
 const MenuOverlay = dynamic(() => import('./MenuOverlay').then((mod) => mod.MenuOverlay), {
   ssr: false,
 });
 
+type Tone = 'dark' | 'light';
+
+/** Which surface sits directly under the header? */
+function sampleTone(headerEl: HTMLElement | null): Tone {
+  const y = (headerEl?.offsetHeight ?? 80) / 2;
+  const stack = document.elementsFromPoint(Math.min(40, window.innerWidth / 2), y);
+  for (const el of stack) {
+    if (headerEl && headerEl.contains(el)) continue;
+    const surf = (el as HTMLElement).closest<HTMLElement>('[data-surface]');
+    if (surf) return surf.dataset.surface === 'dark' ? 'dark' : 'light';
+  }
+  return 'light';
+}
+
 export function Header() {
   const pathname = usePathname();
-  const isHome = pathname === '/';
+  const headerRef = useRef<HTMLElement>(null);
+  const menuBtnRef = useRef<HTMLButtonElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [tone, setTone] = useState<Tone>('dark');
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
-  const [inEnquire, setInEnquire] = useState(false);
-  const lastScrollY = useRef(0);
-  const menuBtnRef = useRef<HTMLButtonElement>(null);
+  const lastY = useRef(0);
+  const ticking = useRef(false);
 
-  useEffect(() => {
-    const onScroll = () => {
-      const y = window.scrollY;
-      setScrolled(y > 120);
-
-      if (y <= 120) {
-        setHidden(false);
-      } else if (y > lastScrollY.current + 4) {
-        setHidden(true);
-      } else if (y < lastScrollY.current - 8) {
-        setHidden(false);
-      }
-      lastScrollY.current = y;
-    };
-
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+  const update = useCallback(() => {
+    ticking.current = false;
+    const y = window.scrollY;
+    setScrolled(y > 24);
+    if (y < 160) setHidden(false);
+    else if (y > lastY.current + 6) setHidden(true);
+    else if (y < lastY.current - 6) setHidden(false);
+    lastY.current = y;
+    setTone(sampleTone(headerRef.current));
   }, []);
 
   useEffect(() => {
-    const target = document.getElementById('enquire');
-    if (!target) {
-      setInEnquire(false);
-      return;
-    }
-    const obs = new IntersectionObserver(
-      ([entry]) => setInEnquire(Boolean(entry?.isIntersecting)),
-      { threshold: 0.1 },
-    );
-    obs.observe(target);
-    return () => obs.disconnect();
-  }, [pathname]);
+    const onScroll = () => {
+      if (ticking.current) return;
+      ticking.current = true;
+      requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, [update]);
 
-  const overHero = isHome && !scrolled && !menuOpen;
-  const enquireHref = isHome ? '#enquire' : '/contact';
+  // Re-sample after route swaps (the transition curtain lifts later).
+  useEffect(() => {
+    setHidden(false);
+    const ts = [60, 400, 1200].map((ms) => window.setTimeout(update, ms));
+    return () => ts.forEach((t) => window.clearTimeout(t));
+  }, [pathname, update]);
+
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
+
+  const isCurrent = (href: string) =>
+    !href.startsWith('/#') && href !== '/' && pathname.startsWith(href);
+
+  const headerClass = [
+    styles.header,
+    tone === 'dark' ? styles.onDark : styles.onLight,
+    scrolled ? styles.scrolled : '',
+    hidden && !menuOpen ? styles.hidden : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   return (
     <>
-      <header
-        className={`${styles.header} ${overHero ? styles.overHero : ''} ${hidden && !menuOpen ? styles.hidden : ''}`.trim()}
-      >
+      <header ref={headerRef} className={headerClass} data-intro-hide>
         <div className={styles.inner}>
-          <Link href="/" className={styles.brandLink} aria-label="AVENOR home">
-            <Wordmark
-              height={24}
-              color="var(--color-carbon)"
-              className={styles.wordmarkDesktop}
-            />
-            <WordmarkPlain
-              height={14}
-              color="var(--color-carbon)"
-              className={styles.wordmarkMobile}
-            />
-          </Link>
+          <TLink href="/" className={styles.brand} aria-label="AVENOR — home">
+            <Wordmark height={20} color="currentColor" className={styles.wordmark} />
+          </TLink>
 
-          <nav className={styles.nav} aria-label="Main">
-            {SITE_CONTENT.navigation.map((item) => {
-              const isCurrent =
-                item.href !== '/' &&
-                !item.href.startsWith('/#') &&
-                pathname.startsWith(item.href);
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  aria-current={isCurrent ? 'page' : undefined}
-                  className={`${styles.navLink} ${isCurrent ? styles.navLinkCurrent : ''}`.trim()}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
+          <nav className={styles.nav} aria-label="Primary">
+            {SITE_CONTENT.navigation
+              .filter((n) => n.href !== '/contact')
+              .map((item) => {
+                const current = isCurrent(item.href);
+                return (
+                  <TLink
+                    key={item.href}
+                    href={item.href}
+                    className={`${styles.navLink} ${current ? styles.current : ''}`.trim()}
+                    aria-current={current ? 'page' : undefined}
+                  >
+                    <span className={styles.navText} data-text={item.label}>
+                      {item.label}
+                    </span>
+                  </TLink>
+                );
+              })}
           </nav>
 
           <div className={styles.actions}>
-            <Link
-              href={enquireHref}
-              className={`${styles.enquireBtn} ${inEnquire ? styles.enquireHidden : ''}`.trim()}
-            >
-              Enquire
-            </Link>
+            <TLink href="/contact" className={styles.cta}>
+              <span className={styles.ctaFill} aria-hidden="true" />
+              <span className={styles.ctaText}>Private consultation</span>
+            </TLink>
             <button
               ref={menuBtnRef}
               type="button"
               className={styles.menuBtn}
               aria-expanded={menuOpen}
-              aria-label="Open navigation menu"
+              aria-controls="site-menu"
               onClick={() => setMenuOpen(true)}
             >
-              <Icon name="menu" size={22} />
+              <span className={styles.menuLabel}>Menu</span>
+              <span className={styles.menuIcon} aria-hidden="true">
+                <span />
+                <span />
+              </span>
             </button>
           </div>
         </div>
       </header>
 
-      {menuOpen ? (
-        <MenuOverlay
-          open={menuOpen}
-          onClose={() => setMenuOpen(false)}
-          returnFocusRef={menuBtnRef}
-        />
-      ) : null}
+      <MenuOverlay open={menuOpen} onClose={closeMenu} returnFocusRef={menuBtnRef} />
     </>
   );
 }

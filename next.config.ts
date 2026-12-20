@@ -8,6 +8,7 @@ const nextConfig: NextConfig = {
     minimumCacheTTL: 60 * 60 * 24 * 30,
     deviceSizes: [390, 640, 834, 1080, 1280, 1440, 1680, 1920, 2560],
     imageSizes: [64, 96, 120, 180, 200, 256, 384],
+    qualities: [70, 75, 80, 82, 85],
   },
 };
 

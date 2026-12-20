@@ -1,85 +1,57 @@
 'use client';
 
 import React from 'react';
-import Link from 'next/link';
-import Image from 'next/image';
-import { JOURNAL_ENTRIES, SITE_CONTENT, getImageById } from '@/utils/data-content';
-import { Container } from '@/components/layout/Container';
-import { DatumReveal, FadeRise, ImageReveal } from '@/components/motion/Reveal';
+import { JOURNAL_ENTRIES, SITE_CONTENT } from '@/utils/data-content';
+import { Fade, Words } from '@/components/motion/Reveal';
+import { SectionLabel } from '@/components/ui/SectionLabel';
+import { Media } from '@/components/ui/Media';
 import { Button } from '@/components/ui/Button';
+import { TLink } from '@/components/motion/Transition';
 import styles from './JournalTeaser.module.css';
 
 export function JournalTeaser() {
-  const { journalSection } = SITE_CONTENT;
-  const lead = JOURNAL_ENTRIES[0]!;
-  const side = JOURNAL_ENTRIES.slice(1, 3);
-  const leadImg = getImageById(lead.imageId);
+  const { journalSection: c } = SITE_CONTENT;
+  const lead = JOURNAL_ENTRIES.find((e) => e.lead) ?? JOURNAL_ENTRIES[0]!;
+  const rest = JOURNAL_ENTRIES.filter((e) => e.slug !== lead.slug).slice(0, 3);
 
   return (
-    <section className={styles.section} aria-label="Journal">
-      <Container>
-        <DatumReveal num={journalSection.num} label={journalSection.label} />
-
-        <div className={styles.layout}>
-          <Link href={`/journal/${lead.slug}`} className={styles.leadCard}>
-            <ImageReveal className={styles.leadImgWrap}>
-              <div className={styles.imgInner}>
-                <Image
-                  src={leadImg.src}
-                  alt={leadImg.alt}
-                  fill
-                  sizes="(min-width:1280px) 737px, 100vw"
-                  style={{ objectFit: 'cover', objectPosition: leadImg.objectPosition }}
-                />
-              </div>
-            </ImageReveal>
-            <FadeRise delay={0.08}>
-              <span className={`t-label ${styles.meta}`}>
-                {lead.category} · {lead.readTime}
-              </span>
-              <h2 className={`t-h3 ${styles.leadTitle}`} style={{ marginTop: 12 }}>
-                {lead.title}
-              </h2>
-              <p className={`t-body ${styles.deck}`} style={{ marginTop: 12 }}>
-                {lead.deck}
-              </p>
-            </FadeRise>
-          </Link>
-
-          <div className={styles.sideList}>
-            {side.map((item, idx) => {
-              const img = getImageById(item.imageId);
-              return (
-                <FadeRise key={item.slug} delay={0.1 + idx * 0.08}>
-                  <Link href={`/journal/${item.slug}`} className={styles.sideCard}>
-                    <div className={styles.sideImgWrap}>
-                      <div className={styles.imgInner}>
-                        <Image
-                          src={img.src}
-                          alt={img.alt}
-                          fill
-                          sizes="(min-width:1280px) 180px, 96px"
-                          style={{ objectFit: 'cover', objectPosition: img.objectPosition }}
-                        />
-                      </div>
-                    </div>
-                    <div className={styles.sideText}>
-                      <span className={`t-label ${styles.meta}`}>{item.category}</span>
-                      <h3 className={styles.sideTitle}>{item.title}</h3>
-                    </div>
-                  </Link>
-                </FadeRise>
-              );
-            })}
-          </div>
+    <section className={`${styles.section} surface-ivory`} data-surface="light" aria-labelledby="journal-title">
+      <div className="wrap">
+        <SectionLabel num={c.num} label={c.label} />
+        <div className={styles.head}>
+          <Words as="h2" text={c.heading} className={`t-h2 ${styles.title}`} italicWords={['drawing']} />
+          <Button href="/journal" variant="text">
+            {c.allLink}
+          </Button>
         </div>
 
-        <FadeRise className={styles.allLinkWrap} delay={0.12}>
-          <Button href="/journal" variant="text">
-            {journalSection.allLink}
-          </Button>
-        </FadeRise>
-      </Container>
+        <div className={styles.grid}>
+          <TLink href={`/journal/${lead.slug}`} className={styles.lead} data-cursor="Read">
+            <Media image={lead.imageId} className={styles.leadImg} sizes="(min-width: 1024px) 56vw, 100vw" parallax={6} />
+            <div className={styles.leadText}>
+              <span className="t-meta accent">
+                {lead.category} · {lead.readTime}
+              </span>
+              <h3 className={`t-h3 ${styles.leadTitle}`}>{lead.title}</h3>
+              <p className="t-body muted">{lead.deck}</p>
+            </div>
+          </TLink>
+
+          <ul className={styles.list}>
+            {rest.map((e, i) => (
+              <Fade as="li" key={e.slug} delay={i * 0.08}>
+                <TLink href={`/journal/${e.slug}`} className={styles.item} data-cursor="Read">
+                  <Media image={e.imageId} className={styles.itemImg} sizes="160px" reveal="none" />
+                  <div className={styles.itemText}>
+                    <span className="t-meta muted">{e.category}</span>
+                    <span className={styles.itemTitle}>{e.title}</span>
+                  </div>
+                </TLink>
+              </Fade>
+            ))}
+          </ul>
+        </div>
+      </div>
     </section>
   );
 }

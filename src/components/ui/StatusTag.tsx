@@ -2,34 +2,28 @@ import React from 'react';
 import type { DevelopmentStatus } from '@/utils/data-content';
 import styles from './StatusTag.module.css';
 
-interface StatusTagProps {
-  status: DevelopmentStatus;
-  label: string;
-  surface?: 'light' | 'dark';
-  className?: string;
-}
-
+/**
+ * Status mark. Filled square = built (completed / ready);
+ * half square = on site; outline = on paper (planning / launching).
+ */
 export function StatusTag({
   status,
   label,
-  surface = 'light',
   className = '',
-}: StatusTagProps) {
-  let sqClass = styles.sqPlanningLight;
-
-  if (status === 'under-construction') {
-    sqClass = surface === 'dark' ? styles.sqConstructionDark : styles.sqConstructionLight;
-  } else if (status === 'ready' || status === 'completed') {
-    sqClass = styles.sqBronze;
-  } else {
-    sqClass = surface === 'dark' ? styles.sqPlanningDark : styles.sqPlanningLight;
-  }
-
+}: {
+  status: DevelopmentStatus;
+  label: string;
+  className?: string;
+}) {
+  const kind =
+    status === 'completed' || status === 'ready'
+      ? styles.built
+      : status === 'under-construction'
+        ? styles.site
+        : styles.paper;
   return (
-    <span
-      className={`${styles.tag} ${surface === 'dark' ? styles.dark : styles.light} ${className}`.trim()}
-    >
-      <span className={`${styles.square} ${sqClass}`} aria-hidden="true" />
+    <span className={`${styles.tag} ${className}`.trim()}>
+      <span className={`${styles.mark} ${kind}`} aria-hidden="true" />
       <span>{label}</span>
     </span>
   );

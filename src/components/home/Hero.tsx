@@ -1,180 +1,139 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
+import React, { useRef } from 'react';
 import { getImageProps } from 'next/image';
-import { m, useScroll, useSpring, useTransform } from 'motion/react';
+import { m, useScroll, useTransform } from 'motion/react';
 import { SITE_CONTENT, getImageById } from '@/utils/data-content';
-import { Container } from '@/components/layout/Container';
-import { Button } from '@/components/ui/Button';
-import { StatusTag } from '@/components/ui/StatusTag';
-import { Icon } from '@/components/ui/Icon';
+import { useStageReady } from '@/components/motion/Stage';
 import { useAppReducedMotion } from '@/components/motion/MotionProvider';
+import { TLink } from '@/components/motion/Transition';
+import { EASE_CURTAIN, EASE_SETTLE } from '@/components/motion/Reveal';
 import styles from './Hero.module.css';
 
-const SETTLE: [number, number, number, number] = [0.16, 1, 0.3, 1];
-
 export function Hero() {
-  const sectionRef = useRef<HTMLElement>(null);
+  const ref = useRef<HTMLElement>(null);
+  const ready = useStageReady();
   const reduced = useAppReducedMotion();
-  const [isDesktop, setIsDesktop] = useState(false);
   const { hero } = SITE_CONTENT;
-  const desktopImg = getImageById('IMG-01');
-  const mobileImg = getImageById('IMG-01-M');
+  const desktop = getImageById('IMG-01');
+  const mobile = getImageById('IMG-01-M');
 
-  useEffect(() => {
-    const mq = window.matchMedia('(min-width: 768px)');
-    const update = () => setIsDesktop(mq.matches);
-    update();
-    mq.addEventListener('change', update);
-    return () => mq.removeEventListener('change', update);
-  }, []);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
+  const imgY = useTransform(scrollYProgress, [0, 1], ['0%', reduced ? '0%' : '22%']);
+  const imgScale = useTransform(scrollYProgress, [0, 1], [1, reduced ? 1 : 1.12]);
+  const shade = useTransform(scrollYProgress, [0, 0.9], [0, 0.65]);
+  const textY = useTransform(scrollYProgress, [0, 1], ['0%', reduced ? '0%' : '-38%']);
+  const textOpacity = useTransform(scrollYProgress, [0.35, 0.8], [1, 0]);
 
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start start', 'end start'],
+  const common = { alt: desktop.alt, sizes: '100vw', priority: true, quality: 82 };
+  const {
+    props: { srcSet: desktopSet, ...imgProps },
+  } = getImageProps({ ...common, src: desktop.src, width: desktop.width, height: desktop.height });
+  const {
+    props: { srcSet: mobileSet },
+  } = getImageProps({ ...common, src: mobile.src, width: mobile.width, height: mobile.height });
+
+  const show = (delay: number, y = 18) => ({
+    initial: { opacity: 0, y },
+    animate: ready ? { opacity: 1, y: 0 } : { opacity: 0, y },
+    transition: { duration: 1.1, delay, ease: EASE_SETTLE },
   });
-  const smooth = useSpring(scrollYProgress, { stiffness: 150, damping: 28, restDelta: 0.001 });
-  const imgY = useTransform(smooth, [0, 1], ['0%', '16%']);
-  const imgScale = useTransform(smooth, [0, 1], [1.0, 1.08]);
-  const textY = useTransform(smooth, [0, 1], ['0%', '-10%']);
 
-  const parallaxOn = isDesktop && !reduced;
-
-  const common = { alt: desktopImg.alt, sizes: '100vw', priority: true };
-  const {
-    props: { srcSet: desktopSrcSet, ...restDesktop },
-  } = getImageProps({ ...common, src: desktopImg.src, width: desktopImg.width, height: desktopImg.height });
-  const {
-    props: { srcSet: mobileSrcSet },
-  } = getImageProps({ ...common, src: mobileImg.src, width: mobileImg.width, height: mobileImg.height });
+  const line = (i: number) => ({
+    initial: { y: '108%', fontWeight: 160 },
+    animate: ready ? { y: '0%', fontWeight: 300 } : { y: '108%', fontWeight: 160 },
+    transition: {
+      y: { duration: 1.35, delay: 0.55 + i * 0.13, ease: EASE_SETTLE },
+      fontWeight: { duration: 2.2, delay: 0.7 + i * 0.13, ease: EASE_SETTLE },
+    },
+  });
 
   return (
-    <section ref={sectionRef} className={styles.hero} aria-label="Introduction">
-      <div className={styles.mediaWrap}>
+    <section ref={ref} className={`${styles.hero} surface-ink`} data-surface="dark" aria-labelledby="hero-title">
+      <m.div className={styles.media} style={{ y: imgY, scale: imgScale }} data-intro-media>
         <m.div
-          style={{
-            position: 'absolute',
-            inset: 0,
-            y: parallaxOn ? imgY : 0,
-            scale: parallaxOn ? imgScale : 1,
-            willChange: parallaxOn ? 'transform' : 'auto',
-          }}
-          initial={reduced ? false : { scale: 1.06 }}
-          animate={{ scale: 1.0 }}
-          transition={{ duration: 1.15, ease: SETTLE }}
+          className={styles.mediaInner}
+          initial={{ scale: 1.16 }}
+          animate={{ scale: ready ? 1 : 1.16 }}
+          transition={{ duration: 2.4, ease: EASE_SETTLE }}
         >
           <picture>
-            <source media="(max-width: 767px)" srcSet={mobileSrcSet} />
-            <source media="(min-width: 768px)" srcSet={desktopSrcSet} />
-            <img {...restDesktop} alt={desktopImg.alt} className={styles.mediaImg} fetchPriority="high" />
+            <source media="(max-width: 767px)" srcSet={mobileSet} />
+            <source media="(min-width: 768px)" srcSet={desktopSet} />
+            {/* eslint-disable-next-line jsx-a11y/alt-text */}
+            <img {...imgProps} className={styles.img} fetchPriority="high" />
           </picture>
         </m.div>
+        <div className={styles.grade} aria-hidden="true" />
+        <m.div className={styles.shade} style={{ opacity: shade }} aria-hidden="true" />
+      </m.div>
 
-        <span className={styles.counterPos} aria-hidden="true">
-          {hero.counter}
-        </span>
-      </div>
+      <m.div className={`wrap ${styles.content}`} style={{ y: textY, opacity: textOpacity }}>
+        <div className={styles.topRow}>
+          <m.span className="t-meta" {...show(0.9, 0)}>
+            {hero.eyebrow}
+          </m.span>
+          <m.span className={`t-mono ${styles.coord}`} {...show(1.0, 0)}>
+            {hero.flagshipCoord}
+          </m.span>
+        </div>
 
-      {/* Connected architectural drafting line directly beneath hero media */}
-      <m.span
-        aria-hidden="true"
-        style={{
-          display: 'block',
-          height: '1px',
-          backgroundColor: 'var(--color-travertine)',
-          transformOrigin: 'center center',
-        }}
-        initial={reduced ? false : { scaleX: 0 }}
-        animate={{ scaleX: 1 }}
-        transition={{ duration: 0.9, delay: 0.2, ease: SETTLE }}
-      />
-
-      <Container>
-        <m.div
-          className={styles.textBlock}
-          style={{ y: parallaxOn ? textY : 0, willChange: parallaxOn ? 'transform' : 'auto' }}
-        >
-          <h1 className={`${styles.headline} t-display`}>
-            <span className={styles.headlineLine}>
-              <m.span
-                className={styles.headlineInner}
-                initial={reduced ? false : { y: '105%', opacity: 0 }}
-                animate={{ y: '0%', opacity: 1 }}
-                transition={{ duration: 0.85, delay: 0.14, ease: SETTLE }}
-              >
+        <div className={styles.main}>
+          <h1 id="hero-title" className={`t-hero ${styles.title}`} aria-label="Measured, then built.">
+            <span className="line-mask" aria-hidden="true">
+              <m.span className={styles.titleLine} {...line(0)}>
                 {hero.headlineLine1}
               </m.span>
             </span>
-            <span className={styles.headlineLine}>
-              <m.span
-                className={styles.headlineInner}
-                initial={reduced ? false : { y: '105%', opacity: 0 }}
-                animate={{ y: '0%', opacity: 1 }}
-                transition={{ duration: 0.85, delay: 0.26, ease: SETTLE }}
-              >
-                {hero.headlineLine2}
+            <span className="line-mask" aria-hidden="true">
+              <m.span className={`${styles.titleLine} ${styles.indent}`} {...line(1)}>
+                {hero.headlineLine2a} <span className="t-italic">{hero.headlineLine2b}</span>
               </m.span>
             </span>
           </h1>
 
-          <m.div
-            className={styles.sideCol}
-            initial={reduced ? false : { opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.42, ease: SETTLE }}
-          >
-            <p className={`t-lead ${styles.leadDesktop}`}>{hero.lead}</p>
-            <p className={`t-lead ${styles.leadMobile}`}>{hero.leadMobile}</p>
+          <m.div className={styles.side} {...show(1.15)}>
+            <p className={`t-lead ${styles.lead}`}>{hero.lead}</p>
             <div className={styles.actions}>
-              <Button href="/developments" variant="primary" className={styles.primaryAction}>
-                {hero.primaryCta}
-              </Button>
-              <Button href="#enquire" variant="text" className={styles.secondaryAction}>
+              <TLink href="/developments" className={styles.primary}>
+                <span>{hero.primaryCta}</span>
+                <span className={styles.arrow} aria-hidden="true" />
+              </TLink>
+              <TLink href="/contact" className={`${styles.secondary} u-link-static`}>
                 {hero.secondaryCta}
-              </Button>
+              </TLink>
             </div>
           </m.div>
-        </m.div>
+        </div>
 
-        <m.div
-          className={styles.indexStrip}
-          style={{ position: 'relative', borderTopColor: 'transparent' }}
-          initial={reduced ? false : { opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.56, ease: SETTLE }}
-        >
+        <div className={styles.strip}>
           <m.span
+            className={styles.stripRule}
             aria-hidden="true"
-            style={{
-              position: 'absolute',
-              top: 0,
-              left: 0,
-              right: 0,
-              height: '1px',
-              backgroundColor: 'var(--color-carbon)',
-              transformOrigin: 'left center',
-            }}
-            initial={reduced ? false : { scaleX: 0 }}
-            animate={{ scaleX: 1 }}
-            transition={{ duration: 0.75, delay: 0.5, ease: SETTLE }}
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: ready ? 1 : 0 }}
+            transition={{ duration: 1.6, delay: 0.9, ease: EASE_CURTAIN }}
           />
-          <span className={styles.idxFlag}>{hero.indexLabel}</span>
-          <span className={styles.idxMeta}>{hero.indexMeta}</span>
-          <div className={styles.idxStatus}>
-            <StatusTag status="under-construction" label="Under construction" />
-          </div>
-          <Link href="/developments/antara" className={styles.idxCta}>
-            <span>{hero.indexCta}</span>
-            <Icon name="arrow" size={16} />
-          </Link>
-        </m.div>
-
-        <Link href="/developments/antara" className={styles.indexMobileRow}>
-          <span>{hero.indexMobile}</span>
-          <Icon name="arrow" size={16} />
-        </Link>
-      </Container>
+          <m.div className={styles.stripInner} {...show(1.35, 10)}>
+            <span className={`t-meta ${styles.flag}`}>
+              <span className={styles.flagNum}>01</span> {hero.flagshipLabel}
+            </span>
+            <span className={styles.flagName}>{hero.flagshipName}</span>
+            <span className={styles.flagMeta}>{hero.flagshipMeta}</span>
+            <span className={styles.status}>
+              <span className={styles.statusDot} aria-hidden="true" />
+              {hero.flagshipStatus}
+            </span>
+            <TLink href="/developments/antara" className={`${styles.flagLink} u-link`}>
+              Explore Antara
+            </TLink>
+            <span className={styles.scrollCue} aria-hidden="true">
+              <span>{hero.scrollCue}</span>
+              <span className={styles.scrollLine} />
+            </span>
+          </m.div>
+        </div>
+      </m.div>
     </section>
   );
 }

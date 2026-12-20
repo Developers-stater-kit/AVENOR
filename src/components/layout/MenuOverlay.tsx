@@ -1,17 +1,16 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
 import Image from 'next/image';
+import { usePathname } from 'next/navigation';
 import { m, AnimatePresence } from 'motion/react';
-import { SITE_CONTENT, getImageById } from '@/utils/data-content';
-import { Wordmark, WordmarkPlain } from '@/components/ui/Logo';
-import { Icon } from '@/components/ui/Icon';
-import { Button } from '@/components/ui/Button';
+import { DEVELOPMENTS, SITE_CONTENT, getImageById } from '@/utils/data-content';
+import { TLink } from '@/components/motion/Transition';
+import { Wordmark } from '@/components/ui/Logo';
 import { useAppReducedMotion } from '@/components/motion/MotionProvider';
 import styles from './MenuOverlay.module.css';
 
-const DRAFT: [number, number, number, number] = [0.65, 0, 0.35, 1];
+const CURTAIN: [number, number, number, number] = [0.76, 0, 0.24, 1];
 const SETTLE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 interface MenuOverlayProps {
@@ -21,45 +20,38 @@ interface MenuOverlayProps {
 }
 
 /**
- * Full-screen Carbon navigation overlay (desktop clip drop, mobile bottom sheet).
- * Lazily mounted only when opened so initial page JS stays light.
+ * Full-screen navigation.
+ * Desktop: editorial index with live project previews.
+ * Mobile:  its own composition — stacked index, development strip, thumb-reach actions.
  */
 export function MenuOverlay({ open, onClose, returnFocusRef }: MenuOverlayProps) {
   const reduced = useAppReducedMotion();
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [isMobile, setIsMobile] = useState(false);
+  const pathname = usePathname();
+  const [active, setActive] = useState<number | null>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
-  const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const { navigation, brand, social } = SITE_CONTENT;
 
-  useEffect(() => {
-    const check = () => setIsMobile(window.innerWidth < 768);
-    check();
-    window.addEventListener('resize', check);
-    return () => window.removeEventListener('resize', check);
-  }, []);
-
+  // Scroll lock, focus management, Escape, focus trap.
   useEffect(() => {
     if (!open) return;
+    const returnTo = returnFocusRef?.current;
+    document.documentElement.classList.add('is-locked');
+    const t = window.setTimeout(() => closeRef.current?.focus(), 80);
 
-    const focusTarget = returnFocusRef?.current;
-    document.body.classList.add('scroll-locked');
-    closeBtnRef.current?.focus();
-
-    const handleKey = (e: KeyboardEvent) => {
+    const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         e.preventDefault();
         onClose();
         return;
       }
       if (e.key !== 'Tab' || !dialogRef.current) return;
-      const focusables = dialogRef.current.querySelectorAll<HTMLElement>(
-        'a[href], button:not([disabled])',
-      );
-      if (focusables.length === 0) return;
-      const first = focusables[0];
-      const last = focusables[focusables.length - 1];
+      const els = Array.from(
+        dialogRef.current.querySelectorAll<HTMLElement>('a[href], button:not([disabled])'),
+      ).filter((el) => el.offsetParent !== null);
+      const first = els[0];
+      const last = els[els.length - 1];
       if (!first || !last) return;
-
       if (e.shiftKey && document.activeElement === first) {
         e.preventDefault();
         last.focus();
@@ -68,145 +60,192 @@ export function MenuOverlay({ open, onClose, returnFocusRef }: MenuOverlayProps)
         first.focus();
       }
     };
-
-    window.addEventListener('keydown', handleKey);
+    window.addEventListener('keydown', onKey);
     return () => {
-      document.body.classList.remove('scroll-locked');
-      window.removeEventListener('keydown', handleKey);
-      focusTarget?.focus();
+      window.clearTimeout(t);
+      window.removeEventListener('keydown', onKey);
+      document.documentElement.classList.remove('is-locked');
+      returnTo?.focus({ preventScroll: true });
     };
   }, [open, onClose, returnFocusRef]);
 
-  const activeNav = SITE_CONTENT.navigation[activeIndex] ?? SITE_CONTENT.navigation[0]!;
-  const previewImg = getImageById(activeNav.previewImageId);
+  useEffect(() => {
+    if (open) setActive(null);
+  }, [open]);
 
-  const initialAnim = reduced
-    ? { opacity: 0 }
-    : isMobile
-      ? { y: '100%' }
-      : { clipPath: 'inset(0 0 100% 0)' };
-  const animateAnim = reduced
-    ? { opacity: 1 }
-    : isMobile
-      ? { y: '0%' }
-      : { clipPath: 'inset(0 0 0% 0)' };
-  const exitAnim = reduced
-    ? { opacity: 0 }
-    : isMobile
-      ? { y: '100%' }
-      : { clipPath: 'inset(0 0 100% 0)' };
+  const handleNav = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    // In-page anchors on the home page: close first, then scroll once unlocked.
+    if (href.startsWith('/#') && pathname === '/') {
+      e.preventDefault();
+      onClose();
+      window.setTimeout(() => {
+        document.getElementById(href.slice(2))?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+      }, 120);
+      return;
+    }
+    onClose();
+  };
+
+  const preview = getImageById(navigation[active ?? 0]?.previewImageId ?? 'IMG-01-M');
+  const previewCaption = navigation[active ?? 0]?.previewCaption ?? '';
+
+  const layer = (delay: number) =>
+    reduced
+      ? { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 }, transition: { duration: 0.2 } }
+      : {
+          initial: { clipPath: 'inset(0% 0% 100% 0%)' },
+          animate: { clipPath: 'inset(0% 0% 0% 0%)', transition: { duration: 0.9, delay, ease: CURTAIN } },
+          exit: { clipPath: 'inset(0% 0% 100% 0%)', transition: { duration: 0.7, delay: 0.12 - delay, ease: CURTAIN } },
+        };
+
+  const item = (i: number) => ({
+    initial: reduced ? { opacity: 0 } : { y: '110%' },
+    animate: reduced
+      ? { opacity: 1, transition: { duration: 0.2 } }
+      : { y: '0%', transition: { duration: 1, delay: 0.42 + i * 0.06, ease: SETTLE } },
+    exit: reduced ? { opacity: 0 } : { y: '-110%', transition: { duration: 0.45, ease: CURTAIN } },
+  });
+
+  const fade = (delay: number) => ({
+    initial: { opacity: 0, y: reduced ? 0 : 14 },
+    animate: { opacity: 1, y: 0, transition: { duration: 0.8, delay: reduced ? 0 : delay, ease: SETTLE } },
+    exit: { opacity: 0, transition: { duration: 0.25 } },
+  });
 
   return (
     <AnimatePresence>
       {open ? (
-        <m.div
+        <div
           ref={dialogRef}
-          className={`${styles.overlay} surface-dark`}
+          id="site-menu"
+          className={styles.root}
           role="dialog"
           aria-modal="true"
-          aria-label="Site navigation"
-          initial={initialAnim}
-          animate={animateAnim}
-          exit={exitAnim}
-          transition={{
-            duration: reduced ? 0.16 : isMobile ? 0.42 : 0.64,
-            ease: isMobile ? SETTLE : DRAFT,
-          }}
+          aria-label="Site menu"
         >
-          <div className={styles.topRow}>
-            <Link href="/" onClick={onClose} aria-label="AVENOR Home">
-              {isMobile ? (
-                <WordmarkPlain height={14} color="var(--color-porcelain)" />
-              ) : (
-                <Wordmark height={24} color="var(--color-porcelain)" />
-              )}
-            </Link>
-            <button
-              ref={closeBtnRef}
-              type="button"
-              className={styles.closeBtn}
-              onClick={onClose}
-              aria-label="Close menu"
-            >
-              <span>Close</span>
-              <Icon name="close" size={20} />
-            </button>
-          </div>
+          <m.div className={styles.layerStone} {...layer(0)} />
+          <m.div className={`${styles.layer} surface-ink`} {...layer(0.1)}>
+            <div className={styles.top}>
+              <TLink href="/" onClick={(e) => handleNav(e, '/')} aria-label="AVENOR — home" className={styles.brand}>
+                <Wordmark height={20} color="currentColor" />
+              </TLink>
+              <m.button
+                ref={closeRef}
+                type="button"
+                className={styles.close}
+                onClick={onClose}
+                {...fade(0.5)}
+              >
+                <span>Close</span>
+                <span className={styles.closeIcon} aria-hidden="true" />
+              </m.button>
+            </div>
 
-          <div className={styles.body}>
-            <nav className={styles.list} aria-label="Menu">
-              {SITE_CONTENT.navigation.map((item, idx) => (
-                <m.div
-                  key={item.href}
-                  initial={reduced ? false : { y: 24, opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  transition={{
-                    duration: reduced ? 0 : 0.45,
-                    delay: reduced ? 0 : 0.18 + idx * 0.06,
-                    ease: SETTLE,
-                  }}
-                >
-                  <Link
-                    href={item.href}
-                    className={`${styles.itemLink} ${activeIndex === idx ? styles.itemActive : ''}`.trim()}
-                    onMouseEnter={() => setActiveIndex(idx)}
-                    onFocus={() => setActiveIndex(idx)}
-                    onClick={onClose}
-                  >
-                    <span className={styles.itemNum}>{item.num}</span>
-                    <span className={styles.itemName}>{item.label}</span>
-                  </Link>
-                </m.div>
-              ))}
-              <div className={styles.mobileCta}>
-                <Button href="/contact" variant="primary" surface="dark" fullWidth onClick={onClose}>
-                  Arrange a private visit
-                </Button>
+            <div className={styles.body}>
+              <nav className={styles.list} aria-label="Menu">
+                <m.span className={`t-meta ${styles.listLabel}`} {...fade(0.4)}>
+                  Index
+                </m.span>
+                <ul onMouseLeave={() => setActive(null)}>
+                  {navigation.map((nav, i) => {
+                    const current =
+                      !nav.href.startsWith('/#') && nav.href !== '/' && pathname.startsWith(nav.href);
+                    const dim = active !== null && active !== i;
+                    return (
+                      <li key={nav.href} className={styles.row}>
+                        <TLink
+                          href={nav.href}
+                          className={`${styles.link} ${dim ? styles.dim : ''} ${current ? styles.current : ''}`.trim()}
+                          aria-current={current ? 'page' : undefined}
+                          onMouseEnter={() => setActive(i)}
+                          onFocus={() => setActive(i)}
+                          onClick={(e) => handleNav(e, nav.href)}
+                        >
+                          <span className={styles.num}>{nav.num}</span>
+                          <span className="line-mask">
+                            <m.span className={styles.label} {...item(i)}>
+                              {nav.label}
+                            </m.span>
+                          </span>
+                        </TLink>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </nav>
+
+              {/* Desktop: live preview */}
+              <m.figure className={styles.preview} {...fade(0.6)}>
+                <div className={styles.previewFrame}>
+                  <AnimatePresence initial={false}>
+                    <m.div
+                      key={preview.id}
+                      className={styles.previewImg}
+                      initial={reduced ? { opacity: 0 } : { clipPath: 'inset(100% 0% 0% 0%)', scale: 1.12 }}
+                      animate={{ clipPath: 'inset(0% 0% 0% 0%)', scale: 1, opacity: 1 }}
+                      exit={{ opacity: 0, transition: { duration: 0.6, delay: 0.3 } }}
+                      transition={{ duration: 0.9, ease: CURTAIN }}
+                    >
+                      <Image
+                        src={preview.src}
+                        alt=""
+                        fill
+                        sizes="(min-width: 1024px) 30vw, 1px"
+                        style={{ objectFit: 'cover', objectPosition: preview.objectPosition }}
+                      />
+                    </m.div>
+                  </AnimatePresence>
+                </div>
+                <figcaption className={`t-mono ${styles.previewCaption}`}>{previewCaption}</figcaption>
+              </m.figure>
+
+              {/* Mobile: development strip */}
+              <m.div className={styles.strip} {...fade(0.7)}>
+                <span className={`t-meta ${styles.listLabel}`}>Developments</span>
+                <ul className={styles.stripList}>
+                  {DEVELOPMENTS.map((d) => {
+                    const img = getImageById(d.cardImageId);
+                    return (
+                      <li key={d.slug}>
+                        <TLink href={`/developments/${d.slug}`} className={styles.stripCard} onClick={onClose}>
+                          <span className={styles.stripImg}>
+                            <Image src={img.src} alt="" fill sizes="120px" style={{ objectFit: 'cover', objectPosition: d.indexObjectPosition }} />
+                          </span>
+                          <span className={styles.stripName}>{d.name}</span>
+                          <span className={styles.stripCity}>{d.city}</span>
+                        </TLink>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </m.div>
+            </div>
+
+            <m.div className={styles.foot} {...fade(0.75)}>
+              <div className={styles.contact}>
+                <span className="t-meta muted">Enquiries</span>
+                <a href={`tel:${brand.phoneShort}`} className="u-link">{brand.phone}</a>
+                <a href={`mailto:${brand.email}`} className="u-link">{brand.email}</a>
               </div>
-            </nav>
-
-            <div className={styles.preview}>
-              <div className={styles.previewFrame}>
-                <AnimatePresence mode="wait">
-                  <m.div
-                    key={previewImg.id}
-                    initial={reduced ? { opacity: 0 } : { clipPath: 'inset(50% 0 50% 0)' }}
-                    animate={reduced ? { opacity: 1 } : { clipPath: 'inset(0% 0 0% 0)' }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: reduced ? 0.16 : 0.48, ease: SETTLE }}
-                    style={{ position: 'absolute', inset: 0 }}
-                  >
-                    <Image
-                      src={previewImg.src}
-                      alt={previewImg.alt}
-                      fill
-                      sizes="411px"
-                      style={{ objectFit: 'cover', objectPosition: previewImg.objectPosition }}
-                    />
-                  </m.div>
-                </AnimatePresence>
+              <div className={styles.contact}>
+                <span className="t-meta muted">Office</span>
+                <span>{brand.officeShort}</span>
+                <span className="muted">{brand.hours}</span>
               </div>
-              <p className={styles.previewCaption}>{activeNav.previewCaption}</p>
-            </div>
-          </div>
-
-          <div className={styles.footerRow}>
-            <div className={styles.contacts}>
-              <span>{SITE_CONTENT.brand.phone}</span>
-              <span>{SITE_CONTENT.brand.email}</span>
-              {SITE_CONTENT.social.map((s) => (
-                <a key={s.label} href={s.href}>
-                  {s.label}
-                </a>
-              ))}
-            </div>
-            <div className={styles.desktopCta}>
-              <Button href="/contact" variant="primary" surface="dark" onClick={onClose}>
-                Arrange a private visit
-              </Button>
-            </div>
-          </div>
-        </m.div>
+              <div className={styles.socials}>
+                {social.map((s) => (
+                  <a key={s.label} href={s.href} className="u-link">
+                    {s.label}
+                  </a>
+                ))}
+              </div>
+              <TLink href="/contact" className={styles.cta} onClick={onClose}>
+                <span>Arrange a private visit</span>
+                <span className={styles.ctaArrow} aria-hidden="true" />
+              </TLink>
+            </m.div>
+          </m.div>
+        </div>
       ) : null}
     </AnimatePresence>
   );

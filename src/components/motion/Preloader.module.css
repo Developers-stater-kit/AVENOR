@@ -1,0 +1,72 @@
+.root {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-intro);
+  background-color: var(--charcoal-950);
+  pointer-events: auto;
+  cursor: progress;
+}
+
+:global(html[data-intro='play']) .root,
+:global(html[data-intro='reveal']) .root {
+  display: block;
+}
+
+:global(html[data-intro='reveal']) .root {
+  pointer-events: none;
+}
+
+.svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.datum {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background-color: rgba(242, 237, 228, 0.42);
+  transform: scaleX(0);
+  transform-origin: center;
+  will-change: transform;
+}
+
+.caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mist-on-dark);
+  opacity: 0;
+}
+
+.sep {
+  width: 14px;
+  height: 1px;
+  background-color: currentColor;
+  opacity: 0.6;
+}
+
+@media (max-width: 639px) {
+  .caption {
+    gap: 8px;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+  }
+
+  .sep {
+    width: 6px;
+  }
+}

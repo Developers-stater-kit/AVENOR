@@ -1,134 +1,94 @@
 'use client';
 
 import React from 'react';
-import Link from 'next/link';
-import { Icon } from './Icon';
+import { TLink } from '@/components/motion/Transition';
 import styles from './Button.module.css';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'text';
-export type ButtonSurface = 'light' | 'dark';
+export type ButtonVariant = 'solid' | 'outline' | 'text';
 export type ButtonState = 'idle' | 'loading' | 'success' | 'error';
 
 interface BaseProps {
   children: React.ReactNode;
   variant?: ButtonVariant;
-  surface?: ButtonSurface;
-  showArrow?: boolean;
-  fullWidth?: boolean;
+  arrow?: boolean;
+  full?: boolean;
   className?: string;
   state?: ButtonState;
+  cursor?: string;
 }
 
-interface LinkButtonProps extends BaseProps {
+interface LinkProps extends BaseProps {
   href: string;
   onClick?: (e: React.MouseEvent<HTMLAnchorElement>) => void;
+  external?: boolean;
 }
 
-interface ActionButtonProps extends BaseProps {
+interface ActionProps extends BaseProps {
   href?: undefined;
-  type?: 'button' | 'submit' | 'reset';
+  type?: 'button' | 'submit';
   disabled?: boolean;
   onClick?: (e: React.MouseEvent<HTMLButtonElement>) => void;
   ariaLabel?: string;
 }
 
-export function Button(props: LinkButtonProps | ActionButtonProps) {
-  const {
-    children,
-    variant = 'primary',
-    surface = 'light',
-    showArrow = true,
-    fullWidth = false,
-    className = '',
-    state = 'idle',
-  } = props;
+/**
+ * AVENOR button. Surfaces flip automatically via the section's --fg/--bg.
+ *   solid   — the primary action: fill sweeps to bronze on hover.
+ *   outline — secondary: hairline frame, fill rises from the base.
+ *   text    — tertiary: drawn underline + extending arrow.
+ */
+export function Button(props: LinkProps | ActionProps) {
+  const { children, variant = 'solid', arrow = true, full = false, className = '', state = 'idle', cursor } = props;
 
-  const variantClass =
-    variant === 'text'
-      ? `${styles.textBtn} ${surface === 'dark' ? styles.textDark : styles.textLight}`
-      : `${styles.button} ${
-          variant === 'primary'
-            ? surface === 'dark'
-              ? styles.primaryDark
-              : styles.primaryLight
-            : surface === 'dark'
-              ? styles.secondaryDark
-              : styles.secondaryLight
-        }`;
+  const cls = [styles.btn, styles[variant], full ? styles.full : '', state !== 'idle' ? styles[state] : '', className]
+    .filter(Boolean)
+    .join(' ');
 
-  const stateClass =
-    state === 'success'
-      ? surface === 'dark'
-        ? styles.stateSuccessDark
-        : styles.stateSuccessLight
-      : state === 'error'
-        ? surface === 'dark'
-          ? styles.stateErrorDark
-          : styles.stateErrorLight
-        : '';
+  const label =
+    state === 'loading' ? 'Sending' : state === 'success' ? 'Request sent' : state === 'error' ? 'Check the form' : children;
 
-  const classes = `${variantClass} ${stateClass} ${fullWidth ? styles.fullWidth : ''} ${className}`.trim();
-
-  const content =
-    state === 'loading' ? (
-      <>
-        <span>Sending</span>
-        <span className={styles.dashes} aria-hidden="true">
-          <span className={styles.dash} />
-          <span className={styles.dash} />
-          <span className={styles.dash} />
+  const inner = (
+    <>
+      {variant !== 'text' ? <span className={styles.fill} aria-hidden="true" /> : null}
+      <span className={styles.label}>{label}</span>
+      {state === 'loading' ? (
+        <span className={styles.dots} aria-hidden="true">
+          <span />
+          <span />
+          <span />
         </span>
-      </>
-    ) : state === 'success' ? (
-      <>
-        <span>Request sent</span>
-        <Icon name="check" size={16} />
-      </>
-    ) : state === 'error' ? (
-      <>
-        <span>Try again</span>
-        <Icon name="alert" size={16} />
-      </>
-    ) : (
-      <>
-        <span>{children}</span>
-        {showArrow ? (
-          <Icon name="arrow" size={variant === 'text' ? 14 : 16} className={styles.arrow} />
-        ) : null}
-      </>
-    );
+      ) : arrow ? (
+        <span className={styles.arrow} aria-hidden="true" />
+      ) : null}
+    </>
+  );
 
   if (typeof props.href === 'string') {
+    if (props.external || props.href.startsWith('tel:') || props.href.startsWith('mailto:') || props.href.startsWith('#')) {
+      return (
+        <a href={props.href} className={cls} onClick={props.onClick} data-cursor={cursor}>
+          {inner}
+        </a>
+      );
+    }
     return (
-      <Link href={props.href} className={classes} onClick={props.onClick}>
-        {content}
-      </Link>
+      <TLink href={props.href} className={cls} onClick={props.onClick} data-cursor={cursor}>
+        {inner}
+      </TLink>
     );
   }
 
   return (
     <button
       type={props.type ?? 'button'}
+      className={cls}
       disabled={props.disabled || state === 'loading'}
-      className={classes}
       onClick={props.onClick}
       aria-label={props.ariaLabel}
+      aria-busy={state === 'loading' || undefined}
+      data-cursor={cursor}
     >
-      {content}
+      {inner}
     </button>
-  );
-}
-
-interface TextLinkProps {
-  href: string;
-  children: React.ReactNode;
-  className?: string;
-}
-
-export function TextLink({ href, children, className = '' }: TextLinkProps) {
-  return (
-    <Link href={href} className={`${styles.inlineLink} ${className}`.trim()}>
-      {children}
-    </Link>
   );
 }

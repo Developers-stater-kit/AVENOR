@@ -1,0 +1,185 @@
+.section {
+  position: relative;
+}
+
+.sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(300px, 30vw) 1fr;
+  overflow: hidden;
+}
+
+.static {
+  padding-block: var(--section-y-tight);
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: calc(var(--header-h) + 28px) clamp(24px, 3vw, 56px) 36px var(--gutter);
+  position: relative;
+  z-index: 2;
+  background-color: var(--bg);
+}
+
+.static .header {
+  padding: 0 var(--gutter);
+}
+
+.title {
+  font-size: clamp(40px, 4.4vw, 88px);
+}
+
+.clock {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--fg);
+}
+
+.sun {
+  width: 220px;
+  height: auto;
+  overflow: visible;
+}
+
+.sunTick {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  fill: var(--fg-muted);
+}
+
+.clockRow {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.clockTime {
+  font-family: var(--font-display);
+  font-size: 56px;
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums lining-nums;
+  line-height: 1;
+}
+
+.note {
+  font-size: 11px;
+}
+
+.viewport {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.static .viewport {
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-inline: var(--gutter);
+  scroll-padding-inline: var(--gutter);
+}
+
+.static .viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 3vw, 64px);
+  padding-right: var(--gutter);
+  padding-top: calc(var(--header-h) * 0.5);
+  will-change: transform;
+}
+
+.card {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: opacity 600ms var(--ease-out);
+}
+
+.static .card {
+  scroll-snap-align: start;
+}
+
+.tall {
+  width: clamp(260px, 24vw, 420px);
+}
+
+.short {
+  width: clamp(300px, 32vw, 560px);
+  margin-top: 14vh;
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.time {
+  font-size: 13px;
+  color: var(--accent);
+}
+
+.rule {
+  flex: 1;
+  height: 1px;
+  background-color: var(--line);
+}
+
+.frame {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-raised);
+}
+
+.tall .frame {
+  aspect-ratio: 4 / 5;
+  max-height: 58svh;
+}
+
+.short .frame {
+  aspect-ratio: 3 / 2;
+}
+
+.frame img {
+  transition: transform 1600ms var(--ease-out);
+}
+
+.cardActive .frame img {
+  transform: scale(1.04);
+}
+
+.cap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 32ch;
+}
+
+@media (max-width: 1023px) {
+  .tall,
+  .short {
+    width: 78vw;
+    margin-top: 0;
+  }
+
+  .track {
+    padding-top: 0;
+    align-items: flex-start;
+  }
+}
