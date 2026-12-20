@@ -6,13 +6,14 @@ import { TextPage } from '@/components/layout/TextPage';
 export const metadata: Metadata = { title: 'Privacy notice — AVENOR' };
 
 export default function PrivacyPage() {
-  const { privacy } = SITE_CONTENT.legal;
+  const page = SITE_CONTENT.legal.privacy;
   return (
     <TextPage
-      label={privacy.label}
-      title={privacy.title}
-      standfirst={privacy.standfirst}
-      paragraphs={privacy.paragraphs}
+      label={page.label}
+      title={page.title}
+      standfirst={page.standfirst}
+      paragraphs={page.paragraphs}
+      related={[{ href: '/terms', label: 'Terms of use' }, { href: '/disclaimer', label: 'Disclaimer' }, { href: '/contact', label: 'Contact' }]}
     />
   );
 }

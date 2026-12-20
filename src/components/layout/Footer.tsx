@@ -47,9 +47,12 @@ function DraftedWordmark() {
           <Comp
             key={el.key}
             {...el.props}
-            initial={{ pathLength: 0 }}
-            animate={{ pathLength: shown ? 1 : 0 }}
-            transition={{ duration: 1.6, delay: 0.1 + i * 0.07, ease: DRAW }}
+            initial={{ pathLength: 0, opacity: 0 }}
+            animate={{ pathLength: shown ? 1 : 0, opacity: shown ? 1 : 0 }}
+            transition={{
+              pathLength: { duration: 1.6, delay: 0.1 + i * 0.07, ease: DRAW },
+              opacity: { duration: 0.01, delay: 0.1 + i * 0.07 },
+            }}
           />
         );
       })}

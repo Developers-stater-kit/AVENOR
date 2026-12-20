@@ -6,13 +6,14 @@ import { TextPage } from '@/components/layout/TextPage';
 export const metadata: Metadata = { title: 'Disclaimer — AVENOR' };
 
 export default function DisclaimerPage() {
-  const { disclaimer } = SITE_CONTENT.legal;
+  const page = SITE_CONTENT.legal.disclaimer;
   return (
     <TextPage
-      label={disclaimer.label}
-      title={disclaimer.title}
-      standfirst={disclaimer.standfirst}
-      paragraphs={disclaimer.paragraphs}
+      label={page.label}
+      title={page.title}
+      standfirst={page.standfirst}
+      paragraphs={page.paragraphs}
+      related={[{ href: '/privacy', label: 'Privacy notice' }, { href: '/terms', label: 'Terms of use' }, { href: '/contact', label: 'Contact' }]}
     />
   );
 }

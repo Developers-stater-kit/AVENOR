@@ -1,69 +1,84 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import Image from 'next/image';
-import { SITE_CONTENT, getImageById } from '@/utils/data-content';
-import { Container } from '@/components/layout/Container';
+import { DEVELOPMENTS, SITE_CONTENT } from '@/utils/data-content';
+import { PageHead } from '@/components/layout/PageHead';
+import { Fade } from '@/components/motion/Reveal';
+import { TLink } from '@/components/motion/Transition';
+import { Media } from '@/components/ui/Media';
+import { StatusTag } from '@/components/ui/StatusTag';
 import { EnquiryForm } from '@/components/forms/EnquiryForm';
 import styles from './Contact.module.css';
 
 export const metadata: Metadata = {
-  title: 'Contact — AVENOR',
-  description: 'Visit, call or write to arrange a private site appointment.',
+  title: 'Private consultation — AVENOR',
+  description: 'Arrange a private, on-site visit with someone who knows the drawings. Or call or write.',
 };
 
 export default function ContactPage() {
   const { contact, brand } = SITE_CONTENT;
-  const img = getImageById('IMG-09');
+  const telHref = `tel:${brand.phoneShort.replace(/[^+\d]/g, '')}`;
 
   return (
-    <section className={styles.page}>
-      <Container>
-        <h1 className={`${styles.heading} t-display`}>{contact.heading}</h1>
+    <div className={styles.page}>
+      <PageHead eyebrow={contact.eyebrow} lines={[contact.headingLine1, `*${contact.headingLine2}*`]} intro={<p>{contact.intro}</p>} />
 
-        <div className={styles.layout}>
-          <div className={styles.infoCol}>
-            <div className={styles.infoBlock}>
-              <span className="t-label" style={{ color: 'var(--color-lichen)' }}>
-                {contact.officeLabel}
-              </span>
-              <p className={styles.infoValue}>
-                {brand.officeLine1}
-                <br />
-                {brand.officeLine2}
-              </p>
-            </div>
+      <section className={`${styles.body} surface-ivory`} data-surface="light" aria-label="Contact details and visit request">
+        <div className={`wrap ${styles.grid}`}>
+          <aside className={styles.info}>
+            <Fade as="dl" className={styles.details}>
+              <div>
+                <dt>{contact.phoneLabel}</dt>
+                <dd>
+                  <a href={telHref} className="u-link">
+                    {brand.phone}
+                  </a>
+                </dd>
+              </div>
+              <div>
+                <dt>{contact.emailLabel}</dt>
+                <dd>
+                  <a href={`mailto:${brand.email.replace(/[[\]]/g, '')}`} className="u-link">
+                    {brand.email}
+                  </a>
+                </dd>
+              </div>
+              <div>
+                <dt>{contact.officeLabel}</dt>
+                <dd>
+                  {brand.officeLine1}
+                  <br />
+                  {brand.officeLine2}
+                </dd>
+              </div>
+              <div>
+                <dt>{contact.hoursLabel}</dt>
+                <dd>{brand.hours}</dd>
+              </div>
+            </Fade>
 
-            <div className={styles.infoBlock}>
-              <span className="t-label" style={{ color: 'var(--color-lichen)' }}>
-                {contact.phoneLabel}
-              </span>
-              <p className={styles.infoValue}>{brand.phone}</p>
-              <span className={styles.infoSub}>{brand.hours}</span>
-            </div>
+            <Fade className={styles.sites} delay={0.1}>
+              <p className="t-meta muted">{contact.sitesLabel}</p>
+              <ul>
+                {DEVELOPMENTS.map((d) => (
+                  <li key={d.slug}>
+                    <TLink href={`/developments/${d.slug}`} className={styles.site}>
+                      <span className={styles.siteName}>{d.name}</span>
+                      <span className={styles.siteCity}>{d.city}</span>
+                      <StatusTag status={d.status} label={d.statusLabel} />
+                    </TLink>
+                  </li>
+                ))}
+              </ul>
+            </Fade>
 
-            <div className={styles.infoBlock}>
-              <span className="t-label" style={{ color: 'var(--color-lichen)' }}>
-                {contact.emailLabel}
-              </span>
-              <p className={styles.infoValue}>{brand.email}</p>
-            </div>
+            <Media image="IMG-09" sizes="(min-width: 1024px) 30vw, 100vw" className={styles.img} parallax={8} />
+          </aside>
 
-            <div className={styles.imgWrap}>
-              <Image
-                src={img.src}
-                alt={img.alt}
-                fill
-                sizes="(min-width:1280px) 411px, 100vw"
-                style={{ objectFit: 'cover', objectPosition: '50% 60%' }}
-              />
-            </div>
-          </div>
-
-          <div className={styles.formCol}>
-            <EnquiryForm surface="light" showCalendar />
+          <div className={styles.form}>
+            <EnquiryForm showCalendar idPrefix="contact" />
           </div>
         </div>
-      </Container>
-    </section>
+      </section>
+    </div>
   );
 }
