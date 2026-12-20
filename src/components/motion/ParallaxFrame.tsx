@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { m, useScroll, useSpring, useTransform } from 'motion/react';
+import { useAppReducedMotion } from './MotionProvider';
 
 interface ParallaxFrameProps {
   children: React.ReactNode;
@@ -12,15 +13,26 @@ interface ParallaxFrameProps {
 
 /**
  * GPU-composited scroll-linked parallax image frame.
- * Images remain visible immediately and glide smoothly both scrolling down and up.
+ * Active on desktop (>= 768px) only; mobile renders statically per touch performance rules.
  */
 export function ParallaxFrame({
   children,
   className = '',
-  intensity = 8,
+  intensity = 7,
   zoom = true,
 }: ParallaxFrameProps) {
   const ref = useRef<HTMLDivElement>(null);
+  const reduced = useAppReducedMotion();
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 768px)');
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
+
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ['start end', 'end start'],
@@ -31,17 +43,19 @@ export function ParallaxFrame({
     restDelta: 0.001,
   });
   const y = useTransform(smooth, [0, 1], [`-${intensity}%`, `${intensity}%`]);
-  const scale = useTransform(smooth, [0, 0.5, 1], zoom ? [1.14, 1.07, 1.14] : [1.12, 1.12, 1.12]);
+  const scale = useTransform(smooth, [0, 0.5, 1], zoom ? [1.12, 1.06, 1.12] : [1.1, 1.1, 1.1]);
+
+  const active = isDesktop && !reduced;
 
   return (
     <div ref={ref} className={className} style={{ overflow: 'hidden', position: 'relative' }}>
       <m.div
         style={{
           position: 'absolute',
-          inset: `-${intensity + 4}% 0`,
-          y,
-          scale,
-          willChange: 'transform',
+          inset: active ? `-${intensity + 4}% 0` : '0',
+          y: active ? y : 0,
+          scale: active ? scale : 1,
+          willChange: active ? 'transform' : 'auto',
         }}
       >
         {children}

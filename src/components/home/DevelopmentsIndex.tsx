@@ -10,11 +10,13 @@ import { DatumReveal, LineReveal } from '@/components/motion/Reveal';
 import { StatusTag } from '@/components/ui/StatusTag';
 import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
+import { useAppReducedMotion } from '@/components/motion/MotionProvider';
 import styles from './DevelopmentsIndex.module.css';
 
 const SETTLE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 export function DevelopmentsIndex() {
+  const reduced = useAppReducedMotion();
   const { developmentsSection, brand } = SITE_CONTENT;
   const [filter, setFilter] = useState<string>('all');
   const [activeSlug, setActiveSlug] = useState<string>(DEVELOPMENTS[0]?.slug ?? 'antara');
@@ -27,8 +29,11 @@ export function DevelopmentsIndex() {
     return DEVELOPMENTS.filter((d) => d.status === filter);
   }, [filter]);
 
-  const activeDev =
-    filtered.find((d) => d.slug === activeSlug) ?? filtered[0] ?? DEVELOPMENTS[0]!;
+  const activeIndex = Math.max(
+    0,
+    filtered.findIndex((d) => d.slug === activeSlug),
+  );
+  const activeDev = filtered[activeIndex] ?? DEVELOPMENTS[0]!;
   const previewImg = getImageById(activeDev.cardImageId);
 
   return (
@@ -42,22 +47,40 @@ export function DevelopmentsIndex() {
           </h2>
 
           <div className={styles.tabs} role="tablist" aria-label="Filter developments">
-            {developmentsSection.tabs.map((tab) => (
-              <button
-                key={tab.key}
-                type="button"
-                role="tab"
-                aria-selected={filter === tab.key}
-                className={`${styles.tabBtn} ${filter === tab.key ? styles.tabActive : ''}`.trim()}
-                onClick={() => setFilter(tab.key)}
-              >
-                {tab.label}
-              </button>
-            ))}
+            {developmentsSection.tabs.map((tab) => {
+              const isSelected = filter === tab.key;
+              return (
+                <button
+                  key={tab.key}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  style={{ position: 'relative', borderBottomColor: 'transparent' }}
+                  className={`${styles.tabBtn} ${isSelected ? styles.tabActive : ''}`.trim()}
+                  onClick={() => setFilter(tab.key)}
+                >
+                  {tab.label}
+                  {isSelected ? (
+                    <m.span
+                      layoutId="dev-tab-line"
+                      transition={{ duration: reduced ? 0 : 0.32, ease: SETTLE }}
+                      style={{
+                        position: 'absolute',
+                        left: 0,
+                        right: 0,
+                        bottom: 0,
+                        height: '1px',
+                        backgroundColor: 'var(--color-carbon)',
+                      }}
+                    />
+                  ) : null}
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        {/* Desktop interactive index */}
+        {/* Desktop interactive architectural portfolio index */}
         <div className={styles.layout}>
           <div className={styles.indexList}>
             {filtered.map((dev, idx) => {
@@ -65,11 +88,11 @@ export function DevelopmentsIndex() {
               return (
                 <m.div
                   key={dev.slug}
-                  initial={{ opacity: 0, x: -24 }}
+                  layout="position"
+                  initial={reduced ? false : { opacity: 0, x: -20 }}
                   whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: false, amount: 0.1 }}
-                  transition={{ duration: 0.55, delay: idx * 0.05, ease: SETTLE }}
-                  style={{ willChange: 'transform, opacity' }}
+                  viewport={{ once: false, amount: 0.08 }}
+                  transition={{ duration: reduced ? 0 : 0.5, delay: idx * 0.04, ease: SETTLE }}
                 >
                   <Link
                     href={`/developments/${dev.slug}`}
@@ -93,10 +116,14 @@ export function DevelopmentsIndex() {
               <AnimatePresence mode="wait">
                 <m.div
                   key={activeDev.slug}
-                  initial={{ opacity: 0, scale: 1.05 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.45, ease: SETTLE }}
+                  initial={
+                    reduced
+                      ? { opacity: 0 }
+                      : { opacity: 0, scale: 1.06, y: 12 }
+                  }
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 1.02 }}
+                  transition={{ duration: reduced ? 0.14 : 0.42, ease: SETTLE }}
                   style={{ position: 'absolute', inset: 0 }}
                 >
                   <Image
@@ -108,15 +135,46 @@ export function DevelopmentsIndex() {
                   />
                 </m.div>
               </AnimatePresence>
+
+              {/* Subtle tabular index plate */}
+              <span
+                aria-hidden="true"
+                style={{
+                  position: 'absolute',
+                  right: 12,
+                  bottom: 12,
+                  zIndex: 2,
+                  padding: '4px 8px',
+                  backgroundColor: 'var(--tag-bg)',
+                  color: 'var(--color-porcelain)',
+                  fontFamily: 'var(--font-sans)',
+                  fontSize: '11px',
+                  fontWeight: 600,
+                  letterSpacing: '0.06em',
+                  fontVariantNumeric: 'tabular-nums lining-nums',
+                }}
+              >
+                {String(activeIndex + 1).padStart(2, '0')} / {String(filtered.length).padStart(2, '0')}
+              </span>
             </div>
             <div className={styles.captionRow}>
-              <span>{activeDev.type}</span>
+              <AnimatePresence mode="wait">
+                <m.span
+                  key={`${activeDev.slug}-type`}
+                  initial={{ opacity: 0, y: 4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: reduced ? 0 : 0.22, ease: SETTLE }}
+                >
+                  {activeDev.type}
+                </m.span>
+              </AnimatePresence>
               <span>{brand.fictionalNote}</span>
             </div>
           </div>
         </div>
 
-        {/* Mobile chips + accordion rows */}
+        {/* Mobile chips + smooth accordion rows */}
         <div className={styles.mobileChips} role="tablist" aria-label="Filter developments mobile">
           {developmentsSection.tabs.map((tab) => (
             <button
@@ -138,36 +196,44 @@ export function DevelopmentsIndex() {
             const devImg = getImageById(dev.cardImageId);
             return (
               <div key={dev.slug} className={styles.mobileRow}>
-                {isOpen ? (
-                  <div className={styles.mobilePanel} style={{ paddingTop: 20 }}>
-                    <div className={styles.mobileImg}>
-                      <Image
-                        src={devImg.src}
-                        alt={devImg.alt}
-                        fill
-                        sizes="100vw"
-                        style={{ objectFit: 'cover', objectPosition: dev.indexObjectPosition }}
-                      />
-                    </div>
-                    <h3 className={styles.mobileOpenName}>{dev.name}</h3>
-                    <div className={styles.mobileMeta}>
-                      <span>{dev.city}</span>
-                      <StatusTag status={dev.status} label={dev.statusLabel} />
-                    </div>
-                    <Button href={`/developments/${dev.slug}`} variant="text">
-                      Explore {dev.name}
-                    </Button>
-                  </div>
-                ) : (
-                  <button
-                    type="button"
-                    className={styles.mobileToggle}
-                    onClick={() => setActiveSlug(dev.slug)}
-                  >
-                    <span className={styles.mobileRowName}>{dev.name}</span>
-                    <span className={styles.mobileRowCity}>{dev.city}</span>
-                  </button>
-                )}
+                <button
+                  type="button"
+                  className={styles.mobileToggle}
+                  aria-expanded={isOpen}
+                  onClick={() => setActiveSlug(dev.slug)}
+                >
+                  <span className={styles.mobileRowName}>{dev.name}</span>
+                  <span className={styles.mobileRowCity}>{dev.city}</span>
+                </button>
+                <AnimatePresence initial={false}>
+                  {isOpen ? (
+                    <m.div
+                      key={`${dev.slug}-panel`}
+                      initial={reduced ? { opacity: 0 } : { opacity: 0, y: -8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={reduced ? { opacity: 0 } : { opacity: 0, y: -6 }}
+                      transition={{ duration: reduced ? 0.12 : 0.3, ease: SETTLE }}
+                      className={styles.mobilePanel}
+                    >
+                      <div className={styles.mobileImg}>
+                        <Image
+                          src={devImg.src}
+                          alt={devImg.alt}
+                          fill
+                          sizes="100vw"
+                          style={{ objectFit: 'cover', objectPosition: dev.indexObjectPosition }}
+                        />
+                      </div>
+                      <div className={styles.mobileMeta}>
+                        <span>{dev.type}</span>
+                        <StatusTag status={dev.status} label={dev.statusLabel} />
+                      </div>
+                      <Button href={`/developments/${dev.slug}`} variant="text">
+                        Explore {dev.name}
+                      </Button>
+                    </m.div>
+                  ) : null}
+                </AnimatePresence>
               </div>
             );
           })}

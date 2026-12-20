@@ -91,16 +91,20 @@ export function Footer() {
             role="img"
             aria-label="AVENOR"
           >
-            {strokes.map((st, idx) => (
-              <m.path
-                key={idx}
-                d={st.d}
-                initial={{ pathLength: 0, opacity: 0.2 }}
-                whileInView={{ pathLength: 1, opacity: 1 }}
-                viewport={{ once: false, amount: 0.08 }}
-                transition={{ duration: 0.9, delay: st.delay, ease: SETTLE }}
-              />
-            ))}
+            {strokes.map((st, idx) =>
+              reduced ? (
+                <path key={idx} d={st.d} />
+              ) : (
+                <m.path
+                  key={idx}
+                  d={st.d}
+                  initial={{ pathLength: 0, opacity: 0.2 }}
+                  whileInView={{ pathLength: 1, opacity: 1 }}
+                  viewport={{ once: false, amount: 0.08 }}
+                  transition={{ duration: 0.9, delay: st.delay, ease: SETTLE }}
+                />
+              ),
+            )}
           </svg>
         </div>
 
