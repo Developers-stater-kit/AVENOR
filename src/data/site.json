@@ -62,9 +62,18 @@
     }
   ],
   "social": [
-    { "label": "Instagram", "href": "#" },
-    { "label": "LinkedIn", "href": "#" },
-    { "label": "YouTube", "href": "#" }
+    {
+      "label": "Instagram",
+      "href": "#"
+    },
+    {
+      "label": "LinkedIn",
+      "href": "#"
+    },
+    {
+      "label": "YouTube",
+      "href": "#"
+    }
   ],
   "hero": {
     "eyebrow": "Residential architecture · India",
@@ -97,7 +106,11 @@
     "num": "02",
     "label": "Signature developments",
     "heading": "Three buildings, three climates.",
-    "slugs": ["antara", "sthir", "talav"],
+    "slugs": [
+      "antara",
+      "sthir",
+      "talav"
+    ],
     "cta": "View development"
   },
   "portfolio": {
@@ -107,11 +120,26 @@
     "intro": "Every development page carries its drawings, its specification and its registration. Nothing is held back for the sales office.",
     "allLink": "Browse all developments",
     "tabs": [
-      { "key": "all", "label": "All" },
-      { "key": "in-planning", "label": "In planning" },
-      { "key": "launching", "label": "Launching" },
-      { "key": "under-construction", "label": "Under construction" },
-      { "key": "completed", "label": "Completed & ready" }
+      {
+        "key": "all",
+        "label": "All"
+      },
+      {
+        "key": "in-planning",
+        "label": "In planning"
+      },
+      {
+        "key": "launching",
+        "label": "Launching"
+      },
+      {
+        "key": "under-construction",
+        "label": "Under construction"
+      },
+      {
+        "key": "completed",
+        "label": "Completed & ready"
+      }
     ]
   },
   "featured": {
@@ -121,7 +149,15 @@
     "kicker": "Bengaluru · Under construction",
     "headline": "The space between.",
     "body": "Every home at Antara is planned around a planted courtyard that its rooms open onto — not a corridor. Deep board-formed verandahs temper the western sun; operable teak screens hand control of light and air back to the people who live there.",
-    "galleryIds": ["IMG-13", "IMG-02", "IMG-10", "IMG-15", "IMG-16", "IMG-14", "IMG-17"],
+    "galleryIds": [
+      "IMG-13",
+      "IMG-02",
+      "IMG-10",
+      "IMG-15",
+      "IMG-16",
+      "IMG-14",
+      "IMG-17"
+    ],
     "primaryCta": "Explore Antara",
     "secondaryCta": "Arrange a visit"
   },
@@ -171,12 +207,42 @@
     "intro": "The building is designed around the hours of a Bengaluru day — where the sun is, where the shade falls, where the breeze comes from.",
     "note": "Conceptual visualisations of Antara, Bengaluru. Under construction.",
     "moments": [
-      { "time": "06:40", "title": "First light on the verandah", "caption": "The three-metre west verandah, teak screen half drawn.", "imageId": "IMG-13" },
-      { "time": "09:30", "title": "The courtyard", "caption": "Frangipani court, seen from the shaded stone verandah.", "imageId": "IMG-02" },
-      { "time": "13:00", "title": "Midday, inside", "caption": "Living room cooled behind the verandah's shadow.", "imageId": "IMG-10" },
-      { "time": "16:30", "title": "Afternoon through the jali", "caption": "Western sun broken into calm, measured pattern.", "imageId": "IMG-07" },
-      { "time": "18:45", "title": "Above the canopy", "caption": "Roof terrace above the rain-tree line.", "imageId": "IMG-16" },
-      { "time": "21:30", "title": "East bedroom", "caption": "Lime plaster, teak floor, the courtyard asleep.", "imageId": "IMG-15" }
+      {
+        "time": "06:40",
+        "title": "First light on the verandah",
+        "caption": "The three-metre west verandah, teak screen half drawn.",
+        "imageId": "IMG-13"
+      },
+      {
+        "time": "09:30",
+        "title": "The courtyard",
+        "caption": "Frangipani court, seen from the shaded stone verandah.",
+        "imageId": "IMG-02"
+      },
+      {
+        "time": "13:00",
+        "title": "Midday, inside",
+        "caption": "Living room cooled behind the verandah's shadow.",
+        "imageId": "IMG-10"
+      },
+      {
+        "time": "16:30",
+        "title": "Afternoon through the jali",
+        "caption": "Western sun broken into calm, measured pattern.",
+        "imageId": "IMG-07"
+      },
+      {
+        "time": "18:45",
+        "title": "Above the canopy",
+        "caption": "Roof terrace above the rain-tree line.",
+        "imageId": "IMG-16"
+      },
+      {
+        "time": "21:30",
+        "title": "East bedroom",
+        "caption": "Lime plaster, teak floor, the courtyard asleep.",
+        "imageId": "IMG-15"
+      }
     ]
   },
   "credibility": {
@@ -194,16 +260,48 @@
     "residentContext": "Talav · resident since [year]",
     "credentialsLabel": "Credentials",
     "credentials": [
-      { "title": "State RERA registration", "value": "Listed per development", "verified": true },
-      { "title": "Green building certification", "value": "[Only if achieved and documented]", "verified": false },
-      { "title": "Awards & recognition", "value": "[Only if verified]", "verified": false },
-      { "title": "Delivery record", "value": "[Verified handover dates per project]", "verified": false }
+      {
+        "title": "State RERA registration",
+        "value": "Listed per development",
+        "verified": true
+      },
+      {
+        "title": "Green building certification",
+        "value": "[Only if achieved and documented]",
+        "verified": false
+      },
+      {
+        "title": "Awards & recognition",
+        "value": "[Only if verified]",
+        "verified": false
+      },
+      {
+        "title": "Delivery record",
+        "value": "[Verified handover dates per project]",
+        "verified": false
+      }
     ],
     "leadership": [
-      { "id": "T-01", "name": "[Name]", "role": "Managing Director" },
-      { "id": "T-02", "name": "[Name]", "role": "Head of Design" },
-      { "id": "T-03", "name": "[Name]", "role": "Head of Construction" },
-      { "id": "T-04", "name": "[Name]", "role": "Client Relations" }
+      {
+        "id": "T-01",
+        "name": "[Name]",
+        "role": "Managing Director"
+      },
+      {
+        "id": "T-02",
+        "name": "[Name]",
+        "role": "Head of Design"
+      },
+      {
+        "id": "T-03",
+        "name": "[Name]",
+        "role": "Head of Construction"
+      },
+      {
+        "id": "T-04",
+        "name": "[Name]",
+        "role": "Client Relations"
+      }
     ]
   },
   "journalSection": {
@@ -220,7 +318,12 @@
     "imageId": "IMG-14",
     "brochureLink": "Download a brochure",
     "slotsLabel": "Preferred time · IST",
-    "slots": ["10:00", "11:30", "14:00", "16:30"],
+    "slots": [
+      "10:00",
+      "11:30",
+      "14:00",
+      "16:30"
+    ],
     "notePlaceholder": "Anything we should prepare?",
     "consentLabel": "AVENOR may contact me about this enquiry only.",
     "submitLabel": "Request a visit",
@@ -234,28 +337,67 @@
       {
         "title": "Developments",
         "links": [
-          { "label": "Antara · Bengaluru", "href": "/developments/antara" },
-          { "label": "Sthir · Mumbai", "href": "/developments/sthir" },
-          { "label": "Prakar · Ahmedabad", "href": "/developments/prakar" },
-          { "label": "Chhaya · Pune", "href": "/developments/chhaya" },
-          { "label": "Talav · Alibaug", "href": "/developments/talav" }
+          {
+            "label": "Antara · Bengaluru",
+            "href": "/developments/antara"
+          },
+          {
+            "label": "Sthir · Mumbai",
+            "href": "/developments/sthir"
+          },
+          {
+            "label": "Prakar · Ahmedabad",
+            "href": "/developments/prakar"
+          },
+          {
+            "label": "Chhaya · Pune",
+            "href": "/developments/chhaya"
+          },
+          {
+            "label": "Talav · Alibaug",
+            "href": "/developments/talav"
+          }
         ]
       },
       {
         "title": "AVENOR",
         "links": [
-          { "label": "About", "href": "/about" },
-          { "label": "Philosophy", "href": "/#philosophy" },
-          { "label": "Locations", "href": "/#locations" },
-          { "label": "Journal", "href": "/journal" },
-          { "label": "Contact", "href": "/contact" }
+          {
+            "label": "About",
+            "href": "/about"
+          },
+          {
+            "label": "Philosophy",
+            "href": "/#philosophy"
+          },
+          {
+            "label": "Locations",
+            "href": "/#locations"
+          },
+          {
+            "label": "Journal",
+            "href": "/journal"
+          },
+          {
+            "label": "Contact",
+            "href": "/contact"
+          }
         ]
       }
     ],
     "legal": [
-      { "label": "Privacy", "href": "/privacy" },
-      { "label": "Terms", "href": "/terms" },
-      { "label": "Disclaimer", "href": "/disclaimer" }
+      {
+        "label": "Privacy",
+        "href": "/privacy"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms"
+      },
+      {
+        "label": "Disclaimer",
+        "href": "/disclaimer"
+      }
     ]
   },
   "about": {
@@ -274,20 +416,61 @@
     "principlesNum": "02",
     "principlesLabel": "Principles",
     "principles": [
-      { "numeral": "01", "title": "Architecture over advertising", "line": "Drawings and specifications come before any campaign." },
-      { "numeral": "02", "title": "Quality over quantity", "line": "One careful building at a time in each city we enter." },
-      { "numeral": "03", "title": "Permanence over trends", "line": "Materials chosen for how they weather in year thirty." },
-      { "numeral": "04", "title": "Confidence without extravagance", "line": "Restraint in proportion, light and finish." }
+      {
+        "numeral": "01",
+        "title": "Architecture over advertising",
+        "line": "Drawings and specifications come before any campaign."
+      },
+      {
+        "numeral": "02",
+        "title": "Quality over quantity",
+        "line": "One careful building at a time in each city we enter."
+      },
+      {
+        "numeral": "03",
+        "title": "Permanence over trends",
+        "line": "Materials chosen for how they weather in year thirty."
+      },
+      {
+        "numeral": "04",
+        "title": "Confidence without extravagance",
+        "line": "Restraint in proportion, light and finish."
+      }
     ],
     "processNum": "03",
     "processLabel": "Process",
     "processHeading": "How a building is made.",
     "process": [
-      { "num": "01", "title": "Drawing", "line": "Measured plans, sections and courtyard proportions.", "imageId": "IMG-11" },
-      { "num": "02", "title": "Light study", "line": "Month-by-month sun paths tested before walls are fixed.", "imageId": "IMG-07" },
-      { "num": "03", "title": "Material", "line": "Solid stone, board-formed concrete and teak sampled on site.", "imageId": "IMG-08" },
-      { "num": "04", "title": "Construction", "line": "Exposed structure poured slowly and inspected in full.", "imageId": "IMG-17" },
-      { "num": "05", "title": "Handover", "line": "Complete documentation, drawings and maintenance records.", "imageId": "IMG-03" }
+      {
+        "num": "01",
+        "title": "Drawing",
+        "line": "Measured plans, sections and courtyard proportions.",
+        "imageId": "IMG-11"
+      },
+      {
+        "num": "02",
+        "title": "Light study",
+        "line": "Month-by-month sun paths tested before walls are fixed.",
+        "imageId": "IMG-07"
+      },
+      {
+        "num": "03",
+        "title": "Material",
+        "line": "Solid stone, board-formed concrete and teak sampled on site.",
+        "imageId": "IMG-08"
+      },
+      {
+        "num": "04",
+        "title": "Construction",
+        "line": "Exposed structure poured slowly and inspected in full.",
+        "imageId": "IMG-17"
+      },
+      {
+        "num": "05",
+        "title": "Handover",
+        "line": "Complete documentation, drawings and maintenance records.",
+        "imageId": "IMG-03"
+      }
     ],
     "peopleNum": "04",
     "peopleLabel": "People",
@@ -341,5 +524,40 @@
     "title": "This drawing could not be found.",
     "standfirst": "The page you are looking for may have moved, or it may never have been drawn.",
     "cta": "Return to home"
+  },
+  "developmentsPage": {
+    "eyebrow": "The portfolio",
+    "titleLine1": "Developments",
+    "intro": "Five buildings in five Indian cities, at every stage from first drawings to handover. Each page publishes its plans, specification and registration in full.",
+    "filtersLabel": "Refine",
+    "statusLabel": "Status",
+    "cityLabel": "City",
+    "homesLabel": "Homes",
+    "sortLabel": "Order",
+    "viewGallery": "Gallery",
+    "viewIndex": "Index",
+    "emptyTitle": "Nothing matches that combination yet.",
+    "emptyBody": "We build slowly, so the list is short. Clear a filter, or tell us what you are looking for and we will say honestly whether a coming building fits.",
+    "emptyClear": "Clear filters",
+    "emptyEnquire": "Tell us what you need",
+    "footnote": "All imagery is conceptual visualisation. Developments are showcase projects, for layout only."
+  },
+  "developmentDetail": {
+    "overviewLabel": "Overview",
+    "galleryLabel": "Gallery",
+    "galleryHeading": "Seen in light",
+    "plansLabel": "Plans",
+    "specLabel": "Specification",
+    "specHeading": "What it is made of",
+    "specNote": "Specification is confirmed in the agreement for sale. Bracketed values are pending publication.",
+    "locationLabel": "Location",
+    "documentsLabel": "Documents",
+    "documentsNote": "Documents are sent on request after RERA publication, never gated behind a sales call.",
+    "enquireLabel": "Private consultation",
+    "nextLabel": "Next development",
+    "conceptNote": "Concept visualisation",
+    "visitCta": "Arrange a private visit",
+    "plansCta": "See the plans",
+    "studyNote": "Material study"
   }
 }

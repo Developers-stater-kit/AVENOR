@@ -70,6 +70,11 @@ export function Header() {
     return () => ts.forEach((t) => window.clearTimeout(t));
   }, [pathname, update]);
 
+  // Lets sticky page furniture (filter bars) sit under the header only while it is shown.
+  useEffect(() => {
+    document.documentElement.dataset.header = hidden && !menuOpen ? 'hidden' : 'shown';
+  }, [hidden, menuOpen]);
+
   const closeMenu = useCallback(() => setMenuOpen(false), []);
 
   const isCurrent = (href: string) =>

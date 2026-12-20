@@ -51,7 +51,21 @@ export function Cursor() {
     };
     const onLeave = () => setVisible(false);
     const onDown = () => setPressed(true);
-    const onUp = () => setPressed(false);
+    // A click can open an overlay or start a route change under a still pointer:
+    // re-read what is beneath it once the DOM has settled.
+    const resample = () => {
+      const el = document.elementFromPoint(x.get(), y.get());
+      const next = el?.closest<HTMLElement>('[data-cursor]')?.dataset.cursor ?? null;
+      if (next !== lastLabel.current) {
+        lastLabel.current = next;
+        setLabel(next);
+      }
+    };
+    const onUp = () => {
+      setPressed(false);
+      window.setTimeout(resample, 120);
+      window.setTimeout(resample, 900);
+    };
 
     window.addEventListener('pointermove', onMove, { passive: true });
     document.documentElement.addEventListener('pointerleave', onLeave);

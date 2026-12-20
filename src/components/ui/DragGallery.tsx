@@ -14,10 +14,13 @@ export function DragGallery({
   imageIds,
   label,
   onOpen,
+  noteFor,
 }: {
   imageIds: string[];
   label: string;
   onOpen?: (index: number) => void;
+  /** Optional qualifier per image, e.g. 'Material study'. */
+  noteFor?: (id: string) => string | null;
 }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [progress, setProgress] = useState(0);
@@ -120,7 +123,10 @@ export function DragGallery({
               </span>
               <span className={styles.caption}>
                 <span className="t-mono accent">{String(i + 1).padStart(2, '0')}</span>
-                <span>{img.caption}</span>
+                <span>
+                  {img.caption}
+                  {noteFor?.(id) ? <span className="muted"> · {noteFor(id)}</span> : null}
+                </span>
               </span>
             </>
           );

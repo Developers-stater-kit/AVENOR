@@ -99,7 +99,10 @@ export function EnquiryForm({
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
-  const [development, setDevelopment] = useState(defaultDevelopment);
+  // Accepts a slug or a name; the form submits the name.
+  const [development, setDevelopment] = useState(
+    () => DEVELOPMENTS.find((d) => d.slug === defaultDevelopment || d.name === defaultDevelopment)?.name ?? '',
+  );
   const [slot, setSlot] = useState('');
   const [dateLabel, setDateLabel] = useState('');
   const [note, setNote] = useState('');
