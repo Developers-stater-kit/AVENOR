@@ -1,6 +1,5 @@
 /*
- * AVENOR — Global Reset & Base Styles
- * Strictly no rounded corners, no shadows, no gradients.
+ * AVENOR V3 — Global base
  */
 
 *,
@@ -12,33 +11,36 @@
 }
 
 html {
-  background-color: var(--surface-page);
-  color: var(--ink-primary);
+  background-color: var(--charcoal-900);
+  color: var(--fg);
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-size-adjust: 100%;
-}
-
-body {
-  background-color: var(--surface-page);
-  color: var(--ink-primary);
-  font-family: var(--font-sans);
-  min-height: 100vh;
+  scroll-padding-top: var(--header-h);
+  /* Set on html as well, so body's own clip is not propagated to the
+     viewport (where mobile Chrome would still widen the layout viewport). */
   overflow-x: clip;
 }
 
-@media (max-width: 767px) {
-  body.has-visit-bar {
-    padding-bottom: calc(var(--visit-bar-h) + env(safe-area-inset-bottom, 0px));
-  }
+body {
+  background-color: var(--ivory-100);
+  color: var(--charcoal-900);
+  min-height: 100svh;
+  overflow-x: clip;
+}
+
+::selection {
+  background-color: var(--bronze-400);
+  color: var(--charcoal-950);
 }
 
 img,
 picture,
-svg {
+svg,
+video {
   display: block;
   max-width: 100%;
 }
@@ -52,6 +54,7 @@ textarea {
   background: transparent;
   border: 0;
   border-radius: 0;
+  appearance: none;
 }
 
 button {
@@ -69,38 +72,18 @@ ol {
 }
 
 :focus-visible {
-  outline: 2px solid var(--ink-primary);
-  outline-offset: var(--focus-offset);
+  outline: 1.5px solid var(--focus, var(--charcoal-900));
+  outline-offset: 4px;
 }
 
-.surface-dark :focus-visible,
-.surface-olive :focus-visible {
-  outline-color: var(--ink-on-dark);
+/* ── Layout helpers ─────────────────────────────────────── */
+.wrap {
+  width: 100%;
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
 }
 
-/* Surfaces */
-.surface-porcelain {
-  background-color: var(--color-porcelain);
-  color: var(--color-carbon);
-}
-
-.surface-limewash {
-  background-color: var(--color-limewash);
-  color: var(--color-carbon);
-}
-
-.surface-carbon,
-.surface-dark {
-  background-color: var(--color-carbon);
-  color: var(--color-porcelain);
-}
-
-.surface-olive {
-  background-color: var(--color-olive);
-  color: var(--color-porcelain);
-}
-
-/* Accessibility helpers */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -117,65 +100,78 @@ ol {
   position: fixed;
   top: 12px;
   left: 12px;
-  z-index: calc(var(--z-opening) + 1);
-  background-color: var(--color-carbon);
-  color: var(--color-porcelain);
+  z-index: calc(var(--z-intro) + 1);
+  background-color: var(--charcoal-900);
+  color: var(--ivory-100);
   padding: 12px 18px;
   font-size: 14px;
   font-weight: 500;
   transform: translateY(-200%);
-  transition: transform var(--dur-hover) var(--ease-settle);
+  transition: transform var(--dur-fast) var(--ease-out);
 }
 
 .skip-link:focus {
   transform: translateY(0);
-  outline: 2px solid var(--color-porcelain);
-  outline-offset: 2px;
+  outline: 1.5px solid var(--ivory-100);
 }
 
-/* Mask reveal utility */
-.mask-line {
+/* Masked line for text reveals */
+.line-mask {
   display: block;
   overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
 }
 
-.mask-line > span {
-  display: inline-block;
-  will-change: transform;
+.line-mask > span {
+  display: block;
+}
+
+/* Underline-draw link */
+.u-link {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 100% 100%;
+  background-repeat: no-repeat;
+  transition: background-size 520ms var(--ease-out);
+  padding-bottom: 2px;
+}
+
+.u-link:hover,
+.u-link:focus-visible {
+  background-size: 100% 1px;
+  background-position: 0% 100%;
+}
+
+.u-link-static {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 100% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  padding-bottom: 2px;
 }
 
 /* Scroll lock for overlays */
-body.scroll-locked {
+html.is-locked,
+html.is-locked body {
   overflow: hidden;
 }
 
-/* Skeleton pulse (loading state only, no shimmer) */
-@keyframes pulse-flat {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.6;
-  }
+/* ── Intro pre-paint states ─────────────────────────────────
+ * An inline script sets html[data-intro] before first paint so the
+ * opening sequence never flashes the page underneath it. */
+html[data-intro='play'] [data-intro-hide] {
+  opacity: 0;
 }
 
-.skeleton-pulse {
-  background-color: var(--color-limewash);
-  animation: pulse-flat 1.4s ease-in-out infinite;
+html[data-intro='play'] body {
+  overflow: hidden;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .skeleton-pulse {
-    animation: none;
-    opacity: 0.8;
-  }
-}
-
-/* Custom architectural scrollbar (zero radius, driven by global tokens) */
-* {
+/* ── Scrollbar ─────────────────────────────────────────── */
+html {
   scrollbar-width: thin;
-  scrollbar-color: var(--color-bronze) var(--color-porcelain);
+  scrollbar-color: var(--stone-500) var(--charcoal-900);
 }
 
 ::-webkit-scrollbar {
@@ -184,36 +180,19 @@ body.scroll-locked {
 }
 
 ::-webkit-scrollbar-track {
-  background-color: var(--color-porcelain);
-  border-left: 1px solid var(--color-travertine);
+  background-color: var(--charcoal-900);
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: var(--color-bronze);
-  border-radius: 0;
+  background-color: var(--stone-500);
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background-color: var(--color-carbon);
-}
+/* Custom cursor present: hide nothing — native pointer always remains. */
 
-::-webkit-scrollbar-corner {
-  background-color: var(--color-porcelain);
-}
-
-/* Dark overlay scrollbars (Menu, Lightbox) */
-.surface-dark,
-.surface-olive {
-  scrollbar-color: var(--color-bronze) var(--color-carbon);
-}
-
-.surface-dark::-webkit-scrollbar-track,
-.surface-olive::-webkit-scrollbar-track {
-  background-color: var(--color-carbon);
-  border-left: 1px solid var(--line-dark);
-}
-
-.surface-dark::-webkit-scrollbar-thumb:hover,
-.surface-olive::-webkit-scrollbar-thumb:hover {
-  background-color: var(--color-porcelain);
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
 }

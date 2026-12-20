@@ -6,13 +6,14 @@ import { TextPage } from '@/components/layout/TextPage';
 export const metadata: Metadata = { title: 'Terms of use — AVENOR' };
 
 export default function TermsPage() {
-  const { terms } = SITE_CONTENT.legal;
+  const page = SITE_CONTENT.legal.terms;
   return (
     <TextPage
-      label={terms.label}
-      title={terms.title}
-      standfirst={terms.standfirst}
-      paragraphs={terms.paragraphs}
+      label={page.label}
+      title={page.title}
+      standfirst={page.standfirst}
+      paragraphs={page.paragraphs}
+      related={[{ href: '/privacy', label: 'Privacy notice' }, { href: '/disclaimer', label: 'Disclaimer' }, { href: '/contact', label: 'Contact' }]}
     />
   );
 }

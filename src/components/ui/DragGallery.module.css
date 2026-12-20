@@ -1,0 +1,150 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.track {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(14px, 1.6vw, 28px);
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-inline: var(--gutter);
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.dragging {
+  cursor: grabbing;
+}
+
+.dragging .item {
+  pointer-events: none;
+}
+
+.item {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.landscape {
+  width: clamp(300px, 46vw, 820px);
+}
+
+.portrait {
+  width: clamp(220px, 26vw, 460px);
+}
+
+.frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--bg-raised);
+}
+
+.frame img {
+  transition: transform 1200ms var(--ease-out);
+}
+
+.item:hover .frame img {
+  transform: scale(1.04);
+}
+
+.caption {
+  display: flex;
+  gap: 14px;
+  font-size: 13px;
+  color: var(--fg-muted);
+}
+
+.open {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+  cursor: inherit;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.bar {
+  position: relative;
+  flex: 1;
+  height: 1px;
+  background-color: var(--line);
+}
+
+.barFill {
+  position: absolute;
+  inset: 0;
+  background-color: var(--fg);
+  transform-origin: left;
+  transition: transform 200ms linear;
+}
+
+.buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.btn {
+  width: 48px;
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  transition: background-color 320ms var(--ease-out), color 320ms var(--ease-out);
+}
+
+.btn:hover {
+  background-color: var(--fg);
+  color: var(--bg);
+}
+
+.chevL,
+.chevR {
+  width: 9px;
+  height: 9px;
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+}
+
+.chevL {
+  transform: rotate(-135deg);
+  margin-left: 3px;
+}
+
+.chevR {
+  transform: rotate(45deg);
+  margin-right: 3px;
+}
+
+@media (max-width: 767px) {
+  .track {
+    scroll-snap-type: x mandatory;
+  }
+
+  .item {
+    scroll-snap-align: start;
+  }
+
+  .buttons {
+    display: none;
+  }
+}

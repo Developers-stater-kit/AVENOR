@@ -1,44 +1,26 @@
 .tag {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-family: var(--font-sans);
-  font-weight: 500;
-  font-size: 13px;
-  line-height: 16px;
+  gap: 10px;
   white-space: nowrap;
 }
 
-.square {
+.mark {
+  position: relative;
   width: 8px;
   height: 8px;
   flex-shrink: 0;
+  box-shadow: inset 0 0 0 1px var(--accent);
 }
 
-.light {
-  color: var(--color-carbon);
+.built {
+  background-color: var(--accent);
 }
 
-.dark {
-  color: var(--color-porcelain);
+.site {
+  background: linear-gradient(135deg, var(--accent) 50%, transparent 50%);
 }
 
-.sqConstructionLight {
-  background-color: var(--color-carbon);
-}
-
-.sqConstructionDark {
-  background-color: var(--color-porcelain);
-}
-
-.sqBronze {
-  background-color: var(--color-bronze);
-}
-
-.sqPlanningLight {
-  background-color: var(--color-lichen);
-}
-
-.sqPlanningDark {
-  background-color: var(--color-bronze);
+.paper {
+  background-color: transparent;
 }

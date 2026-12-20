@@ -2,8 +2,9 @@
   "brand": {
     "name": "AVENOR",
     "tagline": "Measured, then built.",
+    "descriptor": "Residential architecture · five Indian cities",
     "legalEntity": "[AVENOR legal entity]",
-    "cin": "[—]",
+    "cin": "[CIN —]",
     "year": "2026",
     "phone": "[+91 phone number]",
     "phoneShort": "[+91 phone]",
@@ -12,8 +13,8 @@
     "officeLine2": "[Line 2], Mumbai [PIN]",
     "officeShort": "[Office address], Mumbai",
     "hours": "Monday to Saturday, 10:00–18:00 IST",
-    "conceptTag": "",
     "fictionalNote": "Fictional project, for layout only",
+    "imageryNote": "All imagery shown is conceptual visualisation. Developments are showcase projects for layout only.",
     "reraFooterNote": "RERA registration numbers are listed on each development page."
   },
   "navigation": [
@@ -49,8 +50,15 @@
       "num": "05",
       "label": "About",
       "href": "/about",
-      "previewImageId": "IMG-02",
-      "previewCaption": "Antara · courtyard verandah"
+      "previewImageId": "IMG-06",
+      "previewCaption": "Chhaya, Pune · cantilevered stair"
+    },
+    {
+      "num": "06",
+      "label": "Contact",
+      "href": "/contact",
+      "previewImageId": "IMG-14",
+      "previewCaption": "Antara · entrance and teak pivot door"
     }
   ],
   "social": [
@@ -68,60 +76,61 @@
     }
   ],
   "hero": {
+    "eyebrow": "Residential architecture · India",
     "headlineLine1": "Measured,",
-    "headlineLine2": "then built.",
-    "lead": "AVENOR develops residences in India's cities with one discipline: design the building first, and let it speak for itself.",
-    "leadMobile": "AVENOR develops residences in India's cities with one discipline: design the building first.",
-    "primaryCta": "View developments",
-    "secondaryCta": "Arrange a private visit",
-    "conceptTag": "",
-    "counter": "01 / 12",
-    "indexLabel": "01 — Flagship",
-    "indexMeta": "Antara, Bengaluru · 4 and 5 bedroom residences",
-    "indexMobile": "01 — Antara, Bengaluru",
-    "indexStatus": "under-construction",
-    "indexCta": "Explore Antara"
+    "headlineLine2a": "then",
+    "headlineLine2b": "built.",
+    "lead": "AVENOR develops a small number of residences in five Indian cities. Each building is drawn, tested against its own sun and published in full before it is offered to anyone.",
+    "primaryCta": "Explore developments",
+    "secondaryCta": "Private consultation",
+    "flagshipLabel": "Flagship",
+    "flagshipName": "Antara, Bengaluru",
+    "flagshipMeta": "4 and 5 bedroom residences",
+    "flagshipCoord": "12.97° N  77.59° E",
+    "flagshipStatus": "Under construction",
+    "scrollCue": "Scroll"
   },
-  "manifesto": {
+  "introduction": {
+    "num": "01",
+    "label": "The practice",
+    "statementBefore": "We draw before we sell. We name every",
+    "statementImage1": "IMG-08",
+    "statementMiddle": "material, publish the plans in full, and build",
+    "statementImage2": "IMG-17",
+    "statementAfter": "slowly enough to get it right.",
+    "body": "Every AVENOR development begins with months of measured drawing, site observation and material testing before a single floor plate is priced. The plans, the stone and timber schedule and the RERA registration are published together, in the same place.",
+    "link": "Our approach",
+    "ledgerLabel": "The portfolio today"
+  },
+  "signature": {
     "num": "02",
-    "label": "Manifesto",
-    "lines": [
-      {
-        "text": "We draw before we sell.",
-        "colStart": 1
-      },
-      {
-        "text": "We name every material.",
-        "colStart": 2
-      },
-      {
-        "text": "We publish the plans in full.",
-        "colStart": 3
-      },
-      {
-        "text": "And we build slowly enough",
-        "colStart": 4
-      },
-      {
-        "text": "to get it right.",
-        "colStart": 4
-      }
+    "label": "Signature developments",
+    "heading": "Three buildings, three climates.",
+    "slugs": [
+      "antara",
+      "sthir",
+      "talav"
     ],
-    "note": "Four sentences, not a slogan. Each is a promise the rest of the site keeps with a drawing, a specification or a photograph."
+    "cta": "View development"
   },
-  "developmentsSection": {
+  "portfolio": {
     "num": "03",
-    "label": "Selected developments",
-    "heading": "Five buildings, each shown in full",
-    "allLink": "All developments",
+    "label": "The portfolio",
+    "heading": "Five buildings, each shown in full.",
+    "intro": "Every development page carries its drawings, its specification and its registration. Nothing is held back for the sales office.",
+    "allLink": "Browse all developments",
     "tabs": [
       {
         "key": "all",
-        "label": "All · 5"
+        "label": "All"
       },
       {
         "key": "in-planning",
         "label": "In planning"
+      },
+      {
+        "key": "launching",
+        "label": "Launching"
       },
       {
         "key": "under-construction",
@@ -129,57 +138,149 @@
       },
       {
         "key": "completed",
-        "label": "Completed"
+        "label": "Completed & ready"
       }
     ]
   },
-  "signature": {
+  "featured": {
     "num": "04",
-    "label": "Signature development",
-    "name": "Antara",
-    "quote": "The space between: every home is built around a planted courtyard that its rooms open onto, not a corridor.",
-    "insetCaption": "Living room, west verandah beyond.",
+    "label": "Flagship",
+    "slug": "antara",
+    "kicker": "Bengaluru · Under construction",
+    "headline": "The space between.",
+    "body": "Every home at Antara is planned around a planted courtyard that its rooms open onto — not a corridor. Deep board-formed verandahs temper the western sun; operable teak screens hand control of light and air back to the people who live there.",
+    "galleryIds": [
+      "IMG-13",
+      "IMG-02",
+      "IMG-10",
+      "IMG-15",
+      "IMG-16",
+      "IMG-14",
+      "IMG-17"
+    ],
     "primaryCta": "Explore Antara",
-    "secondaryCta": "Plans · PDF"
+    "secondaryCta": "Arrange a visit"
   },
   "philosophy": {
     "num": "05",
-    "label": "Philosophy",
-    "readApproach": "Read our approach",
+    "label": "Architecture & philosophy",
+    "heading": "Architecture before advertising.",
+    "intro": "Three rules decide what we build and how. They cost more on day one and look better in year thirty.",
     "principles": [
       {
-        "numeral": "i.",
-        "heading": "Stone that is cut, not clad",
-        "body": "Where we use stone it is structural or solid, never a veneer glued to block work. It costs more on day one and looks better in year thirty.",
-        "imageId": "IMG-08"
+        "numeral": "i",
+        "heading": "Stone that is cut, not clad.",
+        "body": "Where we use stone it is structural or solid, never a veneer glued to block work. It ages honestly through sun and monsoon, and it can be re-honed rather than replaced.",
+        "imageId": "IMG-08",
+        "detailImageId": "IMG-12",
+        "material": "Honed travertine · Kota stone"
       },
       {
-        "numeral": "ii.",
-        "heading": "Light is measured before walls are drawn",
-        "body": "Every plan is tested against the sun path of its own site, month by month, before the layout is fixed.",
-        "imageId": "IMG-07"
+        "numeral": "ii",
+        "heading": "Light is measured before walls are drawn.",
+        "body": "Every plan is tested against the sun path of its own site, month by month, before the layout is fixed. Overhangs are sized to the millimetre, not to a catalogue.",
+        "imageId": "IMG-07",
+        "detailImageId": "IMG-11",
+        "material": "Terracotta jali · card model study"
       },
       {
-        "numeral": "iii.",
-        "heading": "Nothing is added that the structure does not need",
-        "body": "",
-        "imageId": "IMG-06"
+        "numeral": "iii",
+        "heading": "Nothing added that the structure does not need.",
+        "body": "Board-formed concrete is left as it was cast. Timber, lime plaster and steel are chosen for how they wear, so the building's finish is its structure.",
+        "imageId": "IMG-17",
+        "detailImageId": "IMG-06",
+        "material": "Board-formed concrete · lime plaster"
       }
     ]
   },
   "locations": {
     "num": "06",
     "label": "Locations",
-    "heading": "Five cities, chosen street by street",
-    "plotNote": "Plotted by latitude and longitude only. No outline of India is drawn."
+    "heading": "Five cities, chosen street by street.",
+    "intro": "We enter a city for one site at a time, and choose it on foot. Plotted here by latitude and longitude only.",
+    "viewLink": "View development"
+  },
+  "lifestyle": {
+    "num": "07",
+    "label": "Living at Antara",
+    "heading": "A day, measured in light.",
+    "intro": "The building is designed around the hours of a Bengaluru day — where the sun is, where the shade falls, where the breeze comes from.",
+    "note": "Conceptual visualisations of Antara, Bengaluru. Under construction.",
+    "moments": [
+      {
+        "time": "06:40",
+        "title": "First light on the verandah",
+        "caption": "The three-metre west verandah, teak screen half drawn.",
+        "imageId": "IMG-13"
+      },
+      {
+        "time": "09:30",
+        "title": "The courtyard",
+        "caption": "Frangipani court, seen from the shaded stone verandah.",
+        "imageId": "IMG-02"
+      },
+      {
+        "time": "13:00",
+        "title": "Midday, inside",
+        "caption": "Living room cooled behind the verandah's shadow.",
+        "imageId": "IMG-10"
+      },
+      {
+        "time": "16:30",
+        "title": "Afternoon through the jali",
+        "caption": "Western sun broken into calm, measured pattern.",
+        "imageId": "IMG-07"
+      },
+      {
+        "time": "18:45",
+        "title": "Above the canopy",
+        "caption": "Roof terrace above the rain-tree line.",
+        "imageId": "IMG-16"
+      },
+      {
+        "time": "21:30",
+        "title": "East bedroom",
+        "caption": "Lime plaster, teak floor, the courtyard asleep.",
+        "imageId": "IMG-15"
+      }
+    ]
   },
   "credibility": {
-    "num": "07",
-    "label": "Registration & people",
-    "heading": "What we can show, and nothing we cannot",
-    "intro": "Registration, delivery and the people accountable. No awards or rankings appear until they are verified and documented.",
-    "leadershipCaption": "The people accountable for each project, photographed on site.",
-    "allRegistrationsLink": "All five registrations",
+    "num": "08",
+    "label": "Trust",
+    "heading": "Verified, or not shown.",
+    "intro": "Registration, delivery and the people accountable. No awards, rankings, statistics or testimonials appear on this site until they are verified and documented.",
+    "registerLabel": "Registration ledger",
+    "processLabel": "How a building is made",
+    "peopleLabel": "The people accountable",
+    "peopleNote": "Leadership portraits are photographed on site and published with each person's consent.",
+    "residentsLabel": "Residents",
+    "residentQuote": "[A resident's own words, quoted verbatim and published with written consent.]",
+    "residentName": "[Name]",
+    "residentContext": "Talav · resident since [year]",
+    "credentialsLabel": "Credentials",
+    "credentials": [
+      {
+        "title": "State RERA registration",
+        "value": "Listed per development",
+        "verified": true
+      },
+      {
+        "title": "Green building certification",
+        "value": "[Only if achieved and documented]",
+        "verified": false
+      },
+      {
+        "title": "Awards & recognition",
+        "value": "[Only if verified]",
+        "verified": false
+      },
+      {
+        "title": "Delivery record",
+        "value": "[Verified handover dates per project]",
+        "verified": false
+      }
+    ],
     "leadership": [
       {
         "id": "T-01",
@@ -203,37 +304,20 @@
       }
     ]
   },
-  "residents": {
-    "num": "08",
-    "label": "Residents",
-    "imageId": "IMG-03",
-    "caption": "Talav, Alibaug · completed · Fictional project, for layout only",
-    "note": "Approved placeholder: the quotation stays bracketed until a resident has agreed to be quoted.",
-    "quotes": [
-      {
-        "text": "[A resident's own words, quoted verbatim and published with written consent.]",
-        "author": "[Name]",
-        "context": "Talav · resident since [year]"
-      },
-      {
-        "text": "[A second resident's own words, quoted verbatim and published with written consent.]",
-        "author": "[Name]",
-        "context": "Talav · resident since [year]"
-      }
-    ]
-  },
   "journalSection": {
     "num": "09",
     "label": "Journal",
+    "heading": "Notes from the drawing table.",
     "allLink": "All journal entries"
   },
   "enquiry": {
     "num": "10",
-    "label": "Private visit",
+    "label": "Private consultation",
     "heading": "Visit a building before you decide.",
     "body": "Visits are by appointment and take about an hour, with someone who knows the drawings. No sales script, and no follow-up you did not ask for.",
+    "imageId": "IMG-14",
     "brochureLink": "Download a brochure",
-    "slotsLabel": "Preferred visit · India Standard Time",
+    "slotsLabel": "Preferred time · IST",
     "slots": [
       "10:00",
       "11:30",
@@ -243,11 +327,85 @@
     "notePlaceholder": "Anything we should prepare?",
     "consentLabel": "AVENOR may contact me about this enquiry only.",
     "submitLabel": "Request a visit",
-    "replyNote": "We reply within one working day."
+    "replyNote": "We reply within one working day.",
+    "directLabel": "Or speak to us directly"
+  },
+  "footer": {
+    "statement": "Measured, then built.",
+    "cta": "Arrange a private visit",
+    "columns": [
+      {
+        "title": "Developments",
+        "links": [
+          {
+            "label": "Antara · Bengaluru",
+            "href": "/developments/antara"
+          },
+          {
+            "label": "Sthir · Mumbai",
+            "href": "/developments/sthir"
+          },
+          {
+            "label": "Prakar · Ahmedabad",
+            "href": "/developments/prakar"
+          },
+          {
+            "label": "Chhaya · Pune",
+            "href": "/developments/chhaya"
+          },
+          {
+            "label": "Talav · Alibaug",
+            "href": "/developments/talav"
+          }
+        ]
+      },
+      {
+        "title": "AVENOR",
+        "links": [
+          {
+            "label": "About",
+            "href": "/about"
+          },
+          {
+            "label": "Philosophy",
+            "href": "/#philosophy"
+          },
+          {
+            "label": "Locations",
+            "href": "/#locations"
+          },
+          {
+            "label": "Journal",
+            "href": "/journal"
+          },
+          {
+            "label": "Contact",
+            "href": "/contact"
+          }
+        ]
+      }
+    ],
+    "legal": [
+      {
+        "label": "Privacy",
+        "href": "/privacy"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms"
+      },
+      {
+        "label": "Disclaimer",
+        "href": "/disclaimer"
+      }
+    ]
   },
   "about": {
-    "heading": "We design the building first.",
+    "eyebrow": "About AVENOR",
+    "headingLine1": "We design",
+    "headingLine2": "the building first.",
     "note": "AVENOR is a residential developer working in five Indian cities.",
+    "heroImageId": "IMG-11",
     "storyNum": "01",
     "storyLabel": "Story",
     "pullSentence": "Most homes are sold before anyone has looked closely at them. AVENOR works the other way round.",
@@ -281,7 +439,7 @@
     ],
     "processNum": "03",
     "processLabel": "Process",
-    "processHeading": "How a building is made",
+    "processHeading": "How a building is made.",
     "process": [
       {
         "num": "01",
@@ -305,7 +463,7 @@
         "num": "04",
         "title": "Construction",
         "line": "Exposed structure poured slowly and inspected in full.",
-        "imageId": "IMG-05"
+        "imageId": "IMG-17"
       },
       {
         "num": "05",
@@ -316,16 +474,21 @@
     ],
     "peopleNum": "04",
     "peopleLabel": "People",
-    "peopleHeading": "The people accountable for each building",
+    "peopleHeading": "The people accountable for each building.",
     "closingHeading": "Visit a building before you decide."
   },
   "contact": {
-    "heading": "Visit, call or write.",
+    "eyebrow": "Contact",
+    "headingLine1": "Visit, call",
+    "headingLine2": "or write.",
+    "intro": "A private visit takes about an hour, on site, with someone who knows the drawings. Choose a date and a time and we will confirm within one working day.",
     "officeLabel": "Office",
     "phoneLabel": "Telephone",
     "emailLabel": "Email",
+    "hoursLabel": "Hours",
     "calendarLabel": "Select a visit date",
-    "timeLabel": "Select a time (IST)"
+    "timeLabel": "Select a time (IST)",
+    "sitesLabel": "Sites open for visits"
   },
   "legal": {
     "privacy": {
@@ -358,8 +521,43 @@
   },
   "notFound": {
     "label": "Error 404",
-    "title": "This page could not be found.",
-    "standfirst": "The drawing or entry you are looking for may have moved or does not exist.",
+    "title": "This drawing could not be found.",
+    "standfirst": "The page you are looking for may have moved, or it may never have been drawn.",
     "cta": "Return to home"
+  },
+  "developmentsPage": {
+    "eyebrow": "The portfolio",
+    "titleLine1": "Developments",
+    "intro": "Five buildings in five Indian cities, at every stage from first drawings to handover. Each page publishes its plans, specification and registration in full.",
+    "filtersLabel": "Refine",
+    "statusLabel": "Status",
+    "cityLabel": "City",
+    "homesLabel": "Homes",
+    "sortLabel": "Order",
+    "viewGallery": "Gallery",
+    "viewIndex": "Index",
+    "emptyTitle": "Nothing matches that combination yet.",
+    "emptyBody": "We build slowly, so the list is short. Clear a filter, or tell us what you are looking for and we will say honestly whether a coming building fits.",
+    "emptyClear": "Clear filters",
+    "emptyEnquire": "Tell us what you need",
+    "footnote": "All imagery is conceptual visualisation. Developments are showcase projects, for layout only."
+  },
+  "developmentDetail": {
+    "overviewLabel": "Overview",
+    "galleryLabel": "Gallery",
+    "galleryHeading": "Seen in light",
+    "plansLabel": "Plans",
+    "specLabel": "Specification",
+    "specHeading": "What it is made of",
+    "specNote": "Specification is confirmed in the agreement for sale. Bracketed values are pending publication.",
+    "locationLabel": "Location",
+    "documentsLabel": "Documents",
+    "documentsNote": "Documents are sent on request after RERA publication, never gated behind a sales call.",
+    "enquireLabel": "Private consultation",
+    "nextLabel": "Next development",
+    "conceptNote": "Concept visualisation",
+    "visitCta": "Arrange a private visit",
+    "plansCta": "See the plans",
+    "studyNote": "Material study"
   }
 }

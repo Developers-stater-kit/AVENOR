@@ -2,28 +2,17 @@ import React from 'react';
 import { Monogram } from './Logo';
 import styles from './PortraitPlaceholder.module.css';
 
-interface PortraitPlaceholderProps {
-  id: string;
-  name: string;
-  role: string;
-  surface?: 'light' | 'dark';
-}
-
 /**
- * Founder / leadership portrait placeholder frame (V2-08 / V2-11).
- * Real portraits will be swapped in once provided.
+ * Leadership portrait frame. Stays a drawn placeholder until a real,
+ * consented photograph is supplied — never a stock face.
  */
-export function PortraitPlaceholder({
-  id,
-  name,
-  role,
-  surface = 'dark',
-}: PortraitPlaceholderProps) {
+export function PortraitPlaceholder({ id, name, role }: { id: string; name: string; role: string }) {
   return (
-    <div className={`${styles.wrapper} ${surface === 'dark' ? styles.dark : styles.light}`}>
+    <div className={styles.wrapper}>
       <div className={styles.frame} role="img" aria-label={`Portrait ${id}, ${role}, to be photographed`}>
-        <Monogram height={44} className={styles.monogram} />
-        <span className={styles.label}>Portrait {id} · to be photographed</span>
+        <span className={styles.cross} aria-hidden="true" />
+        <Monogram height={40} className={styles.monogram} strokeWidth={8} />
+        <span className={`t-mono ${styles.label}`}>Portrait {id} · to be photographed</span>
       </div>
       <div className={styles.meta}>
         <span className={styles.name}>{name}</span>

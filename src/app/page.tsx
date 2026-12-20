@@ -1,43 +1,31 @@
 import React from 'react';
 import dynamic from 'next/dynamic';
 import { Hero } from '@/components/home/Hero';
-import { Credibility } from '@/components/home/Credibility';
-import { JournalTeaser } from '@/components/home/JournalTeaser';
+import { Introduction } from '@/components/home/Introduction';
 
-// Lazy-load interactive and scroll-linked below-the-fold sections for faster initial load.
-const Manifesto = dynamic(() =>
-  import('@/components/home/Manifesto').then((mod) => mod.Manifesto),
-);
-const DevelopmentsIndex = dynamic(() =>
-  import('@/components/home/DevelopmentsIndex').then((mod) => mod.DevelopmentsIndex),
-);
-const Signature = dynamic(() =>
-  import('@/components/home/Signature').then((mod) => mod.Signature),
-);
-const Philosophy = dynamic(() =>
-  import('@/components/home/Philosophy').then((mod) => mod.Philosophy),
-);
-const Locations = dynamic(() =>
-  import('@/components/home/Locations').then((mod) => mod.Locations),
-);
-const Residents = dynamic(() =>
-  import('@/components/home/Residents').then((mod) => mod.Residents),
-);
-const Enquiry = dynamic(() =>
-  import('@/components/home/Enquiry').then((mod) => mod.Enquiry),
-);
+// Below the first screen: split into their own chunks, still server-rendered.
+const Signature = dynamic(() => import('@/components/home/Signature').then((m) => m.Signature));
+const PortfolioIndex = dynamic(() => import('@/components/home/PortfolioIndex').then((m) => m.PortfolioIndex));
+const Featured = dynamic(() => import('@/components/home/Featured').then((m) => m.Featured));
+const Philosophy = dynamic(() => import('@/components/home/Philosophy').then((m) => m.Philosophy));
+const Locations = dynamic(() => import('@/components/home/Locations').then((m) => m.Locations));
+const Lifestyle = dynamic(() => import('@/components/home/Lifestyle').then((m) => m.Lifestyle));
+const Credibility = dynamic(() => import('@/components/home/Credibility').then((m) => m.Credibility));
+const JournalTeaser = dynamic(() => import('@/components/home/JournalTeaser').then((m) => m.JournalTeaser));
+const Enquiry = dynamic(() => import('@/components/home/Enquiry').then((m) => m.Enquiry));
 
 export default function HomePage() {
   return (
     <>
       <Hero />
-      <Manifesto />
-      <DevelopmentsIndex />
+      <Introduction />
       <Signature />
+      <PortfolioIndex />
+      <Featured />
       <Philosophy />
       <Locations />
+      <Lifestyle />
       <Credibility />
-      <Residents />
       <JournalTeaser />
       <Enquiry />
     </>

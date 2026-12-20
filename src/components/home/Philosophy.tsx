@@ -1,102 +1,68 @@
 'use client';
 
 import React from 'react';
-import Image from 'next/image';
 import { SITE_CONTENT, getImageById } from '@/utils/data-content';
-import { Container } from '@/components/layout/Container';
-import { DatumReveal, FadeRise, LineReveal } from '@/components/motion/Reveal';
-import { ParallaxFrame } from '@/components/motion/ParallaxFrame';
-import { Button } from '@/components/ui/Button';
+import { Fade, Lines, Words } from '@/components/motion/Reveal';
+import { SectionLabel } from '@/components/ui/SectionLabel';
+import { Media } from '@/components/ui/Media';
 import styles from './Philosophy.module.css';
 
 export function Philosophy() {
-  const { philosophy } = SITE_CONTENT;
-  const [p1, p2, p3] = philosophy.principles;
-  const img1 = getImageById(p1!.imageId);
-  const img2 = getImageById(p2!.imageId);
-  const img3 = getImageById(p3!.imageId);
+  const { philosophy: c } = SITE_CONTENT;
 
   return (
-    <section id="philosophy" className={styles.section} aria-label="Philosophy">
-      <Container>
-        <DatumReveal num={philosophy.num} label={philosophy.label} />
-
-        <div className={styles.pairs}>
-          {/* i. */}
-          <div className={styles.pair}>
-            <ParallaxFrame className={styles.img1} intensity={9}>
-              <Image
-                src={img1.src}
-                alt={img1.alt}
-                fill
-                sizes="(min-width:1280px) 519px, 100vw"
-                style={{ objectFit: 'cover', objectPosition: img1.objectPosition }}
-              />
-            </ParallaxFrame>
-            <div className={styles.text1}>
-              <FadeRise>
-                <span className="t-numeral">{p1!.numeral}</span>
-              </FadeRise>
-              <h2 className="t-h3">
-                <LineReveal>{p1!.heading}</LineReveal>
-              </h2>
-              <FadeRise delay={0.1}>
-                <p className={`t-body ${styles.body}`}>{p1!.body}</p>
-              </FadeRise>
-            </div>
-          </div>
-
-          {/* ii. */}
-          <div className={styles.pair}>
-            <div className={styles.text2}>
-              <FadeRise>
-                <span className="t-numeral">{p2!.numeral}</span>
-              </FadeRise>
-              <h2 className="t-h3">
-                <LineReveal>{p2!.heading}</LineReveal>
-              </h2>
-              <FadeRise delay={0.1}>
-                <p className={`t-body ${styles.body}`}>{p2!.body}</p>
-              </FadeRise>
-            </div>
-            <ParallaxFrame className={styles.img2} intensity={9}>
-              <Image
-                src={img2.src}
-                alt={img2.alt}
-                fill
-                sizes="(min-width:1280px) 845px, 100vw"
-                style={{ objectFit: 'cover', objectPosition: img2.objectPosition }}
-              />
-            </ParallaxFrame>
-          </div>
-
-          {/* iii. */}
-          <div className={`${styles.pair} ${styles.pair3}`}>
-            <ParallaxFrame className={styles.img3} intensity={7}>
-              <Image
-                src={img3.src}
-                alt={img3.alt}
-                fill
-                sizes="(min-width:1280px) 302px, 120px"
-                style={{ objectFit: 'cover', objectPosition: '45% 50%' }}
-              />
-            </ParallaxFrame>
-            <div className={styles.text3}>
-              <FadeRise>
-                <span className="t-numeral">{p3!.numeral}</span>
-              </FadeRise>
-              <h2 className={`t-h3 ${styles.heading3}`}>
-                <LineReveal>{p3!.heading}</LineReveal>
-              </h2>
-              <FadeRise delay={0.12}>
-                <Button href="/about" variant="text">
-                  {philosophy.readApproach}
-                </Button>
-              </FadeRise>
-            </div>
-          </div>
+    <section id="philosophy" className={`${styles.section} surface-stone`} data-surface="light" aria-labelledby="philosophy-title">
+      <div className="wrap">
+        <SectionLabel num={c.num} label={c.label} />
+        <div className={styles.head}>
+          <Words as="h2" text={c.heading} className={`t-h2 ${styles.title}`} italicWords={['advertising']} />
+          <Fade className={styles.intro}>
+            <p className="t-lead">{c.intro}</p>
+          </Fade>
         </div>
-      </Container>
+
+        <ol className={styles.list}>
+          {c.principles.map((p, i) => {
+            const main = getImageById(p.imageId);
+            const detail = getImageById(p.detailImageId);
+            const flip = i % 2 === 1;
+            return (
+              <li key={p.numeral} className={`${styles.item} ${flip ? styles.flip : ''}`}>
+                <div className={styles.text}>
+                  <Lines as="span" className={`t-num ${styles.numeral}`} lines={[p.numeral]} />
+                  <Words as="h3" text={p.heading} className={`t-h3 ${styles.heading}`} />
+                  <Fade>
+                    <p className="t-body">{p.body}</p>
+                  </Fade>
+                  <Fade delay={0.1}>
+                    <span className={`t-mono ${styles.material}`}>{p.material}</span>
+                  </Fade>
+                </div>
+
+                <div className={styles.visual}>
+                  <Media
+                    image={main}
+                    className={styles.main}
+                    sizes="(min-width: 1024px) 44vw, 90vw"
+                    parallax={8}
+                    reveal={flip ? 'left' : 'up'}
+                    cursor="View"
+                  />
+                  <Media
+                    image={detail}
+                    className={styles.detail}
+                    sizes="(min-width: 1024px) 18vw, 40vw"
+                    parallax={14}
+                    reveal="up"
+                    delay={0.25}
+                  />
+                  <span className={`t-mono ${styles.caption}`}>{main.caption}</span>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
     </section>
   );
 }

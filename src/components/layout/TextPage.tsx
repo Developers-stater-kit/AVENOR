@@ -1,49 +1,42 @@
 import React from 'react';
-import { Container } from './Container';
-import { Button } from '@/components/ui/Button';
-import styles from '@/components/journal/Journal.module.css';
+import { PageHead } from './PageHead';
+import { TLink } from '@/components/motion/Transition';
+import styles from './TextPage.module.css';
 
 interface TextPageProps {
   label: string;
   title: string;
   standfirst: string;
   paragraphs?: string[];
-  ctaHref?: string;
-  ctaLabel?: string;
+  related?: Array<{ href: string; label: string }>;
 }
 
-export function TextPage({
-  label,
-  title,
-  standfirst,
-  paragraphs = [],
-  ctaHref = '/',
-  ctaLabel = 'Return to home',
-}: TextPageProps) {
+/** Long-form legal and policy text: a quiet measure, generous leading, nothing decorative. */
+export function TextPage({ label, title, standfirst, paragraphs = [], related = [] }: TextPageProps) {
   return (
     <article className={styles.page}>
-      <Container>
-        <header className={styles.articleHeader}>
-          <span className="t-label" style={{ color: 'var(--color-lichen)' }}>
-            {label}
-          </span>
-          <h1 className="t-h2">{title}</h1>
-          <p className={styles.articleStandfirst}>{standfirst}</p>
-        </header>
-
-        <div className={styles.articleBody} style={{ paddingTop: 0 }}>
-          {paragraphs.map((p) => (
-            <p key={p} className={`${styles.proseBlock} t-article`}>
-              {p}
-            </p>
+      <PageHead eyebrow={label} lines={[title]} size="h2" intro={<p>{standfirst}</p>} />
+      <div className={`wrap ${styles.body} surface-ivory`} data-surface="light">
+        <div className={styles.text}>
+          {paragraphs.map((p, i) => (
+            <p key={i}>{p}</p>
           ))}
-          <div className={styles.proseBlock}>
-            <Button href={ctaHref} variant="text">
-              {ctaLabel}
-            </Button>
-          </div>
         </div>
-      </Container>
+        {related.length > 0 ? (
+          <nav className={styles.related} aria-label="Related pages">
+            <p className="t-meta muted">Also</p>
+            <ul>
+              {related.map((r) => (
+                <li key={r.href}>
+                  <TLink href={r.href} className="u-link">
+                    {r.label}
+                  </TLink>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ) : null}
+      </div>
     </article>
   );
 }

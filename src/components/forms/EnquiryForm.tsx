@@ -1,339 +1,376 @@
 'use client';
 
 import React, { useRef, useState } from 'react';
-import Link from 'next/link';
+import { AnimatePresence, m } from 'motion/react';
 import { DEVELOPMENTS, SITE_CONTENT } from '@/utils/data-content';
 import { submitEnquiry, type EnquiryResult } from '@/app/actions';
 import { Button, type ButtonState } from '@/components/ui/Button';
-import { Icon } from '@/components/ui/Icon';
+import { TLink } from '@/components/motion/Transition';
 import { VisitCalendar } from './VisitCalendar';
 import styles from './Forms.module.css';
 
-interface EnquiryFormProps {
-  surface?: 'light' | 'dark';
-  showCalendar?: boolean;
-  defaultDevelopment?: string;
+const SETTLE: [number, number, number, number] = [0.16, 1, 0.3, 1];
+
+function digitsOf(raw: string) {
+  return raw.replace(/^\s*\+91[\s-]*/, '').replace(/[\s-]/g, '');
+}
+
+function validate(field: string, value: string | boolean): string | null {
+  switch (field) {
+    case 'name':
+      return String(value).trim() ? null : 'Enter your full name';
+    case 'phone':
+      return /^\d{10}$/.test(digitsOf(String(value))) ? null : 'Enter a 10-digit mobile number';
+    case 'email': {
+      const v = String(value).trim();
+      return !v || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? null : 'Add the part after @, like example.com';
+    }
+    case 'development':
+      return String(value) ? null : 'Choose a development';
+    case 'slot':
+      return String(value) ? null : 'Choose a visit time';
+    case 'consent':
+      return value ? null : 'Needed so we can reply to you';
+    default:
+      return null;
+  }
+}
+
+interface FieldProps {
+  id: string;
+  name: string;
+  label: string;
+  type?: string;
+  value: string;
+  error?: string;
+  hint?: string;
+  autoComplete?: string;
+  inputMode?: React.HTMLAttributes<HTMLInputElement>['inputMode'];
+  onChange: (v: string) => void;
+  onBlur: () => void;
+}
+
+function Field({ id, name, label, type = 'text', value, error, hint, autoComplete, inputMode, onChange, onBlur }: FieldProps) {
+  const describedBy = [error ? `${id}-err` : '', hint ? `${id}-hint` : ''].filter(Boolean).join(' ') || undefined;
+  return (
+    <div className={`${styles.field} ${value ? styles.filled : ''} ${error ? styles.invalid : ''}`}>
+      <input
+        id={id}
+        name={name}
+        type={type}
+        value={value}
+        placeholder=" "
+        autoComplete={autoComplete}
+        inputMode={inputMode}
+        onChange={(e) => onChange(e.target.value)}
+        onBlur={onBlur}
+        aria-invalid={Boolean(error)}
+        aria-describedby={describedBy}
+        className={styles.input}
+      />
+      <label htmlFor={id} className={styles.label}>
+        {label}
+      </label>
+      <span className={styles.underline} aria-hidden="true" />
+      {/* One fixed message line per field, so validation never shifts the layout. */}
+      <span className={styles.msg}>
+        {error ? (
+          <span id={`${id}-err`} className={styles.error}>
+            {error}
+          </span>
+        ) : hint ? (
+          <span id={`${id}-hint`} className={styles.hint}>
+            {hint}
+          </span>
+        ) : null}
+      </span>
+    </div>
+  );
 }
 
 export function EnquiryForm({
-  surface = 'dark',
   showCalendar = false,
-  defaultDevelopment = 'Antara',
-}: EnquiryFormProps) {
+  defaultDevelopment = '',
+  idPrefix = 'enq',
+}: {
+  showCalendar?: boolean;
+  defaultDevelopment?: string;
+  idPrefix?: string;
+}) {
   const { enquiry, brand } = SITE_CONTENT;
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
-  const [development, setDevelopment] = useState(defaultDevelopment);
-  const [slot, setSlot] = useState('11:30');
-  const [dateLabel, setDateLabel] = useState('9 January 2027');
+  // Accepts a slug or a name; the form submits the name.
+  const [development, setDevelopment] = useState(
+    () => DEVELOPMENTS.find((d) => d.slug === defaultDevelopment || d.name === defaultDevelopment)?.name ?? '',
+  );
+  const [slot, setSlot] = useState('');
+  const [dateLabel, setDateLabel] = useState('');
   const [note, setNote] = useState('');
   const [consent, setConsent] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [btnState, setBtnState] = useState<ButtonState>('idle');
+  // The summary lists what was wrong at the last submit; fixed items are struck through, not removed.
+  const [submitted, setSubmitted] = useState<Record<string, string>>({});
+  const [state, setState] = useState<ButtonState>('idle');
   const [success, setSuccess] = useState<EnquiryResult['summary'] | null>(null);
-  const [mobileStep, setMobileStep] = useState<1 | 2>(1);
   const summaryRef = useRef<HTMLDivElement>(null);
   const successRef = useRef<HTMLDivElement>(null);
+  const id = (f: string) => `${idPrefix}-${f}`;
 
-  const validateField = (field: string, value: string | boolean) => {
-    const next = { ...errors };
-    if (field === 'name') {
-      if (!String(value).trim()) next.name = 'Enter your full name';
-      else delete next.name;
-    }
-    if (field === 'phone') {
-      const digits = String(value).replace(/^\s*\+91[\s-]*/, '').replace(/[\s-]/g, '');
-      if (!/^\d{10}$/.test(digits)) next.phone = 'Enter a 10-digit mobile number';
-      else delete next.phone;
-    }
-    if (field === 'email') {
-      const val = String(value).trim();
-      if (val && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
-        next.email = 'Add the part after @, like example.com';
-      } else delete next.email;
-    }
-    if (field === 'development') {
-      if (!String(value)) next.development = 'Choose a development';
-      else delete next.development;
-    }
-    if (field === 'slot') {
-      if (!String(value)) next.slot = 'Choose a visit time';
-      else delete next.slot;
-    }
-    if (field === 'consent') {
-      if (!value) next.consent = 'Needed to reply to you';
-      else delete next.consent;
-    }
-    setErrors(next);
+  const check = (field: string, value: string | boolean) => {
+    const msg = validate(field, value);
+    setErrors((prev) => {
+      const next = { ...prev };
+      if (msg) next[field] = msg;
+      else delete next[field];
+      return next;
+    });
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setBtnState('loading');
-    const fd = new FormData(e.currentTarget);
-    fd.set('slot', slot);
-    fd.set('dateLabel', dateLabel);
-
-    const res = await submitEnquiry(fd);
-    if (!res.ok) {
-      setErrors(res.errors ?? {});
-      setBtnState('error');
+    const all: Record<string, string> = {};
+    (
+      [
+        ['name', name],
+        ['phone', phone],
+        ['email', email],
+        ['development', development],
+        ['slot', slot],
+        ['consent', consent],
+      ] as Array<[string, string | boolean]>
+    ).forEach(([f, v]) => {
+      const msg = validate(f, v);
+      if (msg) all[f] = msg;
+    });
+    if (Object.keys(all).length) {
+      setErrors(all);
+      setSubmitted(all);
+      setState('error');
       window.setTimeout(() => {
         summaryRef.current?.focus();
-        setBtnState('idle');
-      }, 60);
+        setState('idle');
+      }, 50);
       return;
     }
 
+    setState('loading');
+    const fd = new FormData(e.currentTarget);
+    fd.set('development', development);
+    fd.set('slot', slot);
+    fd.set('dateLabel', dateLabel);
+    const res = await submitEnquiry(fd);
+    if (!res.ok) {
+      setErrors(res.errors ?? {});
+      setSubmitted(res.errors ?? {});
+      setState('error');
+      window.setTimeout(() => {
+        summaryRef.current?.focus();
+        setState('idle');
+      }, 50);
+      return;
+    }
     setErrors({});
-    setBtnState('success');
+    setSubmitted({});
+    setState('success');
     window.setTimeout(() => {
       setSuccess(res.summary ?? null);
-      successRef.current?.focus();
-    }, 350);
+      window.setTimeout(() => successRef.current?.focus(), 60);
+    }, 500);
   };
 
-  if (success) {
-    return (
-      <div
-        ref={successRef}
-        tabIndex={-1}
-        aria-live="polite"
-        className={styles.successPanel}
-      >
-        <span className={styles.successKicker}>
-          <Icon name="check" size={16} />
-          <span>Request received</span>
-        </span>
-        <h3 className={styles.successTitle}>
-          Thank you, {success.name}. We will call on Friday to confirm {success.dateLabel} at{' '}
-          {success.slot}.
-        </h3>
-        <p className="t-body" style={{ color: 'var(--color-travertine)' }}>
-          Enquiry noted for {success.development}. No follow-up beyond this visit confirmation.
-        </p>
-        <div className={styles.successActions}>
-          <Button variant="secondary" surface="dark" onClick={() => setSuccess(null)}>
-            Submit another request
-          </Button>
-          <Button href="/developments/antara#location" variant="text" surface="dark">
-            Directions to Antara
-          </Button>
-        </div>
-      </div>
-    );
-  }
-
-  const errorEntries = Object.entries(errors);
+  const errorEntries = Object.entries(submitted);
+  const openCount = errorEntries.filter(([k]) => errors[k]).length;
+  const selectedDev = DEVELOPMENTS.find((d) => d.name === success?.development);
 
   return (
-    <form
-      className={`${styles.form} ${surface === 'dark' ? styles.dark : ''}`.trim()}
-      onSubmit={handleSubmit}
-      noValidate
-    >
-      {errorEntries.length > 0 ? (
-        <div ref={summaryRef} tabIndex={-1} className={styles.errorSummary} role="alert">
-          <div className={styles.errorSummaryTitle}>
-            <Icon name="alert" size={16} />
-            <span>
-              {errorEntries.length === 1
-                ? 'One field needs attention'
-                : `${errorEntries.length} fields need attention`}
-            </span>
-          </div>
-          <ul className={styles.errorSummaryList}>
-            {errorEntries.map(([key, msg]) => (
-              <li key={key}>
-                <a href={`#field-${key}`}>{msg}</a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ) : null}
-
-      <div className={styles.rowTwo}>
-        <div className={styles.field}>
-          <label htmlFor="field-name" className={styles.label}>
-            Full name
-          </label>
-          <input
-            id="field-name"
-            name="name"
-            type="text"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            onBlur={() => validateField('name', name)}
-            aria-invalid={Boolean(errors.name)}
-            aria-describedby={errors.name ? 'err-name' : undefined}
-            className={`${styles.input} ${errors.name ? styles.inputError : ''}`.trim()}
-          />
-          {errors.name ? (
-            <span id="err-name" className={styles.errorMsg}>
-              <Icon name="alert" size={14} /> {errors.name}
-            </span>
-          ) : null}
-        </div>
-
-        <div className={styles.field}>
-          <label htmlFor="field-phone" className={styles.label}>
-            Mobile number
-          </label>
-          <input
-            id="field-phone"
-            name="phone"
-            type="tel"
-            placeholder="+91 98000 00000"
-            value={phone}
-            onChange={(e) => setPhone(e.target.value)}
-            onBlur={() => validateField('phone', phone)}
-            aria-invalid={Boolean(errors.phone)}
-            aria-describedby={errors.phone ? 'err-phone' : undefined}
-            className={`${styles.input} ${errors.phone ? styles.inputError : ''}`.trim()}
-          />
-          {errors.phone ? (
-            <span id="err-phone" className={styles.errorMsg}>
-              <Icon name="alert" size={14} /> {errors.phone}
-            </span>
-          ) : null}
-        </div>
-      </div>
-
-      <div className={styles.rowTwo}>
-        <div className={styles.field}>
-          <label htmlFor="field-email" className={styles.label}>
-            Email (optional)
-          </label>
-          <input
-            id="field-email"
-            name="email"
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            onBlur={() => validateField('email', email)}
-            aria-invalid={Boolean(errors.email)}
-            aria-describedby={errors.email ? 'err-email' : undefined}
-            className={`${styles.input} ${errors.email ? styles.inputError : ''}`.trim()}
-          />
-          {errors.email ? (
-            <span id="err-email" className={styles.errorMsg}>
-              <Icon name="alert" size={14} /> {errors.email}
-            </span>
-          ) : null}
-        </div>
-
-        <div className={styles.field}>
-          <label htmlFor="field-development" className={styles.label}>
-            Development
-          </label>
-          <select
-            id="field-development"
-            name="development"
-            value={development}
-            onChange={(e) => setDevelopment(e.target.value)}
-            onBlur={() => validateField('development', development)}
-            className={styles.select}
-          >
-            {DEVELOPMENTS.map((d) => (
-              <option key={d.slug} value={d.name}>
-                {d.name} · {d.city}
-              </option>
-            ))}
-          </select>
-        </div>
-      </div>
-
-      {showCalendar ? (
-        <VisitCalendar value={dateLabel} onChange={setDateLabel} />
-      ) : null}
-
-      <div className={styles.slotGroup} id="field-slot">
-        <span className={styles.label}>
-          {showCalendar ? 'Select a time (IST)' : enquiry.slotsLabel}
-        </span>
-        <div className={styles.slotRow}>
-          {enquiry.slots.map((s) => (
-            <button
-              key={s}
-              type="button"
-              aria-pressed={slot === s}
-              className={`${styles.slotBtn} ${slot === s ? styles.slotSelected : ''}`.trim()}
-              onClick={() => {
-                setSlot(s);
-                validateField('slot', s);
-              }}
-            >
-              {s}
-            </button>
-          ))}
-        </div>
-        {errors.slot ? (
-          <span className={styles.errorMsg}>
-            <Icon name="alert" size={14} /> {errors.slot}
-          </span>
-        ) : null}
-      </div>
-
-      <div className={styles.field}>
-        <label htmlFor="field-note" className={styles.label}>
-          {enquiry.notePlaceholder}
-        </label>
-        <input
-          id="field-note"
-          name="note"
-          type="text"
-          value={note}
-          onChange={(e) => setNote(e.target.value)}
-          className={styles.input}
-        />
-      </div>
-
-      <div className={styles.field} id="field-consent">
-        <label className={styles.consentLabel}>
-          <input
-            type="checkbox"
-            name="consent"
-            checked={consent}
-            onChange={(e) => {
-              setConsent(e.target.checked);
-              validateField('consent', e.target.checked);
-            }}
-            className={`${styles.checkbox} ${errors.consent ? styles.checkboxError : ''}`.trim()}
-          />
-          <span>
-            {enquiry.consentLabel}{' '}
-            <Link
-              href="/privacy"
-              style={{ textDecoration: 'underline', textUnderlineOffset: 3 }}
-            >
-              Privacy notice
-            </Link>
-          </span>
-        </label>
-        {errors.consent ? (
-          <span className={styles.errorMsg}>
-            <Icon name="alert" size={14} /> {errors.consent}
-          </span>
-        ) : null}
-      </div>
-
-      <div className={styles.submitRow}>
-        <Button
-          type="submit"
-          variant="primary"
-          surface={surface}
-          state={btnState}
+    <AnimatePresence mode="wait" initial={false}>
+      {success ? (
+        <m.div
+          key="success"
+          ref={successRef}
+          tabIndex={-1}
+          className={styles.success}
+          role="status"
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, ease: SETTLE }}
         >
-          {enquiry.submitLabel}
-        </Button>
-        <span className={styles.replyNote}>{enquiry.replyNote}</span>
-      </div>
+          <span className="t-meta accent">Request received</span>
+          <h3 className={`t-h3 ${styles.successTitle}`}>
+            Thank you, {success.name}. We will call to confirm your visit to {success.development}
+            {success.dateLabel ? `, ${success.dateLabel}` : ''} at {success.slot}.
+          </h3>
+          <p className="t-body muted">{enquiry.replyNote} No follow-up beyond this visit confirmation.</p>
+          <div className={styles.successActions}>
+            <Button variant="outline" onClick={() => setSuccess(null)} arrow={false}>
+              Send another request
+            </Button>
+            {selectedDev ? (
+              <Button href={`/developments/${selectedDev.slug}`} variant="text">
+                Read about {selectedDev.name}
+              </Button>
+            ) : null}
+          </div>
+        </m.div>
+      ) : (
+        <m.form
+          key="form"
+          className={styles.form}
+          onSubmit={handleSubmit}
+          noValidate
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0, transition: { duration: 0.3 } }}
+          aria-describedby={errorEntries.length ? id('summary') : undefined}
+        >
+          <AnimatePresence>
+            {errorEntries.length > 0 ? (
+              <m.div
+                ref={summaryRef}
+                id={id('summary')}
+                tabIndex={-1}
+                role="alert"
+                className={styles.summary}
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: 'auto' }}
+                exit={{ opacity: 0, height: 0 }}
+                transition={{ duration: 0.4, ease: SETTLE }}
+              >
+                <span className={styles.summaryTitle}>
+                  {openCount === 0
+                    ? 'All details look right — send when ready'
+                    : openCount === 1
+                      ? 'One detail needs attention'
+                      : `${openCount} details need attention`}
+                </span>
+                <ul>
+                  {errorEntries.map(([k, msg]) => (
+                    <li key={k} className={errors[k] ? undefined : styles.resolved}>
+                      <a href={`#${id(k)}`} className="u-link-static">
+                        {msg}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </m.div>
+            ) : null}
+          </AnimatePresence>
 
-      <a href={`tel:${brand.phoneShort}`} className={styles.mobileCallBtn} onClick={() => setMobileStep(mobileStep === 1 ? 2 : 1)}>
-        <Icon name="phone" size={16} />
-        <span>Call {brand.phoneShort}</span>
-      </a>
-    </form>
+          <fieldset className={styles.group} id={id('development')} tabIndex={-1}>
+            <legend className={styles.legend}>
+              <span className="t-mono accent">01</span> Which building would you like to see?
+            </legend>
+            <div className={styles.devGrid}>
+              {DEVELOPMENTS.map((d) => (
+                <label key={d.slug} className={`${styles.devTile} ${development === d.name ? styles.devTileOn : ''}`}>
+                  <input
+                    type="radio"
+                    name="development"
+                    value={d.name}
+                    checked={development === d.name}
+                    onChange={() => {
+                      setDevelopment(d.name);
+                      check('development', d.name);
+                    }}
+                    className="sr-only"
+                  />
+                  <span className={styles.devName}>{d.name}</span>
+                  <span className={styles.devCity}>{d.city}</span>
+                </label>
+              ))}
+            </div>
+            {errors.development ? <span className={styles.error}>{errors.development}</span> : null}
+          </fieldset>
+
+          <fieldset className={styles.group} id={id('slot')} tabIndex={-1}>
+            <legend className={styles.legend}>
+              <span className="t-mono accent">02</span> When suits you?
+            </legend>
+            {showCalendar ? <VisitCalendar value={dateLabel} onChange={setDateLabel} /> : null}
+            <div className={styles.slotRow} role="radiogroup" aria-label={enquiry.slotsLabel}>
+              <span className={styles.slotLabel}>{enquiry.slotsLabel}</span>
+              {enquiry.slots.map((s) => (
+                <button
+                  key={s}
+                  type="button"
+                  role="radio"
+                  aria-checked={slot === s}
+                  className={`${styles.slot} ${slot === s ? styles.slotOn : ''}`}
+                  onClick={() => {
+                    setSlot(s);
+                    check('slot', s);
+                  }}
+                >
+                  {s}
+                </button>
+              ))}
+            </div>
+            {errors.slot ? <span className={styles.error}>{errors.slot}</span> : null}
+          </fieldset>
+
+          <fieldset className={styles.group}>
+            <legend className={styles.legend}>
+              <span className="t-mono accent">03</span> How should we reach you?
+            </legend>
+            <div className={styles.rowTwo}>
+              <Field id={id('name')} name="name" label="Full name" value={name} error={errors.name} autoComplete="name" onChange={setName} onBlur={() => check('name', name)} />
+              <Field
+                id={id('phone')}
+                name="phone"
+                type="tel"
+                label="Mobile number"
+                hint="+91, ten digits"
+                value={phone}
+                error={errors.phone}
+                autoComplete="tel"
+                inputMode="tel"
+                onChange={setPhone}
+                onBlur={() => check('phone', phone)}
+              />
+            </div>
+            <div className={styles.rowTwo}>
+              <Field id={id('email')} name="email" type="email" label="Email (optional)" value={email} error={errors.email} autoComplete="email" onChange={setEmail} onBlur={() => check('email', email)} />
+              <Field id={id('note')} name="note" label={enquiry.notePlaceholder} value={note} onChange={setNote} onBlur={() => {}} />
+            </div>
+          </fieldset>
+
+          <div className={styles.consentRow} id={id('consent')}>
+            <label className={styles.consent}>
+              <input
+                type="checkbox"
+                name="consent"
+                checked={consent}
+                onChange={(e) => {
+                  setConsent(e.target.checked);
+                  check('consent', e.target.checked);
+                }}
+                className={styles.checkbox}
+                aria-invalid={Boolean(errors.consent)}
+              />
+              <span>
+                {enquiry.consentLabel}{' '}
+                <TLink href="/privacy" className="u-link-static">
+                  Privacy notice
+                </TLink>
+              </span>
+            </label>
+            {errors.consent ? <span className={styles.error}>{errors.consent}</span> : null}
+          </div>
+
+          <div className={styles.submitRow}>
+            <Button type="submit" variant="solid" state={state}>
+              {enquiry.submitLabel}
+            </Button>
+            <span className="t-small muted">{enquiry.replyNote}</span>
+          </div>
+
+          <a href={`tel:${brand.phoneShort}`} className={styles.call}>
+            Prefer to talk? Call {brand.phone}
+          </a>
+        </m.form>
+      )}
+    </AnimatePresence>
   );
 }

@@ -1,184 +1,225 @@
 .section {
-  background-color: var(--color-carbon);
-  color: var(--color-porcelain);
-  padding: var(--space-160) 0 var(--space-192);
+  padding-block: var(--section-y);
 }
 
-.stack {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-64);
-}
-
-.headingRow {
+.head {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: var(--grid-gutter);
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: var(--col-gap);
   align-items: end;
-}
-
-.heading {
-  grid-column: 1 / span 7;
+  margin-top: clamp(40px, 5vw, 88px);
 }
 
 .intro {
-  grid-column: 9 / span 4;
-  color: var(--color-travertine);
+  padding-bottom: 0.5em;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--col-gap);
+  margin-top: clamp(64px, 8vw, 140px);
+}
+
+.ledger {
+  grid-column: 1 / span 7;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
 .tableWrap {
-  width: 100%;
   overflow-x: auto;
 }
 
 .table {
   width: 100%;
   border-collapse: collapse;
-  font-family: var(--font-sans);
   font-size: 14px;
-  line-height: 20px;
 }
 
-.table th {
-  text-align: left;
-  font-weight: 600;
-  font-size: 12px;
-  line-height: 16px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--color-ash);
-  padding: 0 0 14px;
-  border-bottom: 1px solid var(--color-porcelain);
-}
-
+.table th,
 .table td {
-  padding: 14px 0;
-  border-bottom: 1px solid var(--line-dark);
-  font-variant-numeric: tabular-nums lining-nums;
+  text-align: left;
+  padding: 16px 16px 16px 0;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
 }
 
-.colDev {
-  width: 20%;
+.table thead th {
+  font-size: 11px;
+  font-weight: 550;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.table tbody th {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 24px;
+  letter-spacing: -0.02em;
+}
+
+.pending {
+  color: var(--fg-muted);
+  font-size: 12px;
+}
+
+.side {
+  grid-column: 9 / span 4;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.creds {
+  border-top: 1px solid var(--line-strong);
+}
+
+.creds li {
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  grid-template-areas:
+    'mark title'
+    '. value';
+  row-gap: 4px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+
+.mark {
+  grid-area: mark;
+  width: 9px;
+  height: 9px;
+  margin-top: 5px;
+  box-shadow: inset 0 0 0 1px var(--fg);
+}
+
+.markOn {
+  background-color: var(--fg);
+}
+
+.credTitle {
+  grid-area: title;
   font-weight: 500;
 }
 
-.colCity {
-  width: 18%;
+.credValue {
+  grid-area: value;
+  color: var(--fg-muted);
 }
 
-.colRera {
-  width: 24%;
-  color: var(--color-ash);
+.creds li > :nth-child(3) {
+  grid-area: value;
 }
 
-.colStatus {
-  width: 20%;
-}
-
-.colHandover {
-  width: 18%;
-  color: var(--color-ash);
-}
-
-.mobileLedger {
-  display: none;
-}
-
-.leadershipRow {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: var(--grid-gutter);
-  row-gap: 32px;
-  align-items: start;
-}
-
-.leadershipLead {
-  grid-column: 1 / span 3;
+.quote {
+  margin-top: 28px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 16px;
+  padding: 28px;
+  background-color: var(--bg-raised);
 }
 
-.leadershipLabel {
-  color: var(--color-ash);
+.quoteText {
+  font-size: clamp(22px, 1.8vw, 30px);
+  color: var(--fg-muted);
 }
 
-.leadershipText {
-  font-family: var(--font-sans);
-  font-size: 15px;
-  line-height: 24px;
-  color: var(--color-travertine);
-}
-
-.portraits {
-  grid-column: 5 / span 8;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+.process {
+  margin-top: clamp(80px, 10vw, 160px);
+  display: flex;
+  flex-direction: column;
   gap: 24px;
 }
 
-@media (max-width: 1279px) {
-  .section {
-    padding: var(--space-120) 0;
-  }
-  .headingRow {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 24px;
-  }
-  .leadershipRow {
-    display: flex;
-    flex-direction: column;
-  }
-  .portraits {
-    width: 100%;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.steps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--col-gap);
+  border-top: 1px solid var(--line-strong);
+  padding-top: 24px;
 }
 
-@media (max-width: 767px) {
-  .section {
-    padding: var(--space-72) 0;
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.stepImg {
+  aspect-ratio: 4 / 3;
+}
+
+.stepText {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stepTitle {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+
+.people {
+  margin-top: clamp(80px, 10vw, 160px);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.peopleHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+
+.peopleGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--col-gap);
+}
+
+@media (max-width: 1023px) {
+  .head {
+    grid-template-columns: 1fr;
+    gap: 24px;
   }
-  .stack {
-    gap: var(--space-40);
+
+  .ledger,
+  .side {
+    grid-column: 1 / -1;
   }
-  .tableWrap {
-    display: none;
+
+  .side {
+    margin-top: 48px;
   }
-  .mobileLedger {
-    display: flex;
-    flex-direction: column;
-    border-top: 1px solid var(--color-porcelain);
+
+  .steps {
+    grid-template-columns: repeat(5, 64vw);
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
   }
-  .mobileRow {
-    padding: 16px 0;
-    border-bottom: 1px solid var(--line-dark);
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
+
+  .step {
+    scroll-snap-align: start;
   }
-  .mobileTop {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-  }
-  .mobileName {
-    font-family: var(--font-serif);
-    font-weight: 300;
-    font-size: 24px;
-    line-height: 28px;
-  }
-  .mobileSub {
-    font-size: 13px;
-    color: var(--color-ash);
-  }
-  .mobileAllLink {
-    margin-top: 16px;
-  }
-  .portraits {
-    gap: 16px;
+
+  .peopleGrid {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 32px;
   }
 }

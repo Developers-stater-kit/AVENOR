@@ -1,86 +1,88 @@
 'use client';
 
-import React, { useState } from 'react';
-import { Icon } from '@/components/ui/Icon';
+import React, { useEffect, useMemo, useState } from 'react';
 import styles from './Forms.module.css';
 
-interface VisitCalendarProps {
-  value: string;
-  onChange: (label: string) => void;
-}
-
-const MONTHS = [
-  { name: 'January 2027', days: 31, startOffset: 5, available: [9, 12, 14, 16, 19, 21, 23, 26, 28, 30] },
-  { name: 'February 2027', days: 28, startOffset: 1, available: [2, 4, 6, 9, 11, 13, 18, 20, 25, 27] },
-];
-
 const WEEKDAYS = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
-export function VisitCalendar({ value, onChange }: VisitCalendarProps) {
-  const [monthIdx, setMonthIdx] = useState(0);
-  const month = MONTHS[monthIdx]!;
+/**
+ * Preferred-date picker. Visits run Monday to Saturday; the earliest
+ * selectable day is two days out so the team can prepare the drawings.
+ * This records a preference — the date is confirmed by phone.
+ */
+export function VisitCalendar({ value, onChange }: { value: string; onChange: (label: string) => void }) {
+  const [today, setToday] = useState<Date | null>(null);
+  const [offset, setOffset] = useState(0);
+
+  // Dates depend on the visitor's clock: compute after mount to keep SSR stable.
+  useEffect(() => setToday(new Date()), []);
+
+  const month = useMemo(() => {
+    if (!today) return null;
+    const first = new Date(today.getFullYear(), today.getMonth() + offset, 1);
+    const days = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
+    const startOffset = (first.getDay() + 6) % 7; // Monday-first
+    const earliest = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 2);
+    const latest = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 75);
+    return {
+      name: `${MONTHS[first.getMonth()]} ${first.getFullYear()}`,
+      year: first.getFullYear(),
+      monthIndex: first.getMonth(),
+      days,
+      startOffset,
+      isOpen: (d: number) => {
+        const date = new Date(first.getFullYear(), first.getMonth(), d);
+        return date.getDay() !== 0 && date >= earliest && date <= latest;
+      },
+    };
+  }, [today, offset]);
+
+  if (!month) return <div className={styles.calendar} aria-hidden="true" style={{ minHeight: 320 }} />;
 
   return (
     <div className={styles.calendar} role="group" aria-label="Preferred visit date">
-      <div className={styles.calHeader}>
+      <div className={styles.calHead}>
         <span className={styles.calMonth}>{month.name}</span>
         <div className={styles.calNav}>
-          <button
-            type="button"
-            className={styles.calNavBtn}
-            disabled={monthIdx === 0}
-            aria-label="Previous month"
-            onClick={() => setMonthIdx((m) => Math.max(0, m - 1))}
-          >
-            <Icon name="arrow-left" size={16} />
+          <button type="button" className={styles.calNavBtn} disabled={offset === 0} aria-label="Previous month" onClick={() => setOffset((o) => Math.max(0, o - 1))}>
+            ‹
           </button>
-          <button
-            type="button"
-            className={styles.calNavBtn}
-            disabled={monthIdx === MONTHS.length - 1}
-            aria-label="Next month"
-            onClick={() => setMonthIdx((m) => Math.min(MONTHS.length - 1, m + 1))}
-          >
-            <Icon name="arrow" size={16} />
+          <button type="button" className={styles.calNavBtn} disabled={offset >= 2} aria-label="Next month" onClick={() => setOffset((o) => Math.min(2, o + 1))}>
+            ›
           </button>
         </div>
       </div>
-
       <div className={styles.calGrid}>
-        {WEEKDAYS.map((wd) => (
-          <span key={wd} className={styles.calWeekday}>
-            {wd}
+        {WEEKDAYS.map((w) => (
+          <span key={w} className={styles.calWeekday} aria-hidden="true">
+            {w}
           </span>
         ))}
         {Array.from({ length: month.startOffset }).map((_, i) => (
-          <span key={`empty-${i}`} />
+          <span key={`e${i}`} />
         ))}
         {Array.from({ length: month.days }).map((_, i) => {
-          const day = i + 1;
-          const isAvail = month.available.includes(day);
-          const label = `${day} ${month.name}`;
-          const isSelected = value === label;
-
+          const d = i + 1;
+          const open = month.isOpen(d);
+          const label = `${d} ${month.name}`;
+          const selected = value === label;
           return (
             <button
-              key={day}
+              key={d}
               type="button"
-              disabled={!isAvail}
-              aria-pressed={isSelected}
-              className={`${styles.calDay} ${
-                isSelected
-                  ? styles.calDaySelected
-                  : isAvail
-                    ? styles.calDayAvail
-                    : styles.calDayDisabled
-              }`.trim()}
-              onClick={() => onChange(label)}
+              disabled={!open}
+              aria-pressed={selected}
+              aria-label={label}
+              className={`${styles.calDay} ${selected ? styles.calDayOn : ''}`}
+              onClick={() => onChange(selected ? '' : label)}
             >
-              {day}
+              {d}
             </button>
           );
         })}
       </div>
+      <p className={styles.calNote}>Monday to Saturday · confirmed by phone</p>
     </div>
   );
 }

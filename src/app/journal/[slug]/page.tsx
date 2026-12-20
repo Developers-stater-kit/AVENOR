@@ -1,148 +1,113 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import Image from 'next/image';
 import { notFound } from 'next/navigation';
-import {
-  JOURNAL_ENTRIES,
-  getImageById,
-  getJournalBySlug,
-  getNextJournalEntries,
-} from '@/utils/data-content';
-import { Container } from '@/components/layout/Container';
+import { JOURNAL_ENTRIES, getImageById, getJournalBySlug } from '@/utils/data-content';
+import { Fade, Lines } from '@/components/motion/Reveal';
+import { TLink } from '@/components/motion/Transition';
+import { Media } from '@/components/ui/Media';
 import { SunPathSVG } from '@/components/journal/SunPathSVG';
+import { ArticleBody, RelatedEntry } from '@/components/journal/ArticleParts';
 import styles from '@/components/journal/Journal.module.css';
 
 export function generateStaticParams() {
   return JOURNAL_ENTRIES.map((e) => ({ slug: e.slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const entry = getJournalBySlug(slug);
   if (!entry) return { title: 'Journal — AVENOR' };
-  return { title: `${entry.title} — AVENOR`, description: entry.deck };
+  return { title: `${entry.title} — AVENOR Journal`, description: entry.deck };
 }
 
-export default async function ArticlePage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const entry = getJournalBySlug(slug);
   if (!entry) notFound();
 
-  const leadImg = getImageById(entry.imageId);
-  const nextEntries = getNextJournalEntries(entry.slug, 2);
+  const lead = getImageById(entry.imageId);
+  // Related: same subject first, then the most recent of the rest.
+  const related = [
+    ...JOURNAL_ENTRIES.filter((e) => e.slug !== entry.slug && e.category === entry.category),
+    ...JOURNAL_ENTRIES.filter((e) => e.slug !== entry.slug && e.category !== entry.category),
+  ].slice(0, 3);
 
   return (
-    <article className={styles.page}>
-      <Container>
-        <header className={styles.articleHeader}>
-          <span className="t-label" style={{ color: 'var(--color-lichen)' }}>
-            {entry.category} · {entry.readTime}
-          </span>
-          <h1 className="t-h2">{entry.title}</h1>
-          <p className={styles.articleStandfirst}>{entry.standfirst}</p>
-          <div className={styles.byline}>
-            <span>
-              {entry.author}, {entry.authorRole}
-            </span>
-            <span>{entry.date}</span>
-          </div>
-        </header>
-      </Container>
+    <article className={`${styles.article} surface-ivory`} data-surface="light">
+      <header className={`wrap ${styles.articleHead}`}>
+        <Fade trigger="stage" className={styles.articleMeta}>
+          <TLink href="/journal" className="u-link">
+            Journal
+          </TLink>
+          <span aria-hidden="true">/</span>
+          <span>{entry.category}</span>
+          <span className="t-mono muted">{entry.readTime}</span>
+        </Fade>
+        <Lines as="h1" trigger="stage" delay={0.05} className={`t-detail ${styles.articleTitle}`} lines={[entry.title]} />
+        <Fade trigger="stage" delay={0.3} className={styles.articleIntro}>
+          <p className="t-lead">{entry.standfirst}</p>
+          <p className={`t-mono muted ${styles.byline}`}>
+            {entry.author}, {entry.authorRole} · {entry.date}
+          </p>
+        </Fade>
+      </header>
 
-      <div className={styles.articleHero}>
-        <Image
-          src={leadImg.src}
-          alt={leadImg.alt}
-          fill
-          priority
-          sizes="100vw"
-          style={{ objectFit: 'cover', objectPosition: '50% 62%' }}
-        />
-      </div>
+      <figure className={styles.articleHero}>
+        <Media image={lead} sizes="100vw" className={styles.articleHeroImg} reveal="center" parallax={10} priority />
+        <figcaption className="wrap t-mono muted">{lead.caption} · Concept visualisation</figcaption>
+      </figure>
 
-      <Container>
-        <div className={styles.articleBody}>
-          {entry.blocks.map((block, idx) => {
-            if (block.type === 'paragraph') {
-              return (
-                <p key={idx} className={`${styles.proseBlock} t-article`}>
-                  {block.text}
-                </p>
-              );
-            }
-            if (block.type === 'pullQuote') {
-              return (
-                <blockquote key={idx} className={`${styles.pullBlock} t-pull-quote`}>
-                  {block.text}
-                </blockquote>
-              );
-            }
-            if (block.type === 'sunPath') {
-              return (
-                <div key={idx} className={styles.proseBlock}>
-                  <SunPathSVG caption={block.caption} />
-                </div>
-              );
-            }
-            const figImg = getImageById(block.imageId);
+      <ArticleBody className={`wrap ${styles.prose}`}>
+        {entry.blocks.map((b, i) => {
+          if (b.type === 'paragraph') {
             return (
-              <figure key={idx} className={styles.wideFigure}>
-                <div className={styles.wideFigureImg}>
-                  <Image
-                    src={figImg.src}
-                    alt={figImg.alt}
-                    fill
-                    sizes="(min-width:1280px) 1120px, 100vw"
-                    style={{ objectFit: 'cover', objectPosition: '50% 50%' }}
-                  />
-                </div>
-                <figcaption className="t-caption" style={{ color: 'var(--color-lichen)' }}>
-                  {block.caption}
-                </figcaption>
-              </figure>
+              <p key={i} className={`${styles.para} ${i === 0 && !b.text.startsWith('[') ? styles.paraFirst : ''}`}>
+                {b.text}
+              </p>
             );
-          })}
-        </div>
+          }
+          if (b.type === 'pullQuote') {
+            return (
+              <blockquote key={i} className={styles.quote}>
+                <Lines as="p" className="t-quote" lines={[b.text]} />
+              </blockquote>
+            );
+          }
+          if (b.type === 'sunPath') {
+            return (
+              <div key={i} className={styles.wide}>
+                <SunPathSVG caption={b.caption} />
+              </div>
+            );
+          }
+          const img = getImageById(b.imageId);
+          return (
+            <figure key={i} className={styles.wide}>
+              <Media image={img} sizes="(min-width: 1024px) 70vw, 100vw" className={styles.wideImg} parallax={8} />
+              <figcaption className="t-mono muted">{b.caption}</figcaption>
+            </figure>
+          );
+        })}
+        <p className={`t-small muted ${styles.sampleNote}`}>Entries marked [Sample copy] are placeholders for layout and will be replaced with authored text.</p>
+      </ArticleBody>
 
-        <section className={styles.readNext}>
-          <span className={`t-label ${styles.readNextLabel}`} style={{ color: 'var(--color-lichen)' }}>
-            Read next
-          </span>
-          <div className={styles.readNextCards}>
-            {nextEntries.map((item) => {
-              const img = getImageById(item.imageId);
-              return (
-                <Link key={item.slug} href={`/journal/${item.slug}`} className={styles.card}>
-                  <div className={`${styles.cardImg} ${styles.r32}`}>
-                    <Image
-                      src={img.src}
-                      alt={img.alt}
-                      fill
-                      sizes="420px"
-                      style={{ objectFit: 'cover', objectPosition: img.objectPosition }}
-                    />
-                  </div>
-                  <span className="t-label" style={{ color: 'var(--color-lichen)' }}>
-                    {item.category}
-                  </span>
-                  <h2 className={styles.cardTitle} style={{ fontSize: 28, lineHeight: '34px' }}>
-                    {item.title}
-                  </h2>
-                </Link>
-              );
-            })}
+      <section className={styles.related} aria-labelledby="related-title">
+        <div className="wrap">
+          <div className={styles.relatedHead}>
+            <h2 id="related-title" className="t-h3">
+              Read next
+            </h2>
+            <TLink href="/journal" className="u-link">
+              All journal entries
+            </TLink>
           </div>
-        </section>
-      </Container>
+          <div className={styles.relatedGrid}>
+            {related.map((e) => (
+              <RelatedEntry key={e.slug} entry={e} />
+            ))}
+          </div>
+        </div>
+      </section>
     </article>
   );
 }

@@ -1,31 +1,22 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import { notFound } from 'next/navigation';
-import {
-  CITIES,
-  DEVELOPMENTS,
-  SITE_CONTENT,
-  getDevelopmentBySlug,
-  getImageById,
-} from '@/utils/data-content';
-import { Container, Datum } from '@/components/layout/Container';
-import { DetailGallery } from '@/components/property/DetailGallery';
-import { PlanSection } from '@/components/property/PlanSection';
-import { CoordinatePlot } from '@/components/ui/CoordinatePlot';
+import { CITIES, DEVELOPMENTS, SITE_CONTENT, getDevelopmentBySlug, getImageById } from '@/utils/data-content';
+import { Fade, Lines, Words } from '@/components/motion/Reveal';
+import { SectionLabel } from '@/components/ui/SectionLabel';
 import { Button } from '@/components/ui/Button';
-import { Icon } from '@/components/ui/Icon';
-import styles from '@/components/property/Detail.module.css';
+import { Media } from '@/components/ui/Media';
+import { CoordinatePlate } from '@/components/ui/CoordinatePlate';
+import { EnquiryForm } from '@/components/forms/EnquiryForm';
+import { DetailGallery, DetailHero, DetailNav, NextDevelopment } from '@/components/developments/DetailParts';
+import { PlanSection } from '@/components/developments/PlanSection';
+import styles from '@/components/developments/Detail.module.css';
 
 export function generateStaticParams() {
   return DEVELOPMENTS.map((d) => ({ slug: d.slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const dev = getDevelopmentBySlug(slug);
   if (!dev) return { title: 'Development — AVENOR' };
@@ -35,243 +26,211 @@ export async function generateMetadata({
   };
 }
 
-export default async function DevelopmentDetailPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+const isPlaceholder = (v: string) => v.includes('[') || v.includes('—]');
+
+export default async function DevelopmentPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const dev = getDevelopmentBySlug(slug);
   if (!dev) notFound();
 
-  const img2 = getImageById(dev.gallery[1] ?? 'IMG-02');
-  const img10 = getImageById(dev.gallery[2] ?? 'IMG-10');
-  const img7 = getImageById('IMG-07');
-  const img8 = getImageById('IMG-08');
-  const img12 = getImageById('IMG-12');
-  const locImg = getImageById(dev.citySlug === 'bengaluru' ? 'IMG-09' : dev.cardImageId);
+  const c = SITE_CONTENT.developmentDetail;
+  const city = CITIES.find((x) => x.slug === dev.citySlug);
+  const cityImg = getImageById(city?.imageId ?? dev.cardImageId);
+  const specImg = getImageById('IMG-12');
+  const idx = DEVELOPMENTS.findIndex((d) => d.slug === dev.slug);
+  const next = DEVELOPMENTS[(idx + 1) % DEVELOPMENTS.length]!;
+
+  const sections = [
+    { id: 'overview', label: c.overviewLabel },
+    { id: 'gallery', label: c.galleryLabel },
+    { id: 'plans', label: c.plansLabel },
+    { id: 'specification', label: c.specLabel },
+    { id: 'location', label: c.locationLabel },
+    { id: 'documents', label: c.documentsLabel },
+  ];
+
+  const facts = dev.facts.filter((f) => f.label !== 'Status');
 
   return (
-    <article className={styles.section}>
-      <DetailGallery
-        title={dev.name}
-        imageIds={dev.gallery}
-        objectPosition={dev.detailObjectPosition}
-      />
+    <article className={styles.page}>
+      <DetailHero dev={dev} />
+      <DetailNav sections={sections} name={dev.name} />
 
-      <Container>
-        {/* Intro */}
-        <div className={styles.introGrid} style={{ marginTop: 96 }}>
-          <div className={styles.introLeft}>
-            <Datum
-              num={dev.id}
-              label={`${dev.city} · ${SITE_CONTENT.brand.fictionalNote}`}
-            />
-            <h1 className="t-h1-detail">{dev.name}</h1>
-            <p className={styles.standfirst}>{dev.standfirst}</p>
-            <p className={styles.body}>{dev.body}</p>
-          </div>
-
-          <div className={styles.introRight}>
-            <dl className={styles.facts}>
-              {dev.facts.map((fact) => (
-                <div key={fact.label} className={styles.factRow}>
-                  <dt className={styles.factLabel}>{fact.label}</dt>
-                  <dd>{fact.value}</dd>
+      {/* 01 Overview */}
+      <section id="overview" className={`${styles.section} surface-ivory`} data-surface="light" aria-labelledby="overview-title">
+        <div className="wrap">
+          <SectionLabel num="01" label={c.overviewLabel} />
+          <div className={styles.overview}>
+            <div className={styles.overviewMain}>
+              <Words as="h2" text={dev.standfirst} className={`t-statement ${styles.standfirst}`} />
+              <h2 id="overview-title" className="sr-only">
+                {dev.name} overview
+              </h2>
+              <Fade>
+                <p className={`t-lead ${styles.body}`}>{dev.body}</p>
+              </Fade>
+              <Fade className={styles.overviewActions} delay={0.1}>
+                <Button href="#enquire" variant="solid">
+                  {c.visitCta}
+                </Button>
+                <Button href="#plans" variant="text">
+                  {c.plansCta}
+                </Button>
+              </Fade>
+            </div>
+            <Fade as="dl" className={styles.facts} delay={0.1}>
+              {facts.map((f) => (
+                <div key={f.label} className={styles.fact}>
+                  <dt>{f.label}</dt>
+                  <dd className={isPlaceholder(f.value) ? styles.placeholder : undefined}>{f.value}</dd>
                 </div>
               ))}
-            </dl>
-            <Button href="/contact" variant="primary" fullWidth>
-              Arrange a private visit
-            </Button>
-            <Button href="#documents" variant="text">
-              Download brochure and plans
-            </Button>
+            </Fade>
           </div>
-        </div>
 
-        {/* Features */}
-        <div className={styles.band}>
-          <div className={styles.featuresGrid}>
-            {dev.features.map((feat) => (
-              <div key={feat.title} className={styles.featureCard}>
-                <span className="t-numeral">{feat.numeral}</span>
-                <h2 className={styles.featureTitle}>{feat.title}</h2>
-                <p className={styles.featureText}>{feat.text}</p>
-              </div>
+          <ol className={styles.features}>
+            {dev.features.map((f, i) => (
+              <Fade as="li" key={f.title} className={styles.feature} delay={i * 0.08}>
+                <span className="t-num">{f.numeral.replace('.', '')}</span>
+                <h3 className={`t-h4 ${styles.featureTitle}`}>{f.title}</h3>
+                <p className="t-small muted">{f.text}</p>
+              </Fade>
             ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* 02 Gallery */}
+      <section id="gallery" className={`${styles.section} ${styles.gallery} surface-charcoal`} data-surface="dark" aria-labelledby="gallery-title">
+        <div className="wrap">
+          <SectionLabel num="02" label={c.galleryLabel} />
+          <div className={styles.galleryHead}>
+            <Lines as="h2" id="gallery-title" className="t-h2" lines={[c.galleryHeading]} />
+            <p className="t-small muted">{SITE_CONTENT.brand.imageryNote}</p>
           </div>
         </div>
+        <DetailGallery dev={dev} />
+      </section>
 
-        {/* Editorial image grid */}
-        <div className={styles.band}>
-          <div className={styles.imageGrid}>
-            <div className={styles.igLeft}>
-              <Image
-                src={img2.src}
-                alt={img2.alt}
-                fill
-                sizes="(min-width:1280px) 519px, 100vw"
-                style={{ objectFit: 'cover', objectPosition: img2.objectPosition }}
-              />
-            </div>
-            <div className={styles.igRight}>
-              <div className={styles.igWide}>
-                <Image
-                  src={img10.src}
-                  alt={img10.alt}
-                  fill
-                  sizes="(min-width:1280px) 737px, 100vw"
-                  style={{ objectFit: 'cover', objectPosition: img10.objectPosition }}
-                />
-              </div>
-              <div className={styles.igSubRow}>
-                <div className={styles.igSquare}>
-                  <Image
-                    src={img7.src}
-                    alt={img7.alt}
-                    fill
-                    sizes="(min-width:1280px) 360px, 50vw"
-                    style={{ objectFit: 'cover', objectPosition: '55% 50%' }}
-                  />
-                </div>
-                <div className={styles.igSquare}>
-                  <Image
-                    src={img8.src}
-                    alt={img8.alt}
-                    fill
-                    sizes="(min-width:1280px) 360px, 50vw"
-                    style={{ objectFit: 'cover', objectPosition: '50% 50%' }}
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Plans */}
-        <div id="plans" className={styles.band}>
-          <Datum num="02" label="Plans" />
+      {/* 03 Plans */}
+      <section id="plans" className={`${styles.section} surface-stone`} data-surface="light" aria-labelledby="plans-title">
+        <div className="wrap">
+          <SectionLabel num="03" label={c.plansLabel} />
+          <h2 id="plans-title" className="sr-only">
+            {dev.name} plans and sections
+          </h2>
           <PlanSection plans={dev.plans} />
         </div>
+      </section>
 
-        {/* Specification */}
-        <div className={styles.band}>
-          <Datum num="03" label="Specification" />
-          <div className={styles.specGrid}>
-            <div className={styles.specTableWrap}>
-              <table className={styles.dataTable}>
-                <thead>
-                  <tr>
-                    <th style={{ width: '26%' }}>Element</th>
-                    <th>Specification</th>
-                  </tr>
-                </thead>
+      {/* 04 Specification */}
+      <section id="specification" className={`${styles.section} surface-ivory`} data-surface="light" aria-labelledby="spec-title">
+        <div className="wrap">
+          <SectionLabel num="04" label={c.specLabel} />
+          <div className={styles.spec}>
+            <div className={styles.specMain}>
+              <Lines as="h2" id="spec-title" className="t-h2" lines={[c.specHeading]} />
+              <table className={styles.table}>
+                <caption className="sr-only">{dev.name} specification</caption>
                 <tbody>
-                  {dev.specs.map((row) => (
-                    <tr key={row.element}>
-                      <td style={{ fontWeight: 500 }}>{row.element}</td>
-                      <td className={row.placeholder ? styles.placeholderText : undefined}>
-                        {row.spec}
-                      </td>
+                  {dev.specs.map((s) => (
+                    <tr key={s.element}>
+                      <th scope="row">{s.element}</th>
+                      <td className={s.placeholder ? styles.placeholder : undefined}>{s.spec}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
+              <p className="t-small muted">{c.specNote}</p>
             </div>
-
-            <div className={styles.specImgCol}>
-              <div className={styles.specImg}>
-                <Image
-                  src={img12.src}
-                  alt={img12.alt}
-                  fill
-                  sizes="302px"
-                  style={{ objectFit: 'cover' }}
-                />
-              </div>
-              <span className="t-caption" style={{ color: 'var(--color-lichen)' }}>
-                {img12.caption}
-              </span>
-            </div>
+            <figure className={styles.specFigure}>
+              <Media image={specImg} sizes="(min-width: 1024px) 30vw, 100vw" className={styles.specImg} parallax={10} />
+              <figcaption className="t-mono muted">
+                {specImg.caption} · {c.studyNote}
+              </figcaption>
+            </figure>
           </div>
         </div>
+      </section>
 
-        {/* Location */}
-        <div id="location" className={styles.band}>
-          <Datum num="04" label="Location" />
-          <div className={styles.locGrid}>
-            <div className={styles.locImg}>
-              <Image
-                src={locImg.src}
-                alt={locImg.alt}
-                fill
-                sizes="(min-width:1280px) 519px, 100vw"
-                style={{ objectFit: 'cover', objectPosition: locImg.objectPosition }}
-              />
-            </div>
-
-            <div className={styles.locRight}>
-              <h2 className="t-h3">{dev.locationHeading}</h2>
-              <p className="t-body" style={{ color: 'var(--color-lichen)' }}>
-                {dev.locationNote}
-              </p>
-              <table className={styles.dataTable}>
+      {/* 05 Location */}
+      <section id="location" className={`${styles.section} surface-charcoal`} data-surface="dark" aria-labelledby="location-title">
+        <div className="wrap">
+          <SectionLabel num="05" label={c.locationLabel} />
+          <div className={styles.location}>
+            <div className={styles.locText}>
+              <Words as="h2" text={dev.locationHeading} className={`t-h2 ${styles.locTitle}`} />
+              <p className="t-body muted">{dev.locationNote}</p>
+              <table className={styles.table}>
+                <caption className="sr-only">Travel times from {dev.name}</caption>
                 <tbody>
                   {dev.travelTimes.map((t) => (
                     <tr key={t.place}>
-                      <td>{t.place}</td>
-                      <td className={`${styles.alignRight} ${styles.placeholderText}`}>
-                        {t.value}
-                      </td>
+                      <th scope="row">{t.place}</th>
+                      <td className={`${styles.right} ${isPlaceholder(t.value) ? styles.placeholder : ''}`}>{t.value}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
-              <CoordinatePlot cities={CITIES} activeSlug={dev.citySlug} size={220} />
+              {city ? <p className="t-mono muted">{city.coordLabel}</p> : null}
             </div>
-          </div>
-        </div>
-
-        {/* Documents */}
-        <div id="documents" className={styles.band}>
-          <Datum num="05" label="Documents" />
-          <div className={styles.docsList}>
-            {dev.documents.map((doc) => (
-              <div key={doc.title} className={styles.docRow}>
-                <span className={styles.docLeft}>
-                  <Icon name="download" size={18} />
-                  <span>{doc.title}</span>
-                </span>
-                <span className="t-info" style={{ color: 'var(--color-lichen)' }}>
-                  {doc.meta}
-                </span>
+            <div className={styles.locVisual}>
+              <Media image={cityImg} sizes="(min-width: 1024px) 40vw, 100vw" className={styles.locImg} parallax={8} />
+              <div className={styles.locPlate}>
+                <CoordinatePlate active={dev.citySlug} />
               </div>
-            ))}
-          </div>
-        </div>
-      </Container>
-
-      {/* Closing band */}
-      <div className={`${styles.closingBand} surface-olive`}>
-        <Container>
-          <div className={styles.closingGrid}>
-            <h2 className={styles.closingHeading}>{dev.closingHeading}</h2>
-            <div className={styles.closingActions}>
-              <Button href="/contact" variant="primary" surface="dark">
-                Arrange a private visit
-              </Button>
-              <Button
-                href={`tel:${SITE_CONTENT.brand.phoneShort}`}
-                variant="text"
-                surface="dark"
-              >
-                Call {SITE_CONTENT.brand.phoneShort}
-              </Button>
             </div>
           </div>
-        </Container>
-      </div>
+        </div>
+      </section>
+
+      {/* 06 Documents */}
+      <section id="documents" className={`${styles.section} ${styles.docsSection} surface-ivory`} data-surface="light" aria-labelledby="docs-title">
+        <div className="wrap">
+          <SectionLabel num="06" label={c.documentsLabel} />
+          <div className={styles.docs}>
+            <div>
+              <h2 id="docs-title" className="t-h3">
+                {c.documentsLabel}
+              </h2>
+              <p className="t-small muted">{c.documentsNote}</p>
+            </div>
+            <ul className={styles.docList}>
+              {dev.documents.map((d, i) => (
+                <li key={d.title} className={styles.doc}>
+                  <span className="t-mono accent">{String(i + 1).padStart(2, '0')}</span>
+                  <span className={styles.docTitle}>{d.title}</span>
+                  <span className={`t-mono ${styles.placeholder}`}>{d.meta}</span>
+                  <a href="#enquire" className={`u-link ${styles.docAction}`}>
+                    Request
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* Enquiry */}
+      <section id="enquire" className={`${styles.section} ${styles.enquire} surface-olive`} data-surface="dark" data-hide-mobile-bar aria-labelledby="enquire-title">
+        <div className="wrap">
+          <SectionLabel num="07" label={c.enquireLabel} />
+          <div className={styles.enquireGrid}>
+            <div className={styles.enquireText}>
+              <Words as="h2" text={dev.closingHeading} className="t-h2" />
+              <p className="t-body muted">{SITE_CONTENT.enquiry.body}</p>
+              <span id="enquire-title" className="sr-only">
+                Arrange a visit to {dev.name}
+              </span>
+            </div>
+            <div className={styles.enquireForm}>
+              <EnquiryForm idPrefix={`dev-${dev.slug}`} defaultDevelopment={dev.slug} />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <NextDevelopment dev={next} />
     </article>
   );
 }

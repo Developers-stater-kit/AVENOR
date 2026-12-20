@@ -1,166 +1,176 @@
 /*
- * AVENOR — Global Design Tokens
- * Single source of truth for color, spacing, grid, typography, and motion.
- * Changing a color token here propagates across every CSS Module in the site.
+ * AVENOR V3 — Design Tokens
+ * Global luxury × architectural prestige. One file re-themes the whole site.
+ *
+ * Palette logic
+ *   Charcoal  — authority, night, the hero and the enquiry.
+ *   Ivory     — reading surfaces, paper, drawings.
+ *   Stone     — material sections (philosophy, credibility).
+ *   Olive     — the flagship's own mood (featured development).
+ *   Bronze    — a single metallic accent, used sparingly for numerals and rules.
  */
 
 :root {
-  /* Core palette */
-  --color-porcelain: #f2f0e9;
-  --color-limewash: #e8e4da;
-  --color-travertine: #d5d0c4;
-  --color-lichen: #5f6b63;
-  --color-olive: #333b35;
-  --color-olive-active: #262c27;
-  --color-carbon: #171a18;
-  --color-bronze: #917b61;
-  --color-bronze-text: #6b5a45;
-  --color-laterite: #8a3f2e;
-  --color-laterite-on-dark: #e3a898;
-  --color-laterite-line-dark: #d08b78;
-  --color-ash: #a9ada6;
-  --color-ash-menu: #8f948d;
-  --color-unread: #b4aea2;
-  --color-dark-card: #232622;
-  --color-dark-hover: #c4beb2;
-  --color-dark-disabled-text: #7d827b;
+  /* ── Core palette ─────────────────────────────────────── */
+  --charcoal-950: #0f0f0d;
+  --charcoal-900: #141412;
+  --charcoal-850: #1b1b18;
+  --charcoal-800: #23231f;
+  --charcoal-700: #34332d;
 
-  /* Rules & borders */
-  --line-dark: #3b403c;
-  --line-dark-2: #2e332f;
-  --line-dark-hover: #5c635d;
-  --line-olive: #6a716b;
-  --line-olive-muted: #4a504b;
-  --line-limewash: #cfc9bc;
-  --line-over-hero: rgba(23, 26, 24, 0.22);
+  --ivory-50: #f7f4ee;
+  --ivory-100: #f2ede4;
+  --ivory-200: #e8e1d5;
 
-  /* Overlays */
-  --scrim: rgba(23, 26, 24, 0.55);
-  --tag-bg: rgba(23, 26, 24, 0.82);
+  --stone-300: #d8cfbf;
+  --stone-400: #c3b8a5;
+  --stone-500: #a69a85;
 
-  /* Semantic surface aliases (re-themeable in one place) */
-  --surface-page: var(--color-porcelain);
-  --surface-raised: var(--color-limewash);
-  --surface-dark: var(--color-carbon);
-  --surface-accent: var(--color-olive);
-  --ink-primary: var(--color-carbon);
-  --ink-secondary: var(--color-lichen);
-  --ink-on-dark: var(--color-porcelain);
-  --ink-on-dark-muted: var(--color-ash);
-  --border-subtle: var(--color-travertine);
-  --border-strong: var(--color-carbon);
-  --accent: var(--color-bronze);
-  --accent-text: var(--color-bronze-text);
-  --danger: var(--color-laterite);
-  --danger-on-dark: var(--color-laterite-on-dark);
+  --olive-700: #464b3b;
+  --olive-800: #33372b;
+  --olive-900: #23261d;
 
-  /* Typography families */
-  --font-serif: var(--font-newsreader), 'Iowan Old Style', Georgia, serif;
-  --font-sans: var(--font-hanken-grotesk), 'Helvetica Neue', Arial, sans-serif;
+  --bronze-300: #c9a77d;
+  --bronze-400: #ad8a5f;
+  --bronze-600: #7c5f3d;
 
-  /* Space scale (px) */
-  --space-4: 4px;
-  --space-8: 8px;
-  --space-12: 12px;
-  --space-14: 14px;
-  --space-16: 16px;
-  --space-20: 20px;
-  --space-24: 24px;
-  --space-28: 28px;
-  --space-32: 32px;
-  --space-40: 40px;
-  --space-48: 48px;
-  --space-56: 56px;
-  --space-64: 64px;
-  --space-72: 72px;
-  --space-80: 80px;
-  --space-88: 88px;
-  --space-96: 96px;
-  --space-120: 120px;
-  --space-140: 140px;
-  --space-160: 160px;
-  --space-192: 192px;
+  --mist-on-dark: #a8a397;
+  --mist-on-light: #5d5a51;
 
-  /* Section vertical rhythm */
-  --section-pad-y: var(--space-192);
-  --section-pad-y-tight: var(--space-160);
+  /* ── Semantic surfaces (overridden per section by .surface-*) ── */
+  --bg: var(--ivory-100);
+  --bg-raised: var(--ivory-200);
+  --fg: var(--charcoal-900);
+  --fg-muted: var(--mist-on-light);
+  --line: rgba(20, 20, 18, 0.14);
+  --line-strong: rgba(20, 20, 18, 0.42);
+  --accent: var(--bronze-600);
+  --focus: var(--charcoal-900);
 
-  /* Grid defaults (lg: 1280–1679) */
-  --grid-max: 1440px;
-  --grid-margin: 80px;
-  --grid-gutter: 24px;
-  --grid-cols: 12;
+  /* ── Type families ─────────────────────────────────────── */
+  --font-display: var(--font-fraunces), 'Iowan Old Style', 'Times New Roman', serif;
+  --font-sans: var(--font-inter-tight), 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
-  /* Header & chrome heights */
-  --header-h: 88px;
-  --visit-bar-h: 60px;
+  /* ── Fluid type scale ──────────────────────────────────── */
+  --fs-hero: clamp(64px, 11.6vw, 224px);
+  --fs-page: clamp(56px, 9vw, 176px);
+  --fs-detail: clamp(72px, 13vw, 248px);
+  --fs-h2: clamp(40px, 5.4vw, 104px);
+  --fs-statement: clamp(32px, 4.2vw, 80px);
+  --fs-h3: clamp(30px, 3.1vw, 56px);
+  --fs-h4: clamp(22px, 1.75vw, 30px);
+  --fs-lead: clamp(18px, 1.3vw, 22px);
+  --fs-body: 16.5px;
+  --fs-small: 14px;
+  --fs-meta: 11.5px;
 
-  /* Shape (strictly architectural: zero radius, zero shadow) */
-  --radius-none: 0px;
-  --radius-full: 50%;
-  --border-thin: 1px;
-  --border-thick: 2px;
-  --focus-offset: 4px;
-  --focus-offset-tight: 3px;
-  --focus-offset-card: 6px;
+  /* ── Layout ────────────────────────────────────────────── */
+  --page-max: 1760px;
+  --gutter: clamp(20px, 4.4vw, 88px);
+  --col-gap: clamp(12px, 1.6vw, 28px);
+  --section-y: clamp(96px, 13vw, 232px);
+  --section-y-tight: clamp(72px, 8vw, 144px);
+  --header-h: 84px;
 
-  /* Z-index layers */
-  --z-header: 10;
-  --z-visit-bar: 10;
-  --z-menu: 20;
-  --z-sheet: 30;
-  --z-lightbox: 40;
-  --z-toast: 50;
-  --z-opening: 60;
+  /* ── Shape: architectural — no radius, no shadow ───────── */
+  --radius: 0px;
+  --hair: 1px;
 
-  /* Motion easings */
-  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-draft: cubic-bezier(0.65, 0, 0.35, 1);
+  /* ── Layers ────────────────────────────────────────────── */
+  --z-header: 40;
+  --z-menu: 60;
+  --z-sheet: 70;
+  --z-lightbox: 80;
+  --z-transition: 90;
+  --z-cursor: 95;
+  --z-intro: 100;
 
-  /* Motion durations */
-  --dur-press: 80ms;
-  --dur-hover: 160ms;
-  --dur-ui: 240ms;
-  --dur-fade: 320ms;
-  --dur-menu-close: 420ms;
-  --dur-swap: 480ms;
-  --dur-gallery: 560ms;
-  --dur-zoom: 600ms;
-  --dur-menu-open: 640ms;
-  --dur-reveal: 700ms;
-  --dur-line: 900ms;
-  --dur-hero: 1100ms;
-  --dur-wordmark: 1200ms;
+  /* ── Motion ────────────────────────────────────────────── */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); /* settle  */
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1); /* curtain */
+  --ease-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --dur-fast: 180ms;
+  --dur-ui: 320ms;
+  --dur-slow: 700ms;
+  --dur-cinema: 1200ms;
 }
 
-@media (min-width: 1680px) {
+@media (max-width: 1023px) {
   :root {
-    --grid-max: 1680px;
-    --grid-margin: 120px;
-    --grid-gutter: 32px;
-    --header-h: 96px;
-  }
-}
-
-@media (max-width: 1279px) {
-  :root {
-    --grid-max: 100%;
-    --grid-margin: 40px;
-    --grid-gutter: 20px;
-    --grid-cols: 8;
     --header-h: 72px;
-    --section-pad-y: var(--space-120);
-    --section-pad-y-tight: var(--space-96);
   }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 639px) {
   :root {
-    --grid-margin: 20px;
-    --grid-gutter: 12px;
-    --grid-cols: 4;
     --header-h: 64px;
-    --section-pad-y: var(--space-72);
-    --section-pad-y-tight: var(--space-72);
+    --fs-body: 16px;
   }
+}
+
+/* ── Surface moods ──────────────────────────────────────── */
+.surface-ivory {
+  --bg: var(--ivory-100);
+  --bg-raised: var(--ivory-200);
+  --fg: var(--charcoal-900);
+  --fg-muted: var(--mist-on-light);
+  --line: rgba(20, 20, 18, 0.14);
+  --line-strong: rgba(20, 20, 18, 0.42);
+  --accent: var(--bronze-600);
+  --focus: var(--charcoal-900);
+  background-color: var(--bg);
+  color: var(--fg);
+}
+
+.surface-stone {
+  --bg: var(--stone-300);
+  --bg-raised: #cec4b2;
+  --fg: var(--charcoal-900);
+  --fg-muted: #4f4c44;
+  --line: rgba(20, 20, 18, 0.16);
+  --line-strong: rgba(20, 20, 18, 0.45);
+  --accent: #6b5133;
+  --focus: var(--charcoal-900);
+  background-color: var(--bg);
+  color: var(--fg);
+}
+
+.surface-charcoal {
+  --bg: var(--charcoal-900);
+  --bg-raised: var(--charcoal-800);
+  --fg: var(--ivory-100);
+  --fg-muted: var(--mist-on-dark);
+  --line: rgba(242, 237, 228, 0.14);
+  --line-strong: rgba(242, 237, 228, 0.4);
+  --accent: var(--bronze-300);
+  --focus: var(--ivory-100);
+  background-color: var(--bg);
+  color: var(--fg);
+}
+
+.surface-ink {
+  --bg: var(--charcoal-950);
+  --bg-raised: var(--charcoal-850);
+  --fg: var(--ivory-100);
+  --fg-muted: var(--mist-on-dark);
+  --line: rgba(242, 237, 228, 0.12);
+  --line-strong: rgba(242, 237, 228, 0.38);
+  --accent: var(--bronze-300);
+  --focus: var(--ivory-100);
+  background-color: var(--bg);
+  color: var(--fg);
+}
+
+.surface-olive {
+  --bg: var(--olive-900);
+  --bg-raised: var(--olive-800);
+  --fg: var(--ivory-100);
+  --fg-muted: #b3b19f;
+  --line: rgba(242, 237, 228, 0.15);
+  --line-strong: rgba(242, 237, 228, 0.4);
+  --accent: var(--bronze-300);
+  --focus: var(--ivory-100);
+  background-color: var(--bg);
+  color: var(--fg);
 }

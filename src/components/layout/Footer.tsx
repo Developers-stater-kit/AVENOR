@@ -1,126 +1,155 @@
 'use client';
 
-import React from 'react';
-import Link from 'next/link';
-import { m } from 'motion/react';
-import { SITE_CONTENT, DEVELOPMENTS } from '@/utils/data-content';
-import { Button } from '@/components/ui/Button';
-import { useAppReducedMotion } from '@/components/motion/MotionProvider';
+import React, { useRef } from 'react';
+import { m, useInView } from 'motion/react';
+import { SITE_CONTENT } from '@/utils/data-content';
+import { TLink } from '@/components/motion/Transition';
+import { Lines } from '@/components/motion/Reveal';
 import styles from './Footer.module.css';
 
-const SETTLE: [number, number, number, number] = [0.16, 1, 0.3, 1];
+const DRAW: [number, number, number, number] = [0.65, 0, 0.35, 1];
 
-export function Footer() {
-  const reduced = useAppReducedMotion();
-  const { brand, social } = SITE_CONTENT;
+/** The full-width wordmark, drafted stroke by stroke as the page ends. */
+function DraftedWordmark() {
+  const ref = useRef<SVGSVGElement>(null);
+  const shown = useInView(ref, { once: true, amount: 0.4 });
 
   const strokes = [
-    { d: 'M0,100 L34,0 L68,100 L102,0', delay: 0.32 },
-    { d: 'M13,64 L55,64', delay: 0.48 },
-    { d: 'M136,0 L136,100 M136,5 L188,5 M136,50 L188,50 M136,95 L188,95', delay: 0.0 },
-    { d: 'M222,100 L222,2 L283,98 L283,0', delay: 0.08 },
-    { d: 'M368,4 A46,46 0 1,1 367.99,4', delay: 0.16 },
-    { d: 'M452,100 V5 H486 A22.5,22.5 0 0,1 486,50 H452 M478,50 L512,100', delay: 0.24 },
+    <polyline key="av" points="0,100 34,0 68,100 102,0" />,
+    <line key="avx" x1="13" y1="64" x2="55" y2="64" />,
+    <line key="e1" x1="137" y1="0" x2="137" y2="100" />,
+    <line key="e2" x1="137" y1="5" x2="188" y2="5" />,
+    <line key="e3" x1="137" y1="50" x2="188" y2="50" />,
+    <line key="e4" x1="137" y1="95" x2="188" y2="95" />,
+    <polyline key="n" points="223,100 223,2 283,98 283,0" />,
+    <circle key="o" cx="368" cy="50" r="45" transform="rotate(-90 368 50)" />,
+    <path key="r" d="M453,100 V5 H486 A22.5 22.5 0 0 1 486,50 H453" />,
+    <line key="rl" x1="478" y1="50" x2="512" y2="100" />,
   ];
 
   return (
-    <footer className={`${styles.footer} surface-dark`}>
-      <div className={styles.inner}>
-        <div className={styles.topRow}>
-          <div className={styles.brandCol}>
-            <p className={styles.tagline}>{brand.tagline}</p>
-            <Button href="/contact" variant="secondary" surface="dark">
-              Arrange a private visit
-            </Button>
-          </div>
+    <svg
+      ref={ref}
+      className={styles.wordmark}
+      viewBox="-5 -6 528 112"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={3.2}
+      strokeLinecap="square"
+      strokeLinejoin="miter"
+      strokeMiterlimit={10}
+      role="img"
+      aria-label="AVENOR"
+    >
+      {strokes.map((el, i) => {
+        const Comp = m[el.type as 'line' | 'polyline' | 'circle' | 'path'] as React.ElementType;
+        return (
+          <Comp
+            key={el.key}
+            {...el.props}
+            initial={{ pathLength: 0, opacity: 0 }}
+            animate={{ pathLength: shown ? 1 : 0, opacity: shown ? 1 : 0 }}
+            transition={{
+              pathLength: { duration: 1.6, delay: 0.1 + i * 0.07, ease: DRAW },
+              opacity: { duration: 0.01, delay: 0.1 + i * 0.07 },
+            }}
+          />
+        );
+      })}
+    </svg>
+  );
+}
 
-          <div className={styles.columns}>
-            <div className={styles.col}>
-              <span className={styles.colLabel}>Developments</span>
-              <div className={styles.linkList}>
-                {DEVELOPMENTS.map((dev) => (
-                  <Link key={dev.slug} href={`/developments/${dev.slug}`} className={styles.link}>
-                    {dev.name}
-                  </Link>
-                ))}
-              </div>
-            </div>
+export function Footer() {
+  const { brand, footer, social } = SITE_CONTENT;
 
-            <div className={styles.col}>
-              <span className={styles.colLabel}>Company</span>
-              <div className={styles.linkList}>
-                <Link href="/#philosophy" className={styles.link}>Philosophy</Link>
-                <Link href="/about" className={styles.link}>About</Link>
-                <Link href="/journal" className={styles.link}>Journal</Link>
-                <Link href="/contact" className={styles.link}>Contact</Link>
-              </div>
-            </div>
-
-            <div className={styles.col}>
-              <span className={styles.colLabel}>Contact</span>
-              <div className={styles.linkList}>
-                <span className={styles.link}>{brand.phoneShort}</span>
-                <span className={styles.link}>{brand.email}</span>
-                <span className={styles.link}>{brand.officeShort}</span>
-              </div>
-            </div>
-
-            <div className={styles.col}>
-              <span className={styles.colLabel}>Follow</span>
-              <div className={styles.linkList}>
-                {social.map((item) => (
-                  <a key={item.label} href={item.href} className={styles.link}>
-                    {item.label}
-                  </a>
-                ))}
-              </div>
-            </div>
+  return (
+    <footer className={`${styles.footer} surface-ink`} data-surface="dark">
+      <div className="wrap">
+        <div className={styles.top}>
+          <Lines
+            as="p"
+            className={`t-h2 ${styles.statement}`}
+            lines={[
+              'Measured,',
+              <>
+                then <span className="t-italic">built.</span>
+              </>,
+            ]}
+          />
+          <div className={styles.topSide}>
+            <p className="t-lead muted">
+              Visits are by appointment, on site, with someone who knows the drawings.
+            </p>
+            <TLink href="/contact" className={styles.cta}>
+              <span>{footer.cta}</span>
+              <span className={styles.ctaArrow} aria-hidden="true" />
+            </TLink>
           </div>
         </div>
 
-        <div className={styles.wordmarkWrap}>
-          <svg
-            className={styles.wordmarkSvg}
-            viewBox="-5 -6 528 112"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={8}
-            strokeLinecap="square"
-            strokeLinejoin="miter"
-            strokeMiterlimit={10}
-            role="img"
-            aria-label="AVENOR"
-          >
-            {strokes.map((st, idx) => (
-              <m.path
-                key={idx}
-                d={st.d}
-                initial={{ pathLength: 0, opacity: 0.2 }}
-                whileInView={{ pathLength: 1, opacity: 1 }}
-                viewport={{ once: false, amount: 0.08 }}
-                transition={{ duration: 0.9, delay: st.delay, ease: SETTLE }}
-              />
-            ))}
-          </svg>
+        <div className={styles.grid}>
+          {footer.columns.map((col) => (
+            <nav key={col.title} className={styles.col} aria-label={col.title}>
+              <span className="t-meta muted">{col.title}</span>
+              <ul>
+                {col.links.map((l) => (
+                  <li key={l.href}>
+                    <TLink href={l.href} className="u-link">
+                      {l.label}
+                    </TLink>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+
+          <div className={styles.col}>
+            <span className="t-meta muted">Contact</span>
+            <ul>
+              <li>
+                <a href={`tel:${brand.phoneShort}`} className="u-link">{brand.phone}</a>
+              </li>
+              <li>
+                <a href={`mailto:${brand.email}`} className="u-link">{brand.email}</a>
+              </li>
+              <li className="muted">{brand.officeLine1}</li>
+              <li className="muted">{brand.officeLine2}</li>
+              <li className="muted">{brand.hours}</li>
+            </ul>
+          </div>
+
+          <div className={styles.col}>
+            <span className="t-meta muted">Follow</span>
+            <ul>
+              {social.map((s) => (
+                <li key={s.label}>
+                  <a href={s.href} className="u-link">{s.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
-        <div className={styles.legalRow}>
+        <DraftedWordmark />
+
+        <div className={styles.bottom}>
           <span>
-            © {brand.year} {brand.legalEntity} · CIN {brand.cin}
+            © {brand.year} {brand.legalEntity} · {brand.cin}
           </span>
-          <span>{brand.reraFooterNote}</span>
-          <div className={styles.legalLinks}>
-            <Link href="/privacy">Privacy</Link>
-            <Link href="/terms">Terms</Link>
-            <Link href="/disclaimer">Disclaimer</Link>
-            <button
-              type="button"
-              className={styles.backTop}
-              onClick={() => window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' })}
-            >
-              Back to top
-            </button>
-          </div>
+          <span className={styles.note}>
+            {brand.reraFooterNote} {brand.imageryNote}
+          </span>
+          <span className={styles.legal}>
+            {footer.legal.map((l) => (
+              <TLink key={l.href} href={l.href} className="u-link">
+                {l.label}
+              </TLink>
+            ))}
+            <a href="#main-content" className="u-link">
+              Back to top ↑
+            </a>
+          </span>
         </div>
       </div>
     </footer>
