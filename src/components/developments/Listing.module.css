@@ -622,3 +622,10 @@
     text-align: left;
   }
 }
+
+/* The title and its count must fit 320–639px screens on one line. */
+@media (max-width: 639px) {
+  .title:global(.t-page) {
+    font-size: min(var(--fs-page), 12.4vw);
+  }
+}

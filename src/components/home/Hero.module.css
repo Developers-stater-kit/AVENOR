@@ -18,6 +18,7 @@
   position: absolute;
   inset: 0;
   will-change: transform;
+  animation: heroSettle 2.4s var(--ease-out) both;
 }
 
 .mediaInner picture {
@@ -87,6 +88,69 @@
 .titleLine {
   display: block;
   will-change: transform;
+  animation:
+    heroLine 1.35s var(--ease-out) var(--d, 0s) both,
+    heroWeight 2.2s var(--ease-out) calc(var(--d, 0s) + 0.15s) both;
+}
+
+/* ── Entrance (CSS, independent of hydration) ─────────── */
+.in {
+  animation: heroRise 1.1s var(--ease-out) var(--d, 0s) both;
+}
+
+.inFade {
+  animation: heroFade 1.1s var(--ease-out) var(--d, 0s) both;
+}
+
+/* Held while the opening sequence plays; released at its reveal. */
+:global(html[data-intro='play']) .mediaInner,
+:global(html[data-intro='play']) .titleLine,
+:global(html[data-intro='play']) .in,
+:global(html[data-intro='play']) .inFade,
+:global(html[data-intro='play']) .stripRule,
+:global(html[data-stage-hold]) .mediaInner,
+:global(html[data-stage-hold]) .titleLine,
+:global(html[data-stage-hold]) .in,
+:global(html[data-stage-hold]) .inFade,
+:global(html[data-stage-hold]) .stripRule {
+  animation-play-state: paused;
+}
+
+@keyframes heroSettle {
+  from {
+    transform: scale(1.16);
+  }
+}
+
+@keyframes heroLine {
+  from {
+    transform: translateY(108%);
+  }
+}
+
+@keyframes heroWeight {
+  from {
+    font-weight: 160;
+  }
+}
+
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+@keyframes heroFade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes heroRule {
+  from {
+    transform: scaleX(0);
+  }
 }
 
 .indent {
@@ -173,6 +237,7 @@
   height: 1px;
   background-color: rgba(242, 237, 228, 0.3);
   transform-origin: left center;
+  animation: heroRule 1.6s var(--ease-in-out) 0.9s both;
 }
 
 .stripInner {
@@ -273,7 +338,12 @@
 
 @media (prefers-reduced-motion: reduce) {
   .statusDot,
-  .scrollLine::after {
+  .scrollLine::after,
+  .mediaInner,
+  .titleLine,
+  .in,
+  .inFade,
+  .stripRule {
     animation: none;
   }
 }

@@ -1,17 +1,10 @@
+/* Static (swipe) layout by default; the pinned horizontal layout is a media query,
+   so the server HTML is already right for the viewport and nothing shifts on hydration. */
 .section {
   position: relative;
 }
 
-.sticky {
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  display: grid;
-  grid-template-columns: minmax(300px, 30vw) 1fr;
-  overflow: hidden;
-}
-
-.static {
+.stage {
   padding-block: var(--section-y-tight);
   display: flex;
   flex-direction: column;
@@ -22,14 +15,10 @@
   display: flex;
   flex-direction: column;
   gap: 24px;
-  padding: calc(var(--header-h) + 28px) clamp(24px, 3vw, 56px) 36px var(--gutter);
+  padding: 0 var(--gutter);
   position: relative;
   z-index: 2;
   background-color: var(--bg);
-}
-
-.static .header {
-  padding: 0 var(--gutter);
 }
 
 .title {
@@ -38,7 +27,7 @@
 
 .clock {
   margin-top: auto;
-  display: flex;
+  display: none;
   flex-direction: column;
   gap: 10px;
   color: var(--fg);
@@ -77,12 +66,7 @@
 
 .viewport {
   position: relative;
-  overflow: hidden;
   display: flex;
-  align-items: center;
-}
-
-.static .viewport {
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
@@ -90,7 +74,7 @@
   scroll-padding-inline: var(--gutter);
 }
 
-.static .viewport::-webkit-scrollbar {
+.viewport::-webkit-scrollbar {
   display: none;
 }
 
@@ -111,7 +95,7 @@
   transition: opacity 600ms var(--ease-out);
 }
 
-.static .card {
+.card {
   scroll-snap-align: start;
 }
 
@@ -171,15 +155,48 @@
   max-width: 32ch;
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 1023px), (prefers-reduced-motion: reduce) {
   .tall,
   .short {
     width: 78vw;
+    max-width: 440px;
     margin-top: 0;
   }
 
   .track {
     padding-top: 0;
     align-items: flex-start;
+  }
+}
+
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .section {
+    height: calc(100svh + var(--pin, 0px));
+  }
+
+  .stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    padding-block: 0;
+    display: grid;
+    grid-template-columns: minmax(300px, 30vw) 1fr;
+    gap: 0;
+    overflow: hidden;
+  }
+
+  .header {
+    padding: calc(var(--header-h) + 28px) clamp(24px, 3vw, 56px) 36px var(--gutter);
+  }
+
+  .clock {
+    display: flex;
+  }
+
+  .viewport {
+    overflow: hidden;
+    align-items: center;
+    scroll-snap-type: none;
+    padding-inline: 0;
   }
 }

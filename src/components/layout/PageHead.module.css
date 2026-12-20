@@ -20,6 +20,11 @@
   grid-column: 1 / span 8;
 }
 
+/* Lines are authored breaks: they never rewrap, so the fallback-to-Fraunces swap cannot change height. */
+.line {
+  white-space: nowrap;
+}
+
 .line:nth-child(2) {
   padding-left: 0.6em;
 }
@@ -48,5 +53,12 @@
 
   .line:nth-child(2) {
     padding-left: 0.3em;
+  }
+}
+
+/* Authored lines must fit 320–639px screens without wrapping. */
+@media (max-width: 639px) {
+  .title:global(.t-page) {
+    font-size: min(var(--fs-page), 13vw);
   }
 }

@@ -72,16 +72,18 @@ function Field({ id, name, label, type = 'text', value, error, hint, autoComplet
         {label}
       </label>
       <span className={styles.underline} aria-hidden="true" />
-      {hint && !error ? (
-        <span id={`${id}-hint`} className={styles.hint}>
-          {hint}
-        </span>
-      ) : null}
-      {error ? (
-        <span id={`${id}-err`} className={styles.error}>
-          {error}
-        </span>
-      ) : null}
+      {/* One fixed message line per field, so validation never shifts the layout. */}
+      <span className={styles.msg}>
+        {error ? (
+          <span id={`${id}-err`} className={styles.error}>
+            {error}
+          </span>
+        ) : hint ? (
+          <span id={`${id}-hint`} className={styles.hint}>
+            {hint}
+          </span>
+        ) : null}
+      </span>
     </div>
   );
 }
@@ -108,6 +110,8 @@ export function EnquiryForm({
   const [note, setNote] = useState('');
   const [consent, setConsent] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
+  // The summary lists what was wrong at the last submit; fixed items are struck through, not removed.
+  const [submitted, setSubmitted] = useState<Record<string, string>>({});
   const [state, setState] = useState<ButtonState>('idle');
   const [success, setSuccess] = useState<EnquiryResult['summary'] | null>(null);
   const summaryRef = useRef<HTMLDivElement>(null);
@@ -142,6 +146,7 @@ export function EnquiryForm({
     });
     if (Object.keys(all).length) {
       setErrors(all);
+      setSubmitted(all);
       setState('error');
       window.setTimeout(() => {
         summaryRef.current?.focus();
@@ -158,6 +163,7 @@ export function EnquiryForm({
     const res = await submitEnquiry(fd);
     if (!res.ok) {
       setErrors(res.errors ?? {});
+      setSubmitted(res.errors ?? {});
       setState('error');
       window.setTimeout(() => {
         summaryRef.current?.focus();
@@ -166,6 +172,7 @@ export function EnquiryForm({
       return;
     }
     setErrors({});
+    setSubmitted({});
     setState('success');
     window.setTimeout(() => {
       setSuccess(res.summary ?? null);
@@ -173,7 +180,8 @@ export function EnquiryForm({
     }, 500);
   };
 
-  const errorEntries = Object.entries(errors);
+  const errorEntries = Object.entries(submitted);
+  const openCount = errorEntries.filter(([k]) => errors[k]).length;
   const selectedDev = DEVELOPMENTS.find((d) => d.name === success?.development);
 
   return (
@@ -231,11 +239,15 @@ export function EnquiryForm({
                 transition={{ duration: 0.4, ease: SETTLE }}
               >
                 <span className={styles.summaryTitle}>
-                  {errorEntries.length === 1 ? 'One detail needs attention' : `${errorEntries.length} details need attention`}
+                  {openCount === 0
+                    ? 'All details look right — send when ready'
+                    : openCount === 1
+                      ? 'One detail needs attention'
+                      : `${openCount} details need attention`}
                 </span>
                 <ul>
                   {errorEntries.map(([k, msg]) => (
-                    <li key={k}>
+                    <li key={k} className={errors[k] ? undefined : styles.resolved}>
                       <a href={`#${id(k)}`} className="u-link-static">
                         {msg}
                       </a>

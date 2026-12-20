@@ -54,7 +54,8 @@ export function Lifestyle() {
   const trackRef = useRef<HTMLDivElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const [distance, setDistance] = useState(0);
-  const [pinned, setPinned] = useState(true);
+  // Layout is chosen by CSS media query (no hydration shift); this flag only gates the scroll-driven JS.
+  const [pinned, setPinned] = useState(false);
   const [active, setActive] = useState(0);
   const [hour, setHour] = useState(toHours(c.moments[0]!.time));
 
@@ -104,25 +105,23 @@ export function Lifestyle() {
       ref={sectionRef}
       className={`${styles.section} surface-ivory`}
       data-surface="light"
-      style={pinned ? { height: `calc(100svh + ${distance}px)` } : undefined}
+      style={{ ['--pin' as string]: `${distance}px` }}
       aria-labelledby="lifestyle-title"
     >
-      <div className={pinned ? styles.sticky : styles.static}>
+      <div className={styles.stage}>
         <div className={styles.header}>
           <SectionLabel num={c.num} label={c.label} />
           <Words as="h2" text={c.heading} className={`t-h2 ${styles.title}`} italicWords={['light.']} />
           <Fade>
             <p className="t-body muted">{c.intro}</p>
           </Fade>
-          {pinned ? (
-            <div className={styles.clock}>
-              <SunPath hour={hour} />
-              <div className={styles.clockRow}>
-                <span className={styles.clockTime}>{moment.time}</span>
-                <span className="t-meta muted">IST · Bengaluru</span>
-              </div>
+          <div className={styles.clock} aria-hidden={!pinned}>
+            <SunPath hour={hour} />
+            <div className={styles.clockRow}>
+              <span className={styles.clockTime}>{moment.time}</span>
+              <span className="t-meta muted">IST · Bengaluru</span>
             </div>
-          ) : null}
+          </div>
           <p className={`t-mono muted ${styles.note}`}>{c.note}</p>
         </div>
 

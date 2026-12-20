@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useCallback, useContext, useMemo, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 
 /**
  * Stage — one source of truth for "may page content animate in yet?"
@@ -42,6 +42,13 @@ export function StageProvider({ children }: { children: React.ReactNode }) {
     (intro === 'revealing' || intro === 'done') &&
     transition !== 'covering' &&
     transition !== 'covered';
+
+  // Mirrored onto <html> so CSS-driven entrances (the hero) can hold behind the curtain too.
+  useEffect(() => {
+    const hold = transition === 'covering' || transition === 'covered';
+    if (hold) document.documentElement.dataset.stageHold = '';
+    else delete document.documentElement.dataset.stageHold;
+  }, [transition]);
 
   const value = useMemo(
     () => ({ intro, setIntro, transition, setTransition, ready }),
