@@ -1,8 +1,7 @@
 'use client';
 
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
-import { useSearchParams } from 'next/navigation';
 import { AnimatePresence, LayoutGroup, m } from 'motion/react';
 import {
   BED_OPTIONS,
@@ -15,7 +14,7 @@ import {
   type Development,
 } from '@/utils/data-content';
 import { TLink } from '@/components/motion/Transition';
-import { EASE_SETTLE, Fade, Lines } from '@/components/motion/Reveal';
+import { EASE_SETTLE } from '@/components/motion/Reveal';
 import { useAppReducedMotion } from '@/components/motion/MotionProvider';
 import { Media } from '@/components/ui/Media';
 import { StatusTag } from '@/components/ui/StatusTag';
@@ -136,9 +135,13 @@ function GalleryCard({ dev, index }: { dev: Development; index: number }) {
 
 export function ListingClient() {
   const c = SITE_CONTENT.developmentsPage;
-  const params = useSearchParams();
   const reduced = useAppReducedMotion();
-  const [f, setF] = useState<Filters>(() => readParams(new URLSearchParams(params.toString())));
+  // Server-rendered with the default filters, so the full listing is in the static HTML.
+  // Filters from a shared URL are applied before the first client paint after hydration.
+  const [f, setF] = useState<Filters>(DEFAULTS);
+  useLayoutEffect(() => {
+    if (window.location.search) setF(readParams(new URLSearchParams(window.location.search)));
+  }, []);
   const [hovered, setHovered] = useState<string | null>(null);
 
   // Reflect filters in the URL without a navigation, so links are shareable and back stays sane.
@@ -183,16 +186,22 @@ export function ListingClient() {
     <div className={styles.page}>
       <header className={`${styles.head} surface-ivory`} data-surface="light">
         <div className={`wrap ${styles.headGrid}`}>
-          <p className={`t-meta ${styles.eyebrow}`}>{c.eyebrow}</p>
+          <p className={`t-meta ${styles.eyebrow} enter-fade`}>{c.eyebrow}</p>
           <h1 className={`t-page ${styles.title}`}>
-            <Lines as="span" className={styles.titleText} trigger="stage" lines={[c.titleLine1]} />
+            <span className={styles.titleText}>
+              <span className="line-mask">
+                <span className="enter-line" style={{ ['--d' as string]: '0.05s' }}>
+                  {c.titleLine1}
+                </span>
+              </span>
+            </span>
             <sup className={`t-mono ${styles.titleCount}`} aria-label={`${DEVELOPMENTS.length} developments`}>
               {String(DEVELOPMENTS.length).padStart(2, '0')}
             </sup>
           </h1>
-          <Fade className={styles.intro} trigger="stage" delay={0.25}>
+          <div className={`${styles.intro} enter-fade`} style={{ ['--d' as string]: '0.25s' }}>
             <p className="t-lead">{c.intro}</p>
-          </Fade>
+          </div>
         </div>
       </header>
 

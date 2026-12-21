@@ -1,7 +1,7 @@
 'use client';
 
 import React, { createContext, useContext } from 'react';
-import { LazyMotion, MotionConfig, useReducedMotion } from 'motion/react';
+import { LazyMotion, MotionConfig, domMax, useReducedMotion } from 'motion/react';
 
 const ReducedMotionContext = createContext<boolean>(false);
 
@@ -9,20 +9,20 @@ export function useAppReducedMotion(): boolean {
   return useContext(ReducedMotionContext);
 }
 
-// Animation features arrive in their own chunk after hydration: the `m` components render
-// immediately (server HTML is already in its initial state) and start animating once loaded.
-const loadFeatures = () => import('./features').then((mod) => mod.default);
-
 /**
- * Wraps the app in LazyMotion (domMax, loaded async) + MotionConfig (reducedMotion="user")
- * so the initial bundle stays light and every animation respects system motion preferences.
+ * Wraps the app in LazyMotion (domMax) + MotionConfig (reducedMotion="user") so every animation
+ * respects system motion preferences. domMax adds layout animation (layoutId tab underlines).
+ *
+ * Features are loaded synchronously on purpose: with an async loader, an element whose
+ * animation target changes before the chunk arrives (e.g. an image already in view on load)
+ * never animates and stays masked.
  */
 export function MotionProvider({ children }: { children: React.ReactNode }) {
   const prefersReduced = useReducedMotion() ?? false;
 
   return (
     <MotionConfig reducedMotion="user">
-      <LazyMotion features={loadFeatures}>
+      <LazyMotion features={domMax}>
         <ReducedMotionContext.Provider value={prefersReduced}>{children}</ReducedMotionContext.Provider>
       </LazyMotion>
     </MotionConfig>

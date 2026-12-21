@@ -2,7 +2,7 @@ import React from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { JOURNAL_ENTRIES, getImageById, getJournalBySlug } from '@/utils/data-content';
-import { Fade, Lines } from '@/components/motion/Reveal';
+import { Lines } from '@/components/motion/Reveal';
 import { TLink } from '@/components/motion/Transition';
 import { Media } from '@/components/ui/Media';
 import { SunPathSVG } from '@/components/journal/SunPathSVG';
@@ -35,21 +35,27 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   return (
     <article className={`${styles.article} surface-ivory`} data-surface="light">
       <header className={`wrap ${styles.articleHead}`}>
-        <Fade trigger="stage" className={styles.articleMeta}>
+        <div className={`${styles.articleMeta} enter-fade`}>
           <TLink href="/journal" className="u-link">
             Journal
           </TLink>
           <span aria-hidden="true">/</span>
           <span>{entry.category}</span>
           <span className="t-mono muted">{entry.readTime}</span>
-        </Fade>
-        <Lines as="h1" trigger="stage" delay={0.05} className={`t-detail ${styles.articleTitle}`} lines={[entry.title]} />
-        <Fade trigger="stage" delay={0.3} className={styles.articleIntro}>
+        </div>
+        <h1 className={`t-detail ${styles.articleTitle}`}>
+          <span className="line-mask">
+            <span className="enter-line" style={{ ['--d' as string]: '0.05s' }}>
+              {entry.title}
+            </span>
+          </span>
+        </h1>
+        <div className={`${styles.articleIntro} enter-fade`} style={{ ['--d' as string]: '0.3s' }}>
           <p className="t-lead">{entry.standfirst}</p>
           <p className={`t-mono muted ${styles.byline}`}>
             {entry.author}, {entry.authorRole} · {entry.date}
           </p>
-        </Fade>
+        </div>
       </header>
 
       <figure className={styles.articleHero}>

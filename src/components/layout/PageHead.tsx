@@ -1,5 +1,4 @@
 import React from 'react';
-import { Fade, Lines } from '@/components/motion/Reveal';
 import styles from './PageHead.module.css';
 
 interface PageHeadProps {
@@ -26,29 +25,35 @@ function renderLine(line: string) {
   );
 }
 
-/** Opening block for inner pages: eyebrow, masked display lines, a measured intro. */
+const delay = (s: number) => ({ ['--d' as string]: `${s}s` }) as React.CSSProperties;
+
+/**
+ * Opening block for inner pages: eyebrow, masked display lines, a measured intro.
+ * A server component: the entrance is CSS (`.enter-*` in globals.css), so the heading
+ * and intro paint with the first frames instead of waiting for hydration.
+ */
 export function PageHead({ eyebrow, lines, intro, aside, size = 'page', surface = 'ivory', children }: PageHeadProps) {
   const dark = surface === 'charcoal';
   return (
     <header className={`${styles.head} surface-${surface}`} data-surface={dark ? 'dark' : 'light'}>
       <div className={`wrap ${styles.grid}`}>
-        <Fade trigger="stage" className={styles.eyebrow}>
+        <div className={`${styles.eyebrow} enter-fade`} style={delay(0)}>
           <span className="t-meta">{eyebrow}</span>
-        </Fade>
-        <Lines
-          as="h1"
-          trigger="stage"
-          delay={0.05}
-          duration={1.25}
-          className={`${size === 'page' ? 't-page' : 't-h2'} ${styles.title}`}
-          lines={lines.map(renderLine)}
-          lineClassName={styles.line}
-        />
+        </div>
+        <h1 className={`${size === 'page' ? 't-page' : 't-h2'} ${styles.title}`}>
+          {lines.map((line, i) => (
+            <span key={i} className={`line-mask ${styles.line}`}>
+              <span className="enter-line" style={delay(0.05 + i * 0.09)}>
+                {renderLine(line)}
+              </span>
+            </span>
+          ))}
+        </h1>
         {intro || aside ? (
-          <Fade trigger="stage" delay={0.35} className={styles.side}>
+          <div className={`${styles.side} enter-fade`} style={delay(0.35)}>
             {intro ? <div className={`t-lead ${styles.intro}`}>{intro}</div> : null}
             {aside}
-          </Fade>
+          </div>
         ) : null}
         {children}
       </div>

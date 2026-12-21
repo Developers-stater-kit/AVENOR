@@ -1,6 +1,8 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
+  // Lets a production build run beside `next dev` without both writing to .next (e.g. NEXT_DIST_DIR=.next-prod).
+  distDir: process.env.NEXT_DIST_DIR || '.next',
   reactStrictMode: true,
   compress: true,
   images: {

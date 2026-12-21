@@ -127,6 +127,44 @@ ol {
   display: block;
 }
 
+/* ── CSS entrances (no hydration needed) ───────────────────────────────
+   For above-the-fold text that should appear with the first frames rather than
+   after JavaScript: page heads, the hero. Delay comes from --d. Held while the
+   opening sequence plays and while a route curtain covers the page. */
+.enter-line {
+  transform-origin: 0% 100%;
+  animation: enterLine 1.25s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s) both;
+}
+
+.enter-fade {
+  animation: enterFade 1.1s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s) both;
+}
+
+html[data-intro='play'] :is(.enter-line, .enter-fade),
+html[data-stage-hold] :is(.enter-line, .enter-fade) {
+  animation-play-state: paused;
+}
+
+@keyframes enterLine {
+  from {
+    transform: translateY(108%) rotate(2.5deg);
+  }
+}
+
+@keyframes enterFade {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enter-line,
+  .enter-fade {
+    animation: none;
+  }
+}
+
 /* Underline-draw link */
 .u-link {
   background-image: linear-gradient(currentColor, currentColor);

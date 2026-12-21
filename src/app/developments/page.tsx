@@ -1,4 +1,4 @@
-import React, { Suspense } from 'react';
+import React from 'react';
 import type { Metadata } from 'next';
 import { ListingClient } from '@/components/developments/ListingClient';
 
@@ -9,9 +9,5 @@ export const metadata: Metadata = {
 };
 
 export default function DevelopmentsPage() {
-  return (
-    <Suspense fallback={<div style={{ minHeight: '100svh', backgroundColor: 'var(--ivory-100)' }} />}>
-      <ListingClient />
-    </Suspense>
-  );
+  return <ListingClient />;
 }

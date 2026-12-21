@@ -15,7 +15,8 @@ import styles from './Preloader.module.css';
  *   D  The camera flies through the A's crossbar into the full-screen page.
  *
  * html[data-intro] is set by an inline script before first paint:
- *   'play' (first visit) · 'skip' (returning visit or reduced motion).
+ *   'play' (homepage load/reload, or first landing elsewhere in the session)
+ *   'skip' (back/forward, later inner-page loads, reduced motion).
  * Any key, click, touch or wheel skips straight to the page.
  */
 

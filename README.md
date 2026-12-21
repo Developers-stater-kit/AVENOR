@@ -10,6 +10,9 @@ npm run dev        # http://localhost:3000
 npm run typecheck
 npm run lint
 npm run build && npm start
+
+# Production build beside a running `npm run dev` (separate output folder):
+NEXT_DIST_DIR=.next-prod npx next build && NEXT_DIST_DIR=.next-prod npx next start -p 3301
 ```
 
 ## Before launch: what is still placeholder
@@ -64,8 +67,10 @@ docs/v3-asset-library.md  image manifest and generation prompts
 - **Stage** (`motion/Stage.tsx`) is the single "may content animate yet?" signal. It covers the opening
   sequence and route transitions. An inline script sets `html[data-intro]` to `play` or `skip` before
   first paint:
-  - The intro plays once per session.
-  - It is skipped on return visits and under `prefers-reduced-motion`.
+  - On the homepage it plays on every full load and every reload.
+  - On other pages it plays only on the first landing of a browser session.
+  - It never plays on back/forward navigation or under `prefers-reduced-motion`, and any click, key
+    or scroll skips it.
   - A 7 s failsafe in the Preloader ensures it can never block the page.
 - **Hero entrance** is CSS keyframes held by `html[data-intro='play']` and `html[data-stage-hold]`, so
   it does not wait for hydration. Other entrances use Motion components gated by `useStageReady()`.
@@ -76,7 +81,7 @@ docs/v3-asset-library.md  image manifest and generation prompts
   is a swipe row.
 - **Cursor:** desktop only (`hover: hover` and `pointer: fine`). It adds a label disc next to the
   system pointer and never hides or replaces it.
-- **Motion loading:** `LazyMotion` loads `domMax` in its own chunk after hydration.
+- **Motion loading:** `LazyMotion` with `domMax`, loaded synchronously (an async loader left elements that were already in view at load stuck mid-reveal).
 
 ## Verification (December 2026, production build)
 

@@ -20,10 +20,12 @@ Production manifest for every image the site uses or still needs, with a generat
 5. **Place.** Indian context: native trees (rain tree, frangipani, neem, coconut palm in Alibaug),
    Indian materials (Kota stone, laterite, exposed brick, terracotta jali, teak, lime plaster), monsoon-
    weathered surfaces. No snow, no Western suburban cues, no glass-box towers.
-6. **Delivery.** Generate at or above the listed size, then export sRGB JPEG at quality 82–85, aiming
-   for under 400 KB (heroes under 600 KB). Put the file in `public/images/`, add or update its entry in
+6. **Delivery.** Generate at or above the listed size. Export from the **lossless master** (PNG or
+   maximum-quality JPEG, never re-encoded from a compressed file) to sRGB WebP at quality 80–82, aiming
+   for under 300 KB (heroes under 450 KB). Put the `.webp` in `public/images/`, add or update its entry in
    `src/data/images.json` (width, height, alt, objectPosition = focal point, caption), and check the
-   crop at 1440×900 and at 390×844.
+   crop at 1440×900, 1536×730 and 390×844. `next/image` then serves AVIF or WebP at the right width
+   for each device. The social share image (`og-image.jpg`) stays JPEG for platform compatibility.
 
 ### Shared prompt suffix
 
@@ -46,7 +48,7 @@ Append this to every prompt below:
 
 ### IMG-01 — Antara facade (hero, desktop)
 
-- **File:** `img-01-antara-facade.jpg`. **Now:** 1920×823. **Target:** 2880×1234 (21:9).
+- **File:** `img-01-antara-facade.webp`. **Now:** 1920×823. **Target:** 2880×1234 (21:9).
 - **Section:** home hero; Antara detail hero.
 - **Purpose:** the first image of the site. It establishes the architecture, the grade and the
   restraint of the brand.
@@ -62,7 +64,7 @@ Append this to every prompt below:
 
 ### IMG-01-M — Antara facade (hero, mobile)
 
-- **File:** `img-01m-antara-facade-mobile.jpg`. **Now:** 1200×1500. **Target:** 1290×1720 (3:4).
+- **File:** `img-01m-antara-facade-mobile.webp`. **Now:** 1200×1500. **Target:** 1290×1720 (3:4).
 - **Section:** home hero (<768px); the menu overlay's preview image.
 - **Purpose:** a portrait recomposition of IMG-01. It is not a crop of IMG-01; it is generated as its
   own frame.
@@ -76,7 +78,7 @@ Append this to every prompt below:
 
 ### IMG-02 — Antara courtyard
 
-- **File:** `img-02-antara-courtyard.jpg`. **Now:** 1080×1350. **Target:** 1600×2000 (4:5).
+- **File:** `img-02-antara-courtyard.webp`. **Now:** 1080×1350. **Target:** 1600×2000 (4:5).
 - **Section:** home Lifestyle (06:30 moment).
 - **Use:** D + M.
 - **Focal:** 50% 55%.
@@ -87,7 +89,7 @@ Append this to every prompt below:
 
 ### IMG-03 — Talav villa
 
-- **File:** `img-03-talav-villa.jpg`. **Now:** 1440×960. **Target:** 2400×1600 (3:2).
+- **File:** `img-03-talav-villa.webp`. **Now:** 1440×960. **Target:** 2400×1600 (3:2).
 - **Section:** Talav card and hero; Alibaug city image (stand-in, see C-04); Lifestyle.
 - **Use:** D + M.
 - **Focal:** 50% 50%.
@@ -98,7 +100,7 @@ Append this to every prompt below:
 
 ### IMG-04 — Sthir tower
 
-- **File:** `img-04-sthir-tower.jpg`. **Now:** 1000×1250. **Target:** 1600×2000 (4:5).
+- **File:** `img-04-sthir-tower.webp`. **Now:** 1000×1250. **Target:** 1600×2000 (4:5).
 - **Section:** Sthir card and hero; Mumbai city image (stand-in, see C-02).
 - **Use:** D + M.
 - **Focal:** 50% 30%.
@@ -109,8 +111,8 @@ Append this to every prompt below:
 
 ### IMG-05 and IMG-05-W — Prakar arcade
 
-- **Files:** `img-05-prakar-arcade.jpg` (1000×1250; target 1600×2000, 4:5) and
-  `img-05w-prakar-arcade-wide.jpg` (1920×823; target 2880×1234, 21:9).
+- **Files:** `img-05-prakar-arcade.webp` (1000×1250; target 1600×2000, 4:5) and
+  `img-05w-prakar-arcade-wide.webp` (1920×823; target 2880×1234, 21:9).
 - **Section:**
   - IMG-05: Prakar card; Ahmedabad city image (stand-in, see C-03); journal entry.
   - IMG-05-W: Prakar detail hero; About hero.
@@ -123,7 +125,7 @@ Append this to every prompt below:
 
 ### IMG-06 — Chhaya stair
 
-- **File:** `img-06-chhaya-stair.jpg`. **Now:** 1440×1440. **Target:** 2000×2000 (1:1).
+- **File:** `img-06-chhaya-stair.webp`. **Now:** 1440×1440. **Target:** 2000×2000 (1:1).
 - **Section:** Chhaya card and hero; Pune city image (stand-in, see C-05).
 - **Use:** D + M.
 - **Focal:** 45% 50%.
@@ -132,7 +134,7 @@ Append this to every prompt below:
 
 ### IMG-07 — Jali light study
 
-- **File:** `img-07-jali-light.jpg`. **Now:** 1440×960. **Target:** 2400×1600 (3:2).
+- **File:** `img-07-jali-light.webp`. **Now:** 1440×960. **Target:** 2400×1600 (3:2).
 - **Section:** Philosophy; Lifestyle; journal; detail galleries (captioned as "Material study").
 - **Use:** D + M.
 - **Focal:** 50% 50%.
@@ -142,7 +144,7 @@ Append this to every prompt below:
 
 ### IMG-08 — Travertine sample
 
-- **File:** `img-08-travertine.jpg`. **Now:** 1080×1080. **Target:** 1600×1600 (1:1).
+- **File:** `img-08-travertine.webp`. **Now:** 1080×1080. **Target:** 1600×1600 (1:1).
 - **Section:** material texture; galleries ("Material study").
 - **Use:** D + M.
 - **Focal:** centre; the whole frame is texture.
@@ -151,7 +153,7 @@ Append this to every prompt below:
 
 ### IMG-09 — Bengaluru street
 
-- **File:** `img-09-bengaluru-street.jpg`. **Now:** 1000×1250. **Target:** 1600×2000 (4:5).
+- **File:** `img-09-bengaluru-street.webp`. **Now:** 1000×1250. **Target:** 1600×2000 (4:5).
 - **Section:** Contact; Bengaluru city image; journal.
 - **Use:** D + M.
 - **Focal:** 50% 60%.
@@ -160,7 +162,7 @@ Append this to every prompt below:
 
 ### IMG-10 — Antara living room
 
-- **File:** `img-10-antara-living.jpg`. **Now:** 1440×960. **Target:** 2400×1600 (3:2).
+- **File:** `img-10-antara-living.webp`. **Now:** 1440×960. **Target:** 2400×1600 (3:2).
 - **Section:** Antara gallery; Lifestyle.
 - **Focal:** 55% 50%.
 - **Prompt:** A sparse living room with Kota stone floor and lime-plaster walls, a low linen sofa, opening
@@ -169,7 +171,7 @@ Append this to every prompt below:
 
 ### IMG-11 — Card model
 
-- **File:** `img-11-card-model.jpg`. **Now:** 1440×960. **Target:** 2400×1600 (3:2).
+- **File:** `img-11-card-model.webp`. **Now:** 1440×960. **Target:** 2400×1600 (3:2).
 - **Section:** About process (Drawing); journal lead; galleries ("Material study").
 - **Focal:** 50% 60%.
 - **Prompt:** A white card architectural model of a four-storey courtyard building on a pale timber
@@ -178,7 +180,7 @@ Append this to every prompt below:
 
 ### IMG-12 — Kota stone floor
 
-- **File:** `img-12-kota-stone.jpg`. **Now:** 900×1350. **Target:** 1400×2100 (2:3).
+- **File:** `img-12-kota-stone.webp`. **Now:** 900×1350. **Target:** 1400×2100 (2:3).
 - **Section:** detail specification; galleries ("Material study"); journal.
 - **Focal:** 50% 50%.
 - **Prompt:** Honed blue-grey Kota stone floor slabs with fine joints, soft daylight from a window out of
@@ -188,11 +190,11 @@ Append this to every prompt below:
 
 | ID | File | Target | Section | Focal | Prompt (plus the shared suffix) |
 |---|---|---|---|---|---|
-| IMG-13 | `img-13-antara-verandah.jpg` | 2400×1600 | Home Featured; Antara gallery | 50% 50% | A deep west-facing concrete verandah with an operable teak slat screen half open, rain-tree canopy beyond, late-afternoon light filtered into stripes on the stone floor. |
-| IMG-14 | `img-14-antara-entrance.jpg` | 1600×2000 | Lifestyle; Antara gallery | 50% 50% | A recessed entrance cut into a honed granite base wall, a tall heavy teak pivot door slightly open, soft morning light, a planted bed at the threshold. |
-| IMG-15 | `img-15-antara-bedroom.jpg` | 2400×1600 | Lifestyle; Antara gallery | 50% 50% | A calm bedroom with lime-plaster walls and teak floor, a low bed with white linen, a tall window onto a green courtyard, early light. |
-| IMG-16 | `img-16-antara-roof-garden.jpg` | 2400×1600 | Lifestyle; Antara gallery | 50% 50% | A roof terrace garden with a concrete parapet, stone paving, a timber pergola and native planting, the rain-tree canopy at parapet height, dusk light. |
-| IMG-17 | `img-17-antara-formwork.jpg` | 2400×1600 | About process (Construction); Credibility | 50% 50% | Freshly cast board-formed concrete slab edges with timber formwork and props still in place, construction site in morning light, no workers facing camera, no branding on equipment. |
+| IMG-13 | `img-13-antara-verandah.webp` | 2400×1600 | Home Featured; Antara gallery | 50% 50% | A deep west-facing concrete verandah with an operable teak slat screen half open, rain-tree canopy beyond, late-afternoon light filtered into stripes on the stone floor. |
+| IMG-14 | `img-14-antara-entrance.webp` | 1600×2000 | Lifestyle; Antara gallery | 50% 50% | A recessed entrance cut into a honed granite base wall, a tall heavy teak pivot door slightly open, soft morning light, a planted bed at the threshold. |
+| IMG-15 | `img-15-antara-bedroom.webp` | 2400×1600 | Lifestyle; Antara gallery | 50% 50% | A calm bedroom with lime-plaster walls and teak floor, a low bed with white linen, a tall window onto a green courtyard, early light. |
+| IMG-16 | `img-16-antara-roof-garden.webp` | 2400×1600 | Lifestyle; Antara gallery | 50% 50% | A roof terrace garden with a concrete parapet, stone paving, a timber pergola and native planting, the rain-tree canopy at parapet height, dusk light. |
+| IMG-17 | `img-17-antara-formwork.webp` | 2400×1600 | About process (Construction); Credibility | 50% 50% | Freshly cast board-formed concrete slab edges with timber formwork and props still in place, construction site in morning light, no workers facing camera, no branding on equipment. |
 
 ---
 
@@ -206,22 +208,22 @@ detail page's overview column. Use them on D and M.
 
 | ID | File | Focal | Prompt (plus the shared suffix) |
 |---|---|---|---|
-| G-TAL-1 | `img-g-talav-pavilion.jpg` | 50% 55% | Talav, Alibaug: a laterite and timber pavilion opening fully onto a lawn, sliding timber shutters pushed back, palms beyond, afternoon light. |
-| G-TAL-2 | `img-g-talav-living.jpg` | 50% 50% | An open living space with a polished lime floor, timber ceiling, a low daybed, wide openings to a reflecting pool. |
-| G-TAL-3 | `img-g-talav-bath.jpg` | 50% 50% | An outdoor-facing bathroom of laterite stone with a planted court and a stone basin, dappled light. |
-| G-TAL-4 | `img-g-talav-laterite.jpg` | centre | Close study of a hand-cut laterite stone wall, porous red-ochre texture, raking light. |
-| G-STH-1 | `img-g-sthir-balcony.jpg` | 50% 45% | Sthir, Mumbai: a deep planted balcony on a high floor, slim railing, the city canopy and sea haze beyond, morning light. |
-| G-STH-2 | `img-g-sthir-living.jpg` | 55% 50% | A high-floor living room with a terrazzo floor and pale timber joinery, full-height windows onto a planted balcony. |
-| G-STH-3 | `img-g-sthir-lobby.jpg` | 50% 50% | A quiet double-height residential lobby of board-formed concrete and terrazzo, a single bench, soft side light. |
-| G-STH-4 | `img-g-sthir-terrazzo.jpg` | centre | Close study of hand-laid terrazzo with grey and white chips, honed finish. |
-| G-PRA-1 | `img-g-prakar-court.jpg` | 50% 50% | Prakar, Ahmedabad: a brick courtyard house, deep shaded otla (raised plinth) along one side, neem tree in the court, hard noon light. |
-| G-PRA-2 | `img-g-prakar-living.jpg` | 50% 50% | A brick-vaulted living room with lime-washed walls, a swing (hindola) of dark timber, light through a high clerestory. |
-| G-PRA-3 | `img-g-prakar-terrace.jpg` | 50% 50% | A roof terrace of brick and terracotta tiles at dusk, low parapet, distant city. |
-| G-PRA-4 | `img-g-prakar-brick.jpg` | centre | Close study of handmade wire-cut brick with wide lime joints, raking light. |
-| G-CHH-1 | `img-g-chhaya-exterior.jpg` | 50% 40% | Chhaya, Pune: a low-rise building of grey basalt and concrete stepping down a gentle slope, deep overhangs, monsoon-green landscape. |
-| G-CHH-2 | `img-g-chhaya-living.jpg` | 50% 50% | A living room with a basalt feature wall, oiled timber floor, a large opening to a covered terrace, soft monsoon light. |
-| G-CHH-3 | `img-g-chhaya-kitchen.jpg` | 50% 50% | A quiet kitchen of oiled timber and honed basalt counters, window onto a garden, no appliances branded. |
-| G-CHH-4 | `img-g-chhaya-basalt.jpg` | centre | Close study of split-face grey Deccan basalt, raking light. |
+| G-TAL-1 | `img-g-talav-pavilion.webp` | 50% 55% | Talav, Alibaug: a laterite and timber pavilion opening fully onto a lawn, sliding timber shutters pushed back, palms beyond, afternoon light. |
+| G-TAL-2 | `img-g-talav-living.webp` | 50% 50% | An open living space with a polished lime floor, timber ceiling, a low daybed, wide openings to a reflecting pool. |
+| G-TAL-3 | `img-g-talav-bath.webp` | 50% 50% | An outdoor-facing bathroom of laterite stone with a planted court and a stone basin, dappled light. |
+| G-TAL-4 | `img-g-talav-laterite.webp` | centre | Close study of a hand-cut laterite stone wall, porous red-ochre texture, raking light. |
+| G-STH-1 | `img-g-sthir-balcony.webp` | 50% 45% | Sthir, Mumbai: a deep planted balcony on a high floor, slim railing, the city canopy and sea haze beyond, morning light. |
+| G-STH-2 | `img-g-sthir-living.webp` | 55% 50% | A high-floor living room with a terrazzo floor and pale timber joinery, full-height windows onto a planted balcony. |
+| G-STH-3 | `img-g-sthir-lobby.webp` | 50% 50% | A quiet double-height residential lobby of board-formed concrete and terrazzo, a single bench, soft side light. |
+| G-STH-4 | `img-g-sthir-terrazzo.webp` | centre | Close study of hand-laid terrazzo with grey and white chips, honed finish. |
+| G-PRA-1 | `img-g-prakar-court.webp` | 50% 50% | Prakar, Ahmedabad: a brick courtyard house, deep shaded otla (raised plinth) along one side, neem tree in the court, hard noon light. |
+| G-PRA-2 | `img-g-prakar-living.webp` | 50% 50% | A brick-vaulted living room with lime-washed walls, a swing (hindola) of dark timber, light through a high clerestory. |
+| G-PRA-3 | `img-g-prakar-terrace.webp` | 50% 50% | A roof terrace of brick and terracotta tiles at dusk, low parapet, distant city. |
+| G-PRA-4 | `img-g-prakar-brick.webp` | centre | Close study of handmade wire-cut brick with wide lime joints, raking light. |
+| G-CHH-1 | `img-g-chhaya-exterior.webp` | 50% 40% | Chhaya, Pune: a low-rise building of grey basalt and concrete stepping down a gentle slope, deep overhangs, monsoon-green landscape. |
+| G-CHH-2 | `img-g-chhaya-living.webp` | 50% 50% | A living room with a basalt feature wall, oiled timber floor, a large opening to a covered terrace, soft monsoon light. |
+| G-CHH-3 | `img-g-chhaya-kitchen.webp` | 50% 50% | A quiet kitchen of oiled timber and honed basalt counters, window onto a garden, no appliances branded. |
+| G-CHH-4 | `img-g-chhaya-basalt.webp` | centre | Close study of split-face grey Deccan basalt, raking light. |
 
 After generation, replace the `gallery` arrays in `src/data/developments.json`. Remove the "Material
 study" note for those slots by keeping `STUDY_IDS` in `DetailParts.tsx` limited to IMG-07, IMG-08,
@@ -235,17 +237,17 @@ focal 50% 55%. Keep the bottom third quiet, because the coordinate label overlap
 
 | ID | File | Prompt (plus the shared suffix) |
 |---|---|---|
-| C-01 | `img-c-bengaluru.jpg` | Optional upgrade of IMG-09: rain-tree avenue in Bengaluru, early light. |
-| C-02 | `img-c-mumbai.jpg` | A Mumbai street of old art-deco apartment buildings under gulmohar trees, monsoon-washed facades, soft overcast light. No shop signs. |
-| C-03 | `img-c-ahmedabad.jpg` | An Ahmedabad pol lane: carved timber house fronts and brick, narrow street, hard noon light and deep shadow. No signage. |
-| C-04 | `img-c-alibaug.jpg` | A coastal lane in Alibaug between laterite walls and coconut palms, sea light at the end. |
-| C-05 | `img-c-pune.jpg` | A Pune hillside of basalt and monsoon-green trees seen from a quiet residential road. |
+| C-01 | `img-c-bengaluru.webp` | Optional upgrade of IMG-09: rain-tree avenue in Bengaluru, early light. |
+| C-02 | `img-c-mumbai.webp` | A Mumbai street of old art-deco apartment buildings under gulmohar trees, monsoon-washed facades, soft overcast light. No shop signs. |
+| C-03 | `img-c-ahmedabad.webp` | An Ahmedabad pol lane: carved timber house fronts and brick, narrow street, hard noon light and deep shadow. No signage. |
+| C-04 | `img-c-alibaug.webp` | A coastal lane in Alibaug between laterite walls and coconut palms, sea light at the end. |
+| C-05 | `img-c-pune.webp` | A Pune hillside of basalt and monsoon-green trees seen from a quiet residential road. |
 
 ## D. Needed: other gaps
 
 | ID | File | Size | Section | Note |
 |---|---|---|---|---|
-| H-02 | `img-h-antara-dusk.jpg` | 2880×1234 | Optional second hero state or OG image | The IMG-01 building at blue hour with interiors softly lit. Focal 50% 40%. |
+| H-02 | `img-h-antara-dusk.webp` | 2880×1234 | Optional second hero state or OG image | The IMG-01 building at blue hour with interiors softly lit. Focal 50% 40%. |
 | OG-01 | `og-default.jpg` | 1200×630 | Social share image | Crop of IMG-01 with a calm left third. The wordmark is added in code or design, **not generated**. |
 | L-xx | Lifestyle | 1600×2000 | Lifestyle moments | Uses Antara images now. Once Antara photography exists, swap in real photographs. |
 

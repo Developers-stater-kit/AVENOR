@@ -69,8 +69,8 @@
   --page-max: 1760px;
   --gutter: clamp(20px, 4.4vw, 88px);
   --col-gap: clamp(12px, 1.6vw, 28px);
-  --section-y: clamp(96px, 13vw, 232px);
-  --section-y-tight: clamp(72px, 8vw, 144px);
+  --section-y: clamp(96px, min(13vw, 22svh), 232px);
+  --section-y-tight: clamp(72px, min(8vw, 14svh), 144px);
   --header-h: 84px;
 
   /* ── Shape: architectural — no radius, no shadow ───────── */

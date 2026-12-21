@@ -31,6 +31,8 @@ const geistMono = Geist_Mono({
   subsets: ['latin'],
   variable: '--font-geist-mono',
   display: 'swap',
+  // Small labels only: not worth competing with the hero image and display face at load.
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -56,7 +58,11 @@ export const viewport: Viewport = {
  * page underneath never flashes. First visit in a session → 'play'.
  * Returning visit, reduced motion or no storage → 'skip'.
  */
-const introScript = `(function(){var d=document.documentElement;try{var r=window.matchMedia('(prefers-reduced-motion: reduce)').matches;var s=window.sessionStorage.getItem('avenor-intro');d.setAttribute('data-intro',(r||s)?'skip':'play');}catch(e){d.setAttribute('data-intro','skip');}})();`;
+// Decides, before first paint, whether the opening sequence plays:
+//   homepage — every full load and every reload;
+//   other pages — only the first landing of the session;
+//   never on back/forward navigation or with reduced motion.
+const introScript = `(function(){var d=document.documentElement;try{var r=window.matchMedia('(prefers-reduced-motion: reduce)').matches;var n=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0]||{}).type;var s=window.sessionStorage.getItem('avenor-intro');var home=location.pathname==='/';var p=!r&&n!=='back_forward'&&(home||!s);if(p)window.sessionStorage.setItem('avenor-intro','1');d.setAttribute('data-intro',p?'play':'skip');}catch(e){d.setAttribute('data-intro','skip');}})();`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
